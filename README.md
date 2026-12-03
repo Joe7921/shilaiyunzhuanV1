@@ -12,7 +12,7 @@ V2 首页是灵感厨房。输入食材、口味或想法就能进入 AI 菜谱�
 
 ## 统一 AI 调度
 
-本地开发时将 [.dev.vars.example](.dev.vars.example) 复制为 `.dev.vars`。在 `AI_ROUTES` 设置平台别名和该平台的完整模型 ID，在对应的密钥变量填入自己的 API Key，然后重启本地预览。托管环境使用同名 Worker 配置和服务端密钥。
+Vercel / Next.js 开发使用 [.env.example](.env.example) 创建 `.env.local`。在 `AI_ROUTES` 设置平台别名和该平台的完整模型 ID，在对应的密钥变量填入自己的 API Key，然后重启本地预览。生产环境在 Vercel 配置同名服务端变量，密钥使用 Secret 类型。`.dev.vars.example` 保留为旧 Worker 配置参考。
 
 - `AI_PROVIDERS` 指定每个平台的 HTTPS 接口地址及密钥变量名。示例包括[硅基流动](https://docs.siliconflow.cn/docs/userguide/quickstart)和[魔搭](https://modelscope.cn/docs/model-service/API-Inference/intro)。
 - `AI_ROUTES` 将任务映射到一个平台和模型。例如 `{"recipe.chat":{"provider":"modelscope","model":"你的完整模型ID"}}`。特定模型有需要时，可在同一路由的 `params` 中配置 `enable_thinking`、`max_tokens`、`temperature` 或 `top_p`。
@@ -34,14 +34,15 @@ V2 首页是灵感厨房。输入食材、口味或想法就能进入 AI 菜谱�
 
 V1 初次上线时，AI 照片识别尚未连接图像模型。前端明确标注“待连接”，后端 `/api/estimate` 返回 503，`/api/kitchen?resource=me` 的 `aiAvailable` 为 false。没有假识别或随机热量。后续需确认模型服务、费用和照片传输目的地，再实现与连接实际服务。
 
-新站保持 owner-private 权限。朋友投票与小饭圈功能需要先给朋友站点访问权限；站点代码不改变平台的访问范围。写入、个人数据与图片使用 Sites 登录身份，不使用客户端声明的身份。
+以上为 V1 Sites 发布记录。当前 Vercel 版本使用 Descope 邮箱验证码登录；个人资料、写入和照片访问由服务端会话验证，不信任客户端声明的身份。私密日记与社区动态继续使用原有可见性规则。
 
 ## 技术与数据
 
-- React + Vinext + Cloudflare Worker。
-- D1 binding `DB`；schema 见 `db/schema.ts`，迁移见 `drizzle/`。
-- R2 binding `BUCKET` 保存照片；上传元数据与所有权在 D1。
-- 图片读取 `/api/image?key=...` 先检查所有权或关联共享动态，不开放 R2 公共链接。
+- React + Next.js 16 + Vercel Node.js 22 Functions，厨房的布局、素材和交互沿用既有版本。
+- Turso / libSQL；schema 见 `db/schema.ts`，迁移见 `drizzle/`。
+- Descope OIDC + NextAuth 数据库会话。邮箱验证码由 Descope 托管流程发送。
+- Vercel 私有 Blob 保存照片，上传元数据与所有权在 Turso。浏览器直传临时路径，服务端校验后另存正式路径。
+- 图片读取 `/api/image?key=...` 先检查所有权或关联共享动态，不开放公共图片桶。
 - 上传限制：JPG/PNG/WebP、5 MB；服务端检查文件签名与尺寸。
 - 设备偏好、未登录收藏存在浏览器；登录收藏、人格、日记和投票存在服务端。
 - 菜谱热量为整份原料与用油粗估，显示时按人数换算；不是精密营养测量。
@@ -49,9 +50,9 @@ V1 初次上线时，AI 照片识别尚未连接图像模型。前端明确标�
 
 ## 开发与构建
 
-使用仓库内现有锁文件安装依赖。开发 `npm run dev`；类型检查 `node node_modules/typescript/bin/tsc --noEmit`；生成迁移 `npm run db:generate`。Sites 发布遵循 Sites helper 流程，源码 manifest 在 `.openai/hosting.json`。不要在请求处理中修改数据库 schema。
+使用 Node.js 22 和仓库内锁文件：`npm ci`。开发 `npm run dev`，访问 `http://localhost:5173/`；类型检查 `node node_modules/typescript/bin/tsc --noEmit`；构建 `npm run build`；生产启动 `npm start`。迁移及部署步骤见 [Vercel 迁移手册](docs/VERCEL_MIGRATION.md)。不要在请求处理中修改数据库 schema。
 
-生产由 Sites 负责登录与注入身份头。不能为方便测试添加生产环境的身份绕过开关。
+生产身份来自已验证的登录会话；旧 Sites 身份头不能在 Vercel 上作为认证依据。不能为方便测试添加生产环境的身份绕过开关。
 
 ## V1 首次验收范围
 

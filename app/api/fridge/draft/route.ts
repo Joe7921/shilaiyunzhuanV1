@@ -16,7 +16,7 @@ export async function POST(req:Request){
   try{
     assertSameOrigin(req);
     const url=new URL(req.url);
-    if(!getUser(req)&&!(import.meta.env.DEV&&['localhost','127.0.0.1','[::1]'].includes(url.hostname)))throw new HttpError(401,'请先登录后使用识别。');
+    if(!await getUser(req))throw new HttpError(401,'请先登录后使用识别。');
     let raw:string;
     if(req.headers.get('content-type')?.startsWith('application/json')){
       const body=await readJson(req);

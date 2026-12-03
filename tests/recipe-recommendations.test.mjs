@@ -1,17 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { build } from 'esbuild';
+import { compileNode } from './helpers/compile-node.mjs';
 
-const { outputFiles } = await build({
-  stdin: { contents: "export {recommendationCatalog, planRecipeRecommendations} from './lib/recipe-recommendations'; export {prepareRecipeChat, finishRecipeRecommendation, recommendationReplyText, assessRecommendationOverview} from './lib/server/recipe-chat'; export {recipes} from './lib/recipes'; export {getTarotCard} from './lib/tarot';", resolveDir: process.cwd() },
-  bundle: true, write: false, platform: 'node', format: 'esm',
-  plugins: [{ name: 'test-worker-environment', setup(plugin) {
-    plugin.onResolve({ filter: /^cloudflare:workers$/ }, () => ({ path: 'fixture', namespace: 'test-worker' }));
-    plugin.onLoad({ filter: /.*/, namespace: 'test-worker' }, () => ({ contents: 'export const env = {};', loader: 'js' }));
-  } }],
-});
-const { recommendationCatalog, planRecipeRecommendations, prepareRecipeChat, finishRecipeRecommendation, recommendationReplyText, assessRecommendationOverview, recipes, getTarotCard } = await import(
-  'data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
+const { recommendationCatalog, planRecipeRecommendations, prepareRecipeChat, finishRecipeRecommendation, recommendationReplyText, assessRecommendationOverview, recipes, getTarotCard } = await compileNode(
+  "export {recommendationCatalog, planRecipeRecommendations} from './lib/recipe-recommendations'; export {prepareRecipeChat, finishRecipeRecommendation, recommendationReplyText, assessRecommendationOverview} from './lib/server/recipe-chat'; export {recipes} from './lib/recipes'; export {getTarotCard} from './lib/tarot';");
 
 const preferences = { excluded: [], avoid: [], tastes: [], maxTime: 0, vegetarian: false };
 const base = recipes.find(recipe => recipe.id === 'tomato-eggs');

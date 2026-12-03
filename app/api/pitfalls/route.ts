@@ -14,11 +14,11 @@ async function report(id:string,userId:string|null){
   return {counts:counts.results,contributors:contributors?.n||0,mine:mine.results.map(r=>r.topic),canSubmit:!!userId};
 }
 export async function GET(request:Request){
-  try{return json(await report(dish(new URL(request.url).searchParams.get('recipe')),getUser(request)?.id||null))}catch(e){return fail(e)}
+  try{return json(await report(dish(new URL(request.url).searchParams.get('recipe')),(await getUser(request))?.id||null))}catch(e){return fail(e)}
 }
 export async function POST(request:Request){
   try{
-    assertSameOrigin(request);const user=requireUser(request),body=await readJson(request),id=dish(body.recipe);
+    assertSameOrigin(request);const user=await requireUser(request),body=await readJson(request),id=dish(body.recipe);
     if(!Array.isArray(body.topics)||body.topics.length>6||body.topics.some(k=>typeof k!=='string'||!Object.hasOwn(pitfallTopics,k)))throw new HttpError(400,'请选择已有的踩坑项目');
     const db=database(),topics=Array.from(new Set(body.topics as string[])),now=new Date().toISOString();
     const statements=[db.prepare('DELETE FROM kitchen_pitfalls WHERE recipe_id=? AND user_id=?').bind(id,user.id),

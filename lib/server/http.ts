@@ -1,41 +1,25 @@
-import { env } from "cloudflare:workers";
+import { database as connectedDatabase, type KitchenDatabase } from './database';
+import { getVerifiedIdentity } from './identity';
 
 export type KitchenUser = { id: string; name: string };
-type KitchenEnv = Cloudflare.Env;
 
 export class HttpError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
-export function environment(): KitchenEnv { return env as KitchenEnv; }
-
-export function database(): D1Database {
-  const db = environment().DB;
-  if (!db) throw new HttpError(503, "小厨房的数据服务暂时不可用，请稍后再试。");
-  return db;
+export function database(): KitchenDatabase {
+  try { return connectedDatabase(); }
+  catch { throw new HttpError(503, "小厨房的数据服务暂时不可用，请稍后再试。"); }
 }
 
-export function bucket(): R2Bucket {
-  const storage = environment().BUCKET;
-  if (!storage) throw new HttpError(503, "照片存储暂时不可用，请稍后再试。");
-  return storage;
+// Request headers and browser state cannot assert a user identity on Vercel.
+export async function getUser(_request: Request): Promise<KitchenUser | null> {
+  const identity = await getVerifiedIdentity();
+  return identity ? { id: identity.id, name: identity.name } : null;
 }
 
-// These headers are supplied and verified by the Sites authentication gateway.
-// Never accept a user identity in JSON, query parameters, or browser storage.
-export function getUser(request: Request): KitchenUser | null {
-  const id = request.headers.get("oai-authenticated-user-id");
-  if (!id || id.length > 256) return null;
-  let name = request.headers.get("oai-authenticated-user-full-name");
-  if (name && request.headers.get("oai-authenticated-user-full-name-encoding") === "percent-encoded-utf-8") {
-    try { name = decodeURIComponent(name); } catch { name = null; }
-  }
-  // Do not expose the account email in a community author's display name.
-  return { id, name: name?.trim().slice(0, 60) || "饭友" };
-}
-
-export function requireUser(request: Request): KitchenUser {
-  const user = getUser(request);
+export async function requireUser(request: Request): Promise<KitchenUser> {
+  const user = await getUser(request);
   if (!user) throw new HttpError(401, "请先登录，再保存你的美食记录。");
   return user;
 }

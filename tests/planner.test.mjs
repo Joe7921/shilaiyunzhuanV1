@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
-import {Miniflare} from 'miniflare';
-import {readFile} from 'node:fs/promises';
+import {createKitchen,kitchenUserId} from './helpers/node-kitchen.mjs';
 const entry="export * from './lib/planner/local';export * from './lib/planner/season';export * from './lib/planner/cost';export * from './lib/planner/menu';export * from './lib/planner/coach';export * from './lib/planner/cook-model';export * from './lib/planner/nutrition';export * from './lib/planner/wish';export {recipes} from './lib/recipes';";
 const bundle=await build({stdin:{contents:entry,resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false});
 const api=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
@@ -35,17 +34,23 @@ test('cooking classifier and levels separate text evidence, failure, genuine pra
  assert.equal(predictCookIssue('我照着菜谱做了','没留下成品图').label,null);assert.equal(predictCookIssue('炒菜','锅底一圈全黑，有焦苦味').label,'糊焦');
  for(const r of recipes){for(const p of pitfallsFor(r).hardPoints){assert(p.step>=1&&p.step<=r.steps.length);assert(r.steps[p.step-1].includes(p.evidence))}}
 });
-test('additive D1 migration keeps V1 rows, isolates private planner entries and records actual unique feedback only',async t=>{
+test('libSQL migrations retain V1 rows, protect migrated pantry writes and isolate planner feedback',async t=>{
  const contents="import * as a from './app/api/planner/route';import * as b from './app/api/pitfalls/route';export default {fetch(req){const api=new URL(req.url).pathname==='/planner'?a:b;return req.method==='GET'?api.GET(req):api.POST(req)}}";
- const {outputFiles}=await build({stdin:{contents,resolveDir:process.cwd()},bundle:true,write:false,platform:'browser',format:'esm',external:['cloudflare:workers']});
- const mf=new Miniflare({modules:true,script:outputFiles[0].text,d1Databases:['DB'],compatibilityDate:'2026-05-15'});t.after(()=>mf.dispose());
- const db=await mf.getD1Database('DB');
- async function migrate(path){const sql=await readFile(path,'utf8');for(const stmt of sql.split('--> statement-breakpoint').filter(s=>s.trim()))await db.prepare(stmt.trim()).run()}
- await migrate('drizzle/0000_flippant_next_avengers.sql');await db.prepare("INSERT INTO kitchen_profiles(user_id,updated_at) VALUES('old','test')").run();await migrate('drizzle/0001_kitchen_planner.sql');
- assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM kitchen_profiles WHERE user_id='old'").first()).n,1);
- const req=(user,url,body)=>mf.dispatchFetch('http://localhost'+url,{method:body?'POST':'GET',headers:{...(user?{'oai-authenticated-user-id':user}:{}),'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
+ const fixture=await createKitchen({source:contents,migrations:false});t.after(()=>fixture.dispose());const db=fixture.db;
+ await fixture.migrate('0000_flippant_next_avengers.sql');await db.prepare("INSERT INTO kitchen_profiles(user_id,updated_at) VALUES('old','test')").run();await fixture.migrate('0001_kitchen_planner.sql');
  const stock={section:'pantry',revision:0,value:[{id:'egg',name:'鸡蛋',amount:2,unit:'个',expires:''}]};
- assert.equal((await req(null,'/planner')).status,401);assert.equal((await req('a','/planner',stock)).status,200);assert.equal((await req('a','/planner',stock)).status,409);assert.deepEqual((await (await req('b','/planner')).json()).sections,{});
+ await db.prepare('INSERT INTO kitchen_planner_state(user_id,section,data,revision,updated_at) VALUES(?,?,?,?,?)')
+   .bind(kitchenUserId('a'),'pantry',JSON.stringify(stock.value),1,new Date().toISOString()).run();
+ await fixture.migrateRemaining();
+ assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM kitchen_profiles WHERE user_id='old'").first()).n,1);
+ const req=(user,url,body)=>fixture.dispatchFetch('https://kitchen.test'+url,{method:body?'POST':'GET',headers:{'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})},user);
+ assert.equal((await req(null,'/planner')).status,401);
+ const migrated=await (await req('a','/planner')).json();assert.equal(migrated.sections.pantry.value[0].amount,2);
+ assert.equal((await req('a','/planner',stock)).status,409);
+ await assert.rejects(db.prepare("UPDATE kitchen_planner_state SET revision=2 WHERE user_id=? AND section='pantry'").bind(kitchenUserId('a')).run(),/fridge_migrated/);
+ const expense={section:'expenses',revision:0,value:[{id:'one',date:'2026-12-03',amount:12,note:'晚餐'}]};
+ assert.equal((await req('a','/planner',expense)).status,200);assert.equal((await req('a','/planner',expense)).status,409);
+ const other=(await (await req('b','/planner')).json()).sections;assert.deepEqual(other.pantry.value,[]);assert.equal(other.expenses,undefined);
  const path='/pitfalls?recipe=tomato-eggs',body={recipe:'tomato-eggs',topics:['salt','salt']};
  assert.equal((await (await req(null,path)).json()).contributors,0);
  await req('a',path,body);await req('a',path,body);await req('b',path,body);

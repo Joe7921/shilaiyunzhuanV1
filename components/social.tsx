@@ -7,6 +7,7 @@ import { api, formatDate, type Post, type User } from '@/lib/client';
 import {MealConfirmation} from './meal-confirmation';
 import { runAiTask, type AiTaskResult } from '@/lib/ai/tasks';
 import type {Meal} from '@/lib/vision/meal';
+import { uploadPhoto } from '@/lib/photo-upload';
 import { Empty, FoodImage } from './ui';
 
 export function Feed({ scope, user, refreshKey, onRecord, onLogin, onOpen }: { scope: 'community' | 'mine'; user: User | null; refreshKey: number; onRecord: () => void; onLogin: () => void; onOpen: (r: Recipe) => void }) {
@@ -86,7 +87,7 @@ export function RecordForm({user,initialRecipe,onSaved,onLogin}:{user:User|null;
    if(manualKcal!==undefined&&(!Number.isFinite(manualKcal)||manualKcal<0||manualKcal>20000)){setError('热量请输入 0–20000 范围内的数值。');return}
    savingRef.current=true;setSaving(true);setError('');
    try{
-     if(photo?.file&&!uploaded.current){const data=new FormData();data.set('file',photo.file);const res=await fetch('/api/upload',{method:'POST',body:data});const r=await res.json() as {imageKey?:string; error?:string};if(!res.ok||!r.imageKey)throw Error(r.error||'照片没传上来，请重试。');uploaded.current=r.imageKey;}
+     if(photo?.file&&!uploaded.current)uploaded.current=await uploadPhoto(photo.file);
      const single=confirmed?.items.length===1?confirmed.items[0].id:!confirmed&&!photo?initialRecipe?.id:undefined;
      await api('',{action:'create-post',title:title.trim(),body:body.trim(),imageKey:uploaded.current||undefined,recipeId:single&&recipes.some(r=>r.id===single)?single:undefined,kcal:confirmed?.kcal??manualKcal,mealItems:confirmed?.items.map(({id,amount})=>({id,amount})),visibility});onSaved();
    }catch(e){setError((e as Error).message)}finally{savingRef.current=false;setSaving(false);}

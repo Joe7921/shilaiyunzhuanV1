@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {build} from 'esbuild';
-import {Miniflare} from 'miniflare';
+import {createKitchen,kitchenUserId} from './helpers/node-kitchen.mjs';
 const model=await build({stdin:{contents:"export * from './lib/fridge/model';export {recipes} from './lib/recipes';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false});
 const {blankFridge,applyCommand,envelope,usable,recipes}=await import('data:text/javascript;base64,'+Buffer.from(model.outputFiles[0].contents).toString('base64'));
 const items=(amount,name='鸡蛋',unit='个')=>[{name,amount,unit}];
@@ -39,16 +38,15 @@ test('expiry, incompatible units, cancellation, duplicate orders and actual quan
  change({kind:'cancel',taskId:'dinner'},'2026-12-10');assert.equal(usable(state,'2026-12-10').length,0);
  assert.throws(()=>change({kind:'finish',taskId:'dinner',items:[]}),/已经结束/);
 });
-const api=await build({stdin:{contents:"import * as stock from './app/api/fridge/route';import * as draft from './app/api/fridge/draft/route';import * as chat from './app/api/recipe-chat/route';export default {fetch(r){const p=new URL(r.url).pathname;return p==='/chat'?chat.POST(r):p==='/draft'?draft.POST(r):r.method==='GET'?stock.GET(r):stock.POST(r)}}",resolveDir:process.cwd()},bundle:true,external:['cloudflare:workers','node:buffer'],platform:'browser',format:'esm',write:false,define:{'import.meta.env.DEV':'false'}});
-test('D1 migration, account isolation, atomic reservation race, replay and fresh chat reads',async t=>{
+const apiSource="import * as stock from './app/api/fridge/route';import * as draft from './app/api/fridge/draft/route';import * as chat from './app/api/recipe-chat/route';export default {fetch(r){const p=new URL(r.url).pathname;return p==='/chat'?chat.POST(r):p==='/draft'?draft.POST(r):r.method==='GET'?stock.GET(r):stock.POST(r)}}";
+test('libSQL migration, verified account isolation, reservation race, replay and fresh chat reads',async t=>{
  const calls=[];
- const mf=new Miniflare({modules:true,script:api.outputFiles[0].text,compatibilityDate:'2026-05-15',compatibilityFlags:['nodejs_compat'],d1Databases:['DB'],bindings:{AI_ROUTES:JSON.stringify({'recipe.chat':{provider:'test',model:'chat'},'fridge.import':{provider:'test',model:'vision'}}),AI_PROVIDERS:JSON.stringify({test:{baseURL:'https://test.invalid/v1',apiKeyEnv:'TEST_KEY'}}),TEST_KEY:'fixture'},outboundService:async req=>{const b=await req.json();calls.push(b);return Response.json({choices:[{message:{content:b.model==='vision'?JSON.stringify({items:[{name:'鸡蛋',amount:2,unit:'个',evidence:'可见两个'}]}):'测试模型答复'}}]});}});
- t.after(()=>mf.dispose());const db=await mf.getD1Database('DB');
- async function migrate(name){const sql=await readFile('drizzle/'+name,'utf8');for(const snippet of sql.split('--> statement-breakpoint').map(s=>s.trim()).filter(Boolean))await db.prepare(snippet).run();}
+ const fixture=await createKitchen({source:apiSource,migrations:false,bindings:{AI_ROUTES:JSON.stringify({'recipe.chat':{provider:'test',model:'chat'},'fridge.import':{provider:'test',model:'vision'}}),AI_PROVIDERS:JSON.stringify({test:{baseURL:'https://test.invalid/v1',apiKeyEnv:'TEST_KEY'}}),TEST_KEY:'fixture'},outboundService:async req=>{const b=await req.json();calls.push(b);return Response.json({choices:[{message:{content:b.model==='vision'?JSON.stringify({items:[{name:'鸡蛋',amount:2,unit:'个',evidence:'可见两个'}]}):'测试模型答复'}}]});}});
+ t.after(()=>fixture.dispose());const db=fixture.db,migrate=name=>fixture.migrate(name);
  await migrate('0000_flippant_next_avengers.sql');await migrate('0001_kitchen_planner.sql');
- await db.prepare("INSERT INTO kitchen_planner_state(user_id,section,revision,data,updated_at) VALUES('anna','pantry',1,?,'2026-12-03')").bind(JSON.stringify([{id:'old',name:'西红柿',amount:1,unit:'千克',expires:''}])).run();
- await migrate('0003_my_fridge.sql');
- const req=(p,user,body)=>mf.dispatchFetch('https://kitchen.test'+p,{method:body?'POST':'GET',headers:{'content-type':'application/json',...(user?{'oai-authenticated-user-id':user}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ await db.prepare("INSERT INTO kitchen_planner_state(user_id,section,revision,data,updated_at) VALUES(?,'pantry',1,?,'2026-12-03')").bind(kitchenUserId('anna'),JSON.stringify([{id:'old',name:'西红柿',amount:1,unit:'千克',expires:''}])).run();
+ await fixture.migrateRemaining();
+ const req=(p,user,body)=>fixture.dispatchFetch('https://kitchen.test'+p,{method:body?'POST':'GET',headers:{'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})},user);
  const post=(opId,revision,command)=>req('/fridge','anna',{opId,revision,command});
  let s=await (await req('/fridge','anna')).json();assert.equal(s.lots[0].amount,1000);assert.equal(s.lots[0].name,'番茄');
  assert.equal((await req('/fridge',null)).status,401);assert.equal((await (await req('/fridge','bob')).json()).lots.length,0);
@@ -65,7 +63,8 @@ test('D1 migration, account isolation, atomic reservation race, replay and fresh
  const done={kind:'finish',taskId:task.id,items:items(1)};await post('done',2,done);s=await (await post('done',2,done)).json();
  assert.equal(s.revision,3);assert.equal(s.entries.filter(e=>e.reason==='做完 炒蛋').length,1);
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aFYQAAAAASUVORK5CYII=','base64');
- for(const source of ['photo','order']){const r=await mf.dispatchFetch('https://kitchen.test/draft?source='+source,{method:'POST',headers:{'oai-authenticated-user-id':'anna','content-type':'image/png'},body:png});assert.equal(r.status,200);assert.equal((await r.json()).items[0].amount,2);assert.equal(calls.at(-1).model,'vision');}
+ for(const source of ['photo','order']){const r=await fixture.dispatchFetch('https://kitchen.test/draft?source='+source,{method:'POST',headers:{'content-type':'image/png'},body:png},'anna');assert.equal(r.status,200);assert.equal((await r.json()).items[0].amount,2);assert.equal(calls.at(-1).model,'vision');}
+ assert.equal((await fixture.dispatchFetch('https://kitchen.test/fridge',{headers:{'X-Fridge-Owner':kitchenUserId('bob')}},'anna')).status,409);
  assert.equal((await (await req('/fridge','anna')).json()).revision,3);
 });
 

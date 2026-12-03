@@ -42,11 +42,15 @@
   ],
   "exclude": [
     "node_modules",
+    "worker",
+    "scripts",
+    "vite.config.ts",
     "examples",
     "dist",
     ".vinext",
     ".wrangler",
     ".sites-runtime",
+    ".vercel",
     "outputs",
     "work"
   ]

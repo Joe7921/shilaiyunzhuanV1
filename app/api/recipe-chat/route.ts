@@ -1,5 +1,5 @@
 import {readFridge} from '@/lib/server/fridge';
-import {groupItems,ingredient,usable} from '@/lib/fridge/model';
+import {groupItems,usable} from '@/lib/fridge/model';
 import { assertSameOrigin, fail, getUser, HttpError, json, readJson } from '@/lib/server/http';
 import { fridgeRecipeReply, finishRecipeRecommendation, prepareRecipeChat, type PreparedRecipeChat } from '@/lib/server/recipe-chat';
 import { AiDispatchError, dispatchChat, dispatchChatStream } from '@/lib/ai/dispatcher';
@@ -63,16 +63,13 @@ function recipeStream(request: Request, prepared: PreparedRecipeChat): Response 
 export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
-    const localPreview = import.meta.env.DEV && ['localhost','127.0.0.1','[::1]'].includes(new URL(request.url).hostname);
-    if (!localPreview && !getUser(request)) throw new HttpError(401, '请先登录，再开始菜谱对话。');
+    const user = await getUser(request);
+    if (!user) throw new HttpError(401, '请先登录，再开始菜谱对话。');
     const body=await readJson(request);
     const setting=body.fridge as {enabled?:boolean;items?:unknown}|undefined;
     let inventory;
     if(setting?.enabled===true){
-      const user=getUser(request);
-      const rows=user?usable(await readFridge(user.id)):ingredient.array().max(400).safeParse(setting.items||[]);
-      if('success' in rows&&!rows.success)throw new HttpError(400,'本机库存格式有误，请重新打开冰箱。');
-      const items=groupItems(Array.isArray(rows)?rows:rows.data!);
+      const items=groupItems(usable(await readFridge(user.id)));
       const chinese:Record<string,number>={一:1,两:2,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10};
       let people=2;
       for(const turn of Array.isArray(body.messages)?body.messages:[]){

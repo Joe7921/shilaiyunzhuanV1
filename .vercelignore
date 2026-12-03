@@ -1,0 +1,17 @@
+.git
+.env*
+.dev.vars*
+*.pem
+.vercel
+node_modules
+.next
+dist
+outputs
+work
+assets
+docs
+.agents
+.codex
+.wrangler
+.sites-runtime
+*.tsbuildinfo

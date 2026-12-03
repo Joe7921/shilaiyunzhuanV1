@@ -8,8 +8,8 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const resource = url.searchParams.get("resource");
-    if (resource === "me") return json({ user: getUser(request), aiAvailable: true, photoRecognition: "local-aiy-v1" });
-    const user = requireUser(request);
+    if (resource === "me") return json({ user: await getUser(request), aiAvailable: true, photoRecognition: "local-aiy-v1" });
+    const user = await requireUser(request);
     const db = database();
     if (resource === "profile") {
       const profile = await db.prepare("SELECT favorites, personality FROM kitchen_profiles WHERE user_id = ?").bind(user.id).first<{ favorites: string; personality: string | null }>();
@@ -35,7 +35,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
-    const user = requireUser(request);
+    const user = await requireUser(request);
     const body = await readJson(request);
     const db = database();
     const now = new Date().toISOString();

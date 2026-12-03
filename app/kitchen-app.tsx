@@ -292,7 +292,7 @@ function KitchenWorkspace({ localReady }: { localReady: boolean }) {
     {dialog === 'preferences' && <Modal title="好吃，也要合你的口味" subtitle="偏好保存在本机，用于选菜。发送 AI 消息时，会一并提供这些饮食条件。" onClose={closeDialog}><PreferencesForm value={prefs} onChange={savePrefs} onDone={() => { closeDialog(); setToast('记住啦！接下来按你的口味选菜'); }} count={candidates.length}/></Modal>}
     {dialog === 'recipe' && selectedRecipe && <Modal title={selectedRecipe.title} onClose={closeDialog} wide>{renderDetail(selectedRecipe)}</Modal>}
     {dialog === 'record' && <Modal title="记录这一餐" onClose={closeDialog}><RecordForm user={user} initialRecipe={recordRecipe} onLogin={showLogin} onSaved={() => {goTo('book');window.location.hash='book/diary';setRefreshKey(k => k+1);setBookTab('diary');setToast('已保存到饭本');}}/></Modal>}
-    {dialog === 'login' && <Modal title="给你的饭本，留一个专属位置" onClose={closeDialog}><Empty icon={<Tomato size={76}/>} title="登录后，把美味好好收藏" text="保存照片日记、发起朋友投票，都需要先登录。"><a className="primary-button" href={'/signin-with-chatgpt?return_to=' + encodeURIComponent(typeof window === 'undefined' ? '/' : window.location.pathname + window.location.search + window.location.hash)} target="_top"><LogIn size={18}/>使用 ChatGPT 登录</a></Empty></Modal>}
+    {dialog === 'login' && <Modal title="给你的饭本，留一个专属位置" onClose={closeDialog}><Empty icon={<Tomato size={76}/>} title="登录后，把美味好好收藏" text="保存照片日记、发起朋友投票，都需要先登录。"><a className="primary-button" href={'/signin-with-chatgpt?return_to=' + encodeURIComponent(typeof window === 'undefined' ? '/' : window.location.pathname + window.location.search + window.location.hash)} target="_top"><LogIn size={18}/>邮箱验证码登录</a></Empty></Modal>}
   </div>;
 }
 

@@ -1,0 +1,2 @@
+# Applied migrations are checksum-verified as exact bytes on Windows and Linux.
+drizzle/*.sql -text

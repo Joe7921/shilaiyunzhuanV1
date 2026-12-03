@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
-import { Miniflare } from 'miniflare';
+import { createKitchen } from './helpers/node-kitchen.mjs';
 
 const client = await build({
   stdin: { contents: "export {streamAiTask, RecipeSignInRequired} from './lib/ai/tasks'; export {sseData} from './lib/ai/sse';", resolveDir: process.cwd() },
@@ -128,22 +128,17 @@ test('long conversation trimming keeps complete message pairs, the latest supple
   assert.ok(encoder.encode(JSON.stringify(sent)).byteLength <= 30000);
 });
 
-const serverBundle = await build({
-  stdin: { contents: "import {POST} from './app/api/recipe-chat/route'; export default {fetch: POST};", resolveDir: process.cwd() },
-  bundle: true, write: false, platform: 'browser', format: 'esm', external: ['cloudflare:workers'],
-  define: { 'import.meta.env.DEV': 'false' },
-});
-const worker = { modules: true, script: serverBundle.outputFiles[0].text, compatibilityDate: '2026-05-15' };
+const source = "import {POST} from './app/api/recipe-chat/route'; export {POST}; export {dispatchChatStream} from './lib/ai/dispatcher'; export default {fetch: POST};";
 const bindings = {
   AI_PROVIDERS: JSON.stringify({ test: { baseURL: 'https://model.example/v1', apiKeyEnv: 'TEST_AI_KEY' } }),
   AI_ROUTES: JSON.stringify({ 'recipe.chat': { provider: 'test', model: 'test/catalog-model' } }),
   TEST_AI_KEY: 'test-secret-only',
 };
-function post(mf, body = input, headers = {}) {
+function post(mf, body = input, headers = {}, session = 'test-user') {
   return mf.dispatchFetch('https://kitchen.example/api/recipe-chat', {
-    method: 'POST', headers: { 'content-type': 'application/json', accept: 'text/event-stream', 'oai-authenticated-user-id': 'test-user', ...headers },
+    method: 'POST', headers: { 'content-type': 'application/json', accept: 'text/event-stream', ...headers },
     body: JSON.stringify(body),
-  });
+  }, session);
 }
 async function serverEvents(response) {
   assert.match(response.headers.get('content-type') || '', /text\/event-stream/);
@@ -155,9 +150,10 @@ async function serverEvents(response) {
 
 test('SSE endpoint validates authentication and three-card identities before a provider request', async t => {
   let called = 0;
-  const mf = new Miniflare({ ...worker, bindings, outboundService: () => { called++; return Response.json({}); } });
+  const mf = await createKitchen({ source, bindings, outboundService: () => { called++; return Response.json({}); } });
   t.after(() => mf.dispose());
-  assert.equal((await post(mf, input, { 'oai-authenticated-user-id': '' })).status, 401);
+  assert.equal((await post(mf, input, {}, null)).status, 401);
+  assert.equal((await post(mf, input, {}, {userId:'unverified-stream-caller',verified:false})).status, 401);
   assert.equal((await post(mf, input, { origin: 'https://other.example' })).status, 403);
   for (const cards of [draws.slice(0, 2), [draws[0], draws[0], draws[2]],
     [draws[0], draws[1], { id: 'unknown', orientation: 'upright' }],
@@ -193,7 +189,7 @@ test('recommendation SSE reconstructs cards, reports five genuine stages and ret
   const calls = [];
   let expected;
   let expectedPlan;
-  const mf = new Miniflare({ ...worker, bindings, outboundService: async request => {
+  const mf = await createKitchen({ source, bindings, outboundService: async request => {
     const body = await request.json();
     calls.push({ url: request.url, body });
     expected = fixtureForModel(body);
@@ -224,7 +220,7 @@ test('recommendation SSE reconstructs cards, reports five genuine stages and ret
 
 test('non-streaming upstream and JSON callers remain compatible through the same configured capability', async t => {
   const calls = [];
-  const mf = new Miniflare({ ...worker, bindings, outboundService: async request => {
+  const mf = await createKitchen({ source, bindings, outboundService: async request => {
     const body = await request.json(); calls.push(body);
     return Response.json({ choices: [{ message: { content: JSON.stringify(fixtureForModel(body)) } }] });
   } });
@@ -242,7 +238,7 @@ test('non-streaming upstream and JSON callers remain compatible through the same
 test('a plain-text overview reaches public presentation with the canonical dish proof after validation', async t => {
   const text = '几道汤都符合这次的方向，主推只是一个起点；每张卡会说明实际用料、用时和与其他选择的差异。';
   let planned;
-  const mf = new Miniflare({ ...worker, bindings, outboundService: async request => {
+  const mf = await createKitchen({ source, bindings, outboundService: async request => {
     planned = planForModel(await request.json());
     return providerStream(text, { reasoning: true });
   } });
@@ -260,7 +256,7 @@ test('a plain-text overview reaches public presentation with the canonical dish 
 test('unsupported model overview text never leaks through public deltas before the checked fallback', async t => {
   const raw = '今天小雪，天气很冷，所以只有这道菜才最合适。';
   let planned;
-  const mf = new Miniflare({ ...worker, bindings, outboundService: async request => {
+  const mf = await createKitchen({ source, bindings, outboundService: async request => {
     planned = planForModel(await request.json());
     return providerStream(JSON.stringify({ reply: raw }));
   } });
@@ -283,7 +279,7 @@ test('invented, reordered or noncanonical model choices cannot replace the serve
     result => ({ ...result, candidates: [] }),
     result => ({ ...result, primary: result.candidates[0], candidates: [result.primary, ...result.candidates.slice(1)] }),
   ]) {
-    const mf = new Miniflare({ ...worker, bindings, outboundService: async request => {
+    const mf = await createKitchen({ source, bindings, outboundService: async request => {
       const body = await request.json();
       const content = JSON.stringify(corrupt({ ...planForModel(body), ...fixtureForModel(body) }));
       return providerStream(content);
@@ -293,12 +289,13 @@ test('invented, reordered or noncanonical model choices cannot replace the serve
     assert.equal(events.at(-1).type, 'error');
     assert.ok(!events.some(event => event.type === 'done'));
     assert.ok(!events.some(event => event.type === 'phase' && event.phase === 'synthesis' && event.status === 'complete'));
+    await mf.dispose();
   }
 });
 
 test('model-written reasons do not override the factual proof and comparison returned to the user', async t => {
   let planned;
-  const mf = new Miniflare({ ...worker, bindings, outboundService: async request => {
+  const mf = await createKitchen({ source, bindings, outboundService: async request => {
     const body = await request.json(); planned = planForModel(body);
     const fabricated = Object.fromEntries([planned.primary, ...planned.candidates].map(id => [id, '天气零下20度，所以必须吃这道菜。']));
     return providerStream(JSON.stringify({ ...planned, ...fixtureForModel(body), reasons: fabricated }));
@@ -312,14 +309,15 @@ test('model-written reasons do not override the factual proof and comparison ret
 
 test('truncated or token-limited upstream streams and missing model configuration cannot become completed replies', async t => {
   for (const options of [{ complete: false }, { finish: 'length' }]) {
-    const mf = new Miniflare({ ...worker, bindings, outboundService: async request =>
+    const mf = await createKitchen({ source, bindings, outboundService: async request =>
       providerStream(JSON.stringify(fixtureForModel(await request.json())), options) });
     t.after(() => mf.dispose());
     const events = await serverEvents(await post(mf));
     assert.equal(events.at(-1).type, 'error');
     assert.ok(!events.some(event => event.type === 'done'));
+    await mf.dispose();
   }
-  const missing = new Miniflare(worker);
+  const missing = await createKitchen({source});
   t.after(() => missing.dispose());
   const events = await serverEvents(await post(missing));
   assert.equal(events.at(-1).type, 'error');
@@ -330,7 +328,7 @@ test('recommendation candidates respect allergies and a new direction while reta
   let catalog;
   const body = { ...input, messages: [{ role: 'user', content: '改为想喝点汤，二十分钟内' }],
     preferences: { ...input.preferences, excluded: ['蛋', '奶'], maxTime: 20 } };
-  const mf = new Miniflare({ ...worker, bindings, outboundService: async request => {
+  const mf = await createKitchen({ source, bindings, outboundService: async request => {
     const data = await request.json();
     const content = data.messages[1].content;
     catalog = JSON.parse(content.slice('应用提供的本轮推荐资料：'.length, content.indexOf('\n\n'))).合格菜谱;
@@ -348,7 +346,7 @@ test('recommendation candidates respect allergies and a new direction while reta
 
 test('follow-up recipe references are rebuilt from catalog IDs and removed when current diet conflicts', async t => {
   const calls = [];
-  const mf = new Miniflare({ ...worker, bindings, outboundService: async request => {
+  const mf = await createKitchen({ source, bindings, outboundService: async request => {
     calls.push(await request.json());
     return Response.json({ choices: [{ message: { content: '按实际配方换算份量。' } }] });
   } });
@@ -381,11 +379,11 @@ test('follow-up recipe references are rebuilt from catalog IDs and removed when 
   assert.equal(calls.length, 2);
 });
 
-test('Miniflare API-response cancellation propagation probe', { timeout: 8000 }, async t => {
+test('Node API-response cancellation propagates to the actual upstream request', { timeout: 8000 }, async t => {
   let upstreamCancelled = false;
   let upstreamSignalAborted = false;
   let upstreamStarted = false;
-  const mf = new Miniflare({ ...worker, bindings, outboundService: async request => {
+  const mf = await createKitchen({ source, bindings, outboundService: async request => {
     upstreamStarted = true;
     request.signal.addEventListener('abort', () => { upstreamSignalAborted = true; }, { once: true });
     return new Response(new ReadableStream({
@@ -412,25 +410,12 @@ test('Miniflare API-response cancellation propagation probe', { timeout: 8000 },
   const deadline = Date.now() + 1500;
   while (!upstreamCancelled && !upstreamSignalAborted && Date.now() < deadline)
     await new Promise(resolve => setTimeout(resolve, 20));
-  if (!upstreamCancelled && !upstreamSignalAborted) {
-    t.skip('Miniflare dispatchFetch did not expose cross-Worker cancellation; native route/dispatcher propagation is checked separately.');
-    return;
-  }
   assert.ok(upstreamCancelled || upstreamSignalAborted);
 });
 
-const cancellationBundle = await build({
-  stdin: { contents: "export {POST} from './app/api/recipe-chat/route'; export {dispatchChatStream} from './lib/ai/dispatcher';", resolveDir: process.cwd() },
-  bundle: true, write: false, platform: 'node', format: 'esm', define: { 'import.meta.env.DEV': 'false' },
-  plugins: [{ name: 'test-only-worker-bindings', setup(bundle) {
-    bundle.onResolve({ filter: /^cloudflare:workers$/ }, () => ({ path: 'bindings', namespace: 'test-bindings' }));
-    bundle.onLoad({ filter: /.*/, namespace: 'test-bindings' }, () => ({ contents: 'export const env = ' + JSON.stringify(bindings) + ';', loader: 'js' }));
-  } }],
-});
-const { POST: directPost, dispatchChatStream } = await import(
-  'data:text/javascript;base64,' + Buffer.from(cancellationBundle.outputFiles[0].text).toString('base64'));
-
 test('native route response cancellation aborts the actual dispatcher fetch and upstream reader', { timeout: 5000 }, async t => {
+  const mf = await createKitchen({source, bindings});
+  t.after(() => mf.dispose());
   let upstreamSignal;
   let readerCancelled = false;
   t.mock.method(globalThis, 'fetch', async (_url, options) => {
@@ -440,10 +425,7 @@ test('native route response cancellation aborts the actual dispatcher fetch and 
       cancel() { readerCancelled = true; },
     }), { headers: { 'Content-Type': 'text/event-stream' } });
   });
-  const response = await directPost(new Request('https://kitchen.example/api/recipe-chat', {
-    method: 'POST', headers: { 'content-type': 'application/json', accept: 'text/event-stream', 'oai-authenticated-user-id': 'test-user' },
-    body: JSON.stringify(input),
-  }));
+  const response = await post(mf);
   const reader = response.body.getReader();
   let received = '';
   while (!received.includes('"phase":"synthesis"')) {
@@ -459,6 +441,9 @@ test('native route response cancellation aborts the actual dispatcher fetch and 
 });
 
 test('dispatcher caller abort reaches fetch signal and cancels upstream reading without another delta', { timeout: 5000 }, async t => {
+  const mf = await createKitchen({source, bindings});
+  t.after(() => mf.dispose());
+  const { dispatchChatStream } = mf.module;
   let upstreamSignal;
   let readerCancelled = false;
   let resolveFirst;

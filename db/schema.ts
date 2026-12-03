@@ -1,4 +1,6 @@
-import { uniqueIndex, index, integer, primaryKey, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { check, uniqueIndex, index, integer, primaryKey, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { sql } from 'drizzle-orm';
+import type { AdapterAccount } from 'next-auth/adapters';
 
 export const profiles = sqliteTable("kitchen_profiles", {
   userId: text("user_id").primaryKey(),
@@ -79,3 +81,65 @@ export const fridgeEvents = sqliteTable("kitchen_fridge_events", {
   day:text("day").notNull(),
   payload:text("payload").notNull(),
 }, t=>[primaryKey({columns:[t.userId,t.revision]}),uniqueIndex("fridge_user_operation").on(t.userId,t.operationId)]);
+
+export const identityLinks = sqliteTable('kitchen_identity_links', {
+  provider: text('provider', { enum: ['clerk', 'descope'] }).notNull(),
+  subject: text('subject').notNull(),
+  userId: text('user_id').notNull(),
+  createdAt: text('created_at').notNull(),
+}, table => [
+  primaryKey({ columns: [table.provider, table.subject] }),
+  uniqueIndex('identity_provider_user').on(table.provider, table.userId),
+  check('identity_provider_supported', sql`${table.provider} IN ('clerk','descope')`),
+]);
+
+export const uploadTickets = sqliteTable('kitchen_upload_tickets', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull(),
+  stagingKey: text('staging_key').notNull().unique(),
+  imageKey: text('image_key').notNull().unique(),
+  mime: text('mime').notNull(),
+  expectedBytes: integer('expected_bytes').notNull(),
+  status: text('status', {enum: ['pending', 'processing', 'complete', 'failed']}).notNull().default('pending'),
+  leaseId: text('lease_id'),
+  leaseExpiresAt: text('lease_expires_at'),
+  createdAt: text('created_at').notNull(),
+  expiresAt: text('expires_at').notNull(),
+}, table => [
+  index('kitchen_upload_tickets_user_created').on(table.userId, table.createdAt),
+  check('upload_ticket_status', sql`${table.status} IN ('pending','processing','complete','failed')`),
+]);
+
+export const authUsers = sqliteTable('auth_users', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  name: text('name'),
+  email: text('email').notNull().unique(),
+  emailVerified: integer('email_verified', { mode: 'timestamp_ms' }),
+  image: text('image'),
+});
+
+export const authAccounts = sqliteTable('auth_accounts', {
+  userId: text('user_id').notNull().references(() => authUsers.id, { onDelete: 'cascade' }),
+  type: text('type').$type<AdapterAccount['type']>().notNull(),
+  provider: text('provider').notNull(),
+  providerAccountId: text('provider_account_id').notNull(),
+  refresh_token: text('refresh_token'),
+  access_token: text('access_token'),
+  expires_at: integer('expires_at'),
+  token_type: text('token_type'),
+  scope: text('scope'),
+  id_token: text('id_token'),
+  session_state: text('session_state'),
+}, table => [primaryKey({ columns: [table.provider, table.providerAccountId] })]);
+
+export const authSessions = sqliteTable('auth_sessions', {
+  sessionToken: text('session_token').primaryKey(),
+  userId: text('user_id').notNull().references(() => authUsers.id, { onDelete: 'cascade' }),
+  expires: integer('expires', { mode: 'timestamp_ms' }).notNull(),
+});
+
+export const authVerificationTokens = sqliteTable('auth_verification_tokens', {
+  identifier: text('identifier').notNull(),
+  token: text('token').notNull(),
+  expires: integer('expires', { mode: 'timestamp_ms' }).notNull(),
+}, table => [primaryKey({ columns: [table.identifier, table.token] })]);

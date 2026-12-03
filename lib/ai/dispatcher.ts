@@ -1,4 +1,4 @@
-import { env } from 'cloudflare:workers';
+import { serverEnvironment } from '../server/runtime-env';
 import { sseData } from './sse';
 
 export type ModelMessage = { role: 'system' | 'user' | 'assistant'; content: string };
@@ -77,7 +77,7 @@ type DispatchOptions = { signal: AbortSignal; maxTokens: number; jsonObject?:boo
 
 /** One provider transport for both response forms; client requests cannot select a target. */
 async function dispatch(capability: string, messages: (ModelMessage|ImageMessage)[], options: DispatchOptions): Promise<string> {
-  const target = targetFor(capability, env as unknown as Bindings);
+  const target = targetFor(capability, serverEnvironment());
   const controller = new AbortController();
   const cancel = () => controller.abort();
   if (options.signal.aborted) controller.abort();

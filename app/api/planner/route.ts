@@ -20,7 +20,7 @@ function validEntries(section:string,rows:unknown[]){
 }
 export async function GET(request:Request){
   try{
-    const user=requireUser(request);
+    const user=await requireUser(request);
     const rows=await database().prepare('SELECT section,data,revision FROM kitchen_planner_state WHERE user_id=?').bind(user.id).all<{section:string;data:string;revision:number}>();
     const output=Object.fromEntries(rows.results.map(r=>[r.section,{value:JSON.parse(r.data),revision:r.revision}]));
     if(await migrated()){const stock=await readFridge(user.id);output.pantry={value:usable(stock),revision:stock.revision};}
@@ -29,7 +29,7 @@ export async function GET(request:Request){
 }
 export async function POST(request:Request){
   try{
-    assertSameOrigin(request);const user=requireUser(request),body=await readJson(request);
+    assertSameOrigin(request);const user=await requireUser(request),body=await readJson(request);
     if(!sections.includes(body.section as typeof sections[number])||!Number.isSafeInteger(body.revision)||(body.revision as number)<0||!Array.isArray(body.value)||body.value.length>400||!validEntries(String(body.section),body.value))throw new HttpError(400,'资料格式有误，请重新打开');
     const value=JSON.stringify(body.value);if(value.length>27000)throw new HttpError(400,'记录过多，请先整理较早记录');
     const now=new Date().toISOString(),db=database(),rev=Number(body.revision),section=String(body.section);
