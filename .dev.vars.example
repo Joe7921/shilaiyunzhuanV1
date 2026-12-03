@@ -1,0 +1,6 @@
+# 复制为 .dev.vars，仅在本机填入实际模型 ID 和对应供应商的密钥。
+# 地址填到 /v1，服务端调度器会拼接 /chat/completions。
+AI_PROVIDERS='{"siliconflow":{"baseURL":"https://api.siliconflow.cn/v1","apiKeyEnv":"SILICONFLOW_API_KEY"},"modelscope":{"baseURL":"https://api-inference.modelscope.cn/v1","apiKeyEnv":"MODELSCOPE_API_TOKEN"}}'
+AI_ROUTES='{"recipe.chat":{"provider":"siliconflow","model":"替换为该平台完整模型ID"},"fridge.import":{"provider":"modelscope","model":"替换为支持图片输入的模型ID"}}'
+SILICONFLOW_API_KEY=
+MODELSCOPE_API_TOKEN=

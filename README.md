@@ -4,11 +4,20 @@
 
 ## 当前版本
 
-首页提供四季窗景和六种节日厨房。日历、星座抽签、转盘、八项厨房规划、饭本与拍照识别共用菜谱库。拍照模型在设备上运行，用户核对菜名与份量后再按菜谱或食物成分估算热量。
+V2 首页是灵感厨房。输入食材、口味或想法就能进入 AI 菜谱对话。开启美食占卜后，可先抽食签或点亮星座，再带着结果继续聊。饮食偏好保存在设备，生成时会随本轮对话发给配置的模型。星座模式只需选择星座。菜谱、探索和饭本沿用既有功能。详细去向见[功能盘点](docs/食来运转-重构前功能盘点.md)。
 
 - 饭搭子小馆入口为 `#table/match`、`#table/wheel` 和 `#table/mood`。同屏轮流填写，或请朋友从 `#table/card` 复制自己的口味卡。组桌信息保存在这次浏览器会话，分享由本人发起。
 - 美食与甜品盲盒分别使用 `#blindbox` 与 `#dessert`。甜品参考食谱、动手与总耗时在详情页，图片署名和授权位于对应配图下。
 - 运行 `node --test tests/*.test.mjs lib/calendar/calendar.test.mjs` 验证菜谱、筛选、多人匹配、盲盒、节日、真实设备端视觉模型及数据库兼容性。
+
+## 统一 AI 调度
+
+本地开发时将 [.dev.vars.example](.dev.vars.example) 复制为 `.dev.vars`。在 `AI_ROUTES` 设置平台别名和该平台的完整模型 ID，在对应的密钥变量填入自己的 API Key，然后重启本地预览。托管环境使用同名 Worker 配置和服务端密钥。
+
+- `AI_PROVIDERS` 指定每个平台的 HTTPS 接口地址及密钥变量名。示例包括[硅基流动](https://docs.siliconflow.cn/docs/userguide/quickstart)和[魔搭](https://modelscope.cn/docs/model-service/API-Inference/intro)。
+- `AI_ROUTES` 将任务映射到一个平台和模型。例如 `{"recipe.chat":{"provider":"modelscope","model":"你的完整模型ID"}}`。特定模型有需要时，可在同一路由的 `params` 中配置 `enable_thinking`、`max_tokens`、`temperature` 或 `top_p`。
+- 前端统一调用 `runAiTask`。普通对话和两种占卜对话共用 `recipe.chat`，所有外部模型请求由服务端的 `dispatchChat` 发出。照片识别 `meal.identify` 和厨艺分析 `cook.assess` 通过同一任务入口在设备上执行。
+- 对话保存在当前浏览器标签页。模型收到本轮问题、最近对话、饮食条件和选定的占卜结果。未配置模型时，输入与占卜结果保留，可在配置生效后重试。
 
 ## V1 初次上线记录
 

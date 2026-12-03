@@ -1,0 +1,75 @@
+/* Independent conversation bubbles and compact, expandable tool receipts. */
+.rp-host-row { display:flex; align-items:center; gap:12px; }
+.rp-host { width:100px; flex:none; transform-origin:top left; position:relative; z-index:2; }
+.rp-host .diviner-portrait { width:100%; }
+.rp-greeting { max-width:330px; border-radius:22px; background:#fff9ebdf; padding:11px 15px; }
+.rp-greeting > span { display:flex; align-items:center; gap:6px; font-size:.75rem; color:#986548; }
+.rp-greeting p { margin:4px 0 0; line-height:1.6; color:#614b39; }
+.rp-round { width:100%; min-width:0; }
+.rp-process-frame { overflow:clip; padding:1px; }
+.rp-steps { display:grid; gap:17px; padding-bottom:14px; }
+.rp-step { display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; }
+.rp-speech { width:fit-content; max-width:min(94%,560px); min-height:43px; padding:12px 16px; margin:0;
+  border-radius:23px; background:#fffaf0ed; color:#614735; font-size:14px; line-height:1.75;
+  box-shadow:0 3px 13px #78563509; animation:rp-emerge .7s cubic-bezier(.2,.7,.25,1) both; }
+.rp-caret { display:inline-block; width:2px; height:1em; vertical-align:-.1em; margin-left:3px; background:#b79469; animation:rp-caret 1s ease infinite; }
+.rp-tool { max-width:100%; color:#80664d; border-radius:18px; background:#efe7d885; animation:rp-tool-in .55s ease both; }
+.rp-tool > summary { display:flex; align-items:center; gap:7px; min-height:35px; max-width:100%; padding:7px 12px; list-style:none; cursor:pointer; font-size:11px; line-height:1.5; }
+.rp-tool > summary > span { min-width:0; overflow-wrap:anywhere; }
+.rp-tool > summary svg:last-child { margin-left:3px; width:12px; }
+.rp-tool[open] { width:min(100%,600px); }
+.rp-tool-detail { padding:2px 14px 12px; max-height:210px; overflow-y:auto; font-size:12px; line-height:1.75; }
+.rp-tool-detail > strong { font-weight:600; }
+.rp-tool-detail p { margin-top:6px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.rp-process { margin:0 0 14px; border:0; background:transparent; }
+.rp-process > summary { display:flex; align-items:center; gap:6px; width:fit-content; padding:8px 12px; cursor:pointer;
+  border-radius:19px; background:#f1e8d6a6; color:#896440; font-size:11px; list-style:none; }
+.rp-process > summary svg:last-child { margin-left:5px; }
+.rp-process[open] > summary { margin-bottom:10px; }
+.rp-process .rp-steps { gap:8px; }
+.rp-process .rp-tool { animation:none; }
+.kitchen-home .kchat-turn.kchat-assistant { background:transparent; border:0; padding:0; box-shadow:none; animation:none; }
+.kitchen-home .kchat-turn { margin-bottom:18px; }
+.kitchen-home .kchat-user p { border-radius:22px; font-size:13px; line-height:1.7; padding:10px 15px; background:#ebdbc1e8; }
+.rp-reply { max-width:100%; background:#fffaf0ed; border-radius:23px; padding:14px 17px; margin:3px 0 13px; box-shadow:0 4px 16px #76542d09; animation:rp-emerge .65s ease both; }
+.rp-reply .kchat-speaker { font-size:11px; margin-bottom:7px; color:#a27750; }
+.rp-reply .kchat-prose { font-size:14px; line-height:1.8; }
+.rp-reply .kchat-copy { font-size:11px; margin-top:5px; }
+.rp-recommendations { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0; animation:rp-emerge .7s ease both; }
+.rp-dish { min-width:0; border:1px solid #e2ccb0; border-radius:22px; padding:12px; background:#fff9ecef; }
+.rp-dish.rp-primary { grid-column:1/-1; border-color:#ceae7d; background:linear-gradient(130deg,#fff1d5f2,#fff9ebed); }
+.rp-dish-intro { display:flex; align-items:center; gap:11px; }
+.rp-dish .dish-photo { width:48px; height:48px; object-fit:cover; border-radius:13px; flex:none; }
+.rp-primary .dish-photo { width:72px; height:64px; }
+.rp-dish-label { display:block; font-size:10px; color:#9b7650; margin-bottom:3px; }
+.rp-dish h3 { margin:0; font:700 16px/1.4 var(--kh-serif); color:#59422e; }
+.rp-primary h3 { font-size:21px; }
+.rp-dish-meta { display:flex; align-items:center; gap:4px; font-size:10px; color:#99816b; margin-top:5px; }
+.rp-dish-reason { font-size:12px; line-height:1.75; color:#745c45; margin:10px 0; }
+.rp-dish:not(.rp-primary) .dish-photo { display:none; }
+.rp-dish:not(.rp-primary) .rp-dish-reason { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.rp-recipe > summary { display:flex; align-items:center; gap:5px; cursor:pointer; color:#8b5941; font-size:11px; list-style:none; }
+.rp-recipe > summary svg:last-child { margin-left:auto; }
+.rp-recommendations:has(.rp-recipe[open]) .rp-dish:has(.rp-recipe[open]) { grid-column:1/-1; }
+.rp-recipe .kitchen-recipe { margin-top:12px; }
+.rp-result-status { display:flex; align-items:baseline; gap:7px; color:#866347; padding:10px 13px; background:#fff6e7df; border-radius:20px; margin-top:10px; font-size:12px; line-height:1.7; }
+.rp-result-status svg { flex:none; }.rp-result-status a { text-decoration:underline; }
+.rp-connecting { display:flex; align-items:center; gap:8px; width:fit-content; color:#8c755f; min-height:43px; padding:10px 15px; background:#fff9e9df; border-radius:22px; font-size:12px; }
+.rp-connecting > span { width:6px; height:6px; border-radius:100%; background:#bc9566; animation:rp-caret 1s ease infinite; }
+.rp-spinning { animation:rp-spin 1.3s linear infinite; }
+.rp-retry { display:inline-flex; align-items:center; gap:6px; color:#8a6146; font-size:12px; margin:9px 3px; padding:5px 8px; }
+.rp-retry:disabled { opacity:.5; }
+@keyframes rp-spin { to { transform:rotate(1turn); } }
+@keyframes rp-caret { 50% { opacity:.25; } }
+@keyframes rp-emerge { from {opacity:0; transform:translateY(36px) scale(.96)} to {opacity:1; transform:none} }
+@keyframes rp-tool-in { from {opacity:0; transform:translateY(13px) scale(.97)} to {opacity:1; transform:none} }
+@media(max-width:700px) {
+  .rp-speech { font-size:13px; max-width:96%; padding:11px 14px; }
+  .rp-steps { gap:14px; }.rp-tool > summary { font-size:10px; }
+  .rp-recommendations { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .rp-dish { padding:11px; }.rp-primary h3 { font-size:20px; }
+  .rp-reply { padding:12px 14px; }.rp-reply .kchat-prose { font-size:13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rp-chat *, .rp-chat *::before, .rp-chat *::after { animation:none!important; transition:none!important; }
+}

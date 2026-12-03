@@ -1,4 +1,4 @@
-import { index, integer, primaryKey, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { uniqueIndex, index, integer, primaryKey, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const profiles = sqliteTable("kitchen_profiles", {
   userId: text("user_id").primaryKey(),
@@ -71,3 +71,11 @@ export const plannerState = sqliteTable("kitchen_planner_state", {
   revision: integer("revision").notNull(),
   updatedAt: text("updated_at").notNull(),
 }, table => [primaryKey({columns:[table.userId,table.section]})]);
+
+export const fridgeEvents = sqliteTable("kitchen_fridge_events", {
+  userId:text("user_id").notNull(),
+  revision:integer("revision").notNull(),
+  operationId:text("operation_id").notNull(),
+  day:text("day").notNull(),
+  payload:text("payload").notNull(),
+}, t=>[primaryKey({columns:[t.userId,t.revision]}),uniqueIndex("fridge_user_operation").on(t.userId,t.operationId)]);

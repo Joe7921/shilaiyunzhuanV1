@@ -1,0 +1,75 @@
+@keyframes rc-reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+.rc-form {
+  --rc-accent: #674a55;
+  font-family: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  position: relative; isolation: isolate; width: 100%; padding: 20px 18px 14px;
+  border: 1px solid transparent; border-radius: 25px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(118deg,#dbba91 0%,#dcc6c1 32%,#d7d3e6 67%,#acbdcf 100%) border-box;
+  box-shadow: 0 13px 34px -17px #62494449, 0 4px 11px -7px #8a8279;
+  text-align: left; transition: box-shadow .3s; color: #392e32;
+}
+.rc-form::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -8px;
+  border-radius: inherit; box-shadow: -8px -4px 30px -11px #efceb562, 9px 5px 30px -12px #c5cfee80;
+  transition: opacity .4s; opacity: .62;
+}
+.rc-form[data-reading="true"] {
+  --rc-accent: #6b4b78;
+  background: linear-gradient(#fff,#fff) padding-box, linear-gradient(110deg,#edaa78,#ddc6ae 25%,#d9b4e7 58%,#94b9df 86%,#9acdbc) border-box;
+}
+.rc-form:focus-within { box-shadow: 0 14px 37px -17px #62494450, 0 0 0 2px #bc9e8b28; }
+.rc-form[data-reading="true"]::before { opacity: .98; }
+.rc-input {
+  display: block; width: 100%; min-height: clamp(66px, 8.5vh, 95px); max-height: 220px;
+  padding: 0 5px; resize: none; overflow: auto; outline: none; border: 0; border-radius: 0;
+  box-shadow: none; background: transparent; color: #332d31;
+  font-size: 1.04rem; line-height: 1.65; caret-color: var(--rc-accent);
+}
+.rc-form .rc-input:focus-visible { outline: none; }
+.rc-input::placeholder { color: #807875; opacity: 1; }
+.rc-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 7px; }
+.rc-prefs { margin-right:auto; width:40px; height:40px; border:1px solid #ded9d7; border-radius:12px; display:grid; place-items:center; background:white; color:#5f5158; }
+.rc-prefs:hover { border-color:#b9aba6; }
+.rc-picker { position: relative; }
+.rc-mode {
+  border: 1px solid #ded9d7; border-radius: 12px; background: #fff;
+  color: #534a4b; min-height: 39px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; padding: 6px 12px; font-size: .85rem; font-weight: 550; line-height: 1.4;
+}
+button.rc-mode:hover, .rc-mode[aria-expanded="true"] { background: #f8f5f2; border-color: #bfb3b3; }
+.rc-mode[data-reading="true"] { border-color: #d9c9de; background: #f8f2f8; color: #6b4b78; }
+.rc-mode-fixed { border: 0; background: transparent; min-height: 32px; }
+.rc-menu {
+  position: absolute; z-index: 5; right: 0; bottom: calc(100% + 7px); width: 170px;
+  border: 1px solid #e4dcdb; border-radius: 14px; padding: 5px; background: #fff;
+  box-shadow: 0 9px 27px #48384026; animation: rc-reveal .16s ease-out;
+}
+.rc-menu button {
+  display: grid; grid-template-columns: 18px 1fr 17px; gap: 9px; align-items: center;
+  min-height: 39px; width: 100%; padding: 7px 9px; border-radius: 8px;
+  text-align: left; font-size: .88rem; color: #50454b;
+}
+.rc-menu button:hover, .rc-menu button:focus { outline: none; background: #f6f1ec; }
+.rc-menu [aria-checked="true"] { font-weight: 650; color: #724d61; }
+.rc-send {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0;
+  color: #fff; background: var(--rc-accent); border-radius: 12px; transition: background .15s, transform .15s;
+}
+.rc-send:hover:enabled { background: #3c3039; transform: translateY(-1px); }
+.rc-form .rc-send:disabled { opacity: 1; background: #e9e5e3; color: #807678; }
+.rc-spinner { animation: rc-spin 1s linear infinite; }
+@keyframes rc-spin { to { transform: rotate(1turn); } }
+.rc-form-compact { border-radius: 19px; padding: 12px 14px 10px; }
+.rc-form-compact .rc-input { font-size: .97rem; min-height: 46px; }
+.rc-form-compact .rc-toolbar { margin-top: 2px; }
+.rc-form-compact::before { display: none; }
+
+@media (max-width: 700px) {
+  .rc-form { border-radius: 21px; padding: 15px 12px 11px; }
+  .rc-input { min-height: 74px; font-size: 16px; }
+  .rc-form-compact { border-radius: 16px; padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-form * { transition: none; animation: none; }
+}

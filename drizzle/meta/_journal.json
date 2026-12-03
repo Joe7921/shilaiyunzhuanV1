@@ -22,6 +22,13 @@
       "when": 1795667375291,
       "tag": "0002_confirmed_meal",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796310786709,
+      "tag": "0003_my_fridge",
+      "breakpoints": true
     }
   ]
 }

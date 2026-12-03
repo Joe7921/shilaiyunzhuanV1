@@ -1,0 +1,373 @@
+.kitchen-home .quiet-kitchen {
+  --quiet-land: url("/images/palace/spring.webp");
+}
+
+.kitchen-home .quiet-kitchen[data-season="summer"] {
+  --quiet-land: url("/images/palace/summer.webp");
+}
+
+.kitchen-home .quiet-kitchen[data-season="autumn"] {
+  --quiet-land: url("/images/palace/autumn.webp");
+}
+
+.kitchen-home .quiet-kitchen[data-season="winter"] {
+  --quiet-land: url("/images/palace/winter.webp");
+}
+
+.kitchen-home .quiet-kitchen {
+  --q-wall: #f8efdd;
+  --q-air: #fff8eb;
+  --q-sky: #bfdcec;
+}
+
+.kitchen-home .quiet-kitchen[data-season=summer] {
+  --q-wall: #f1efdb;
+  --q-air: #f9f9ea;
+  --q-sky: #badde9;
+}
+
+.kitchen-home .quiet-kitchen[data-season=autumn] {
+  --q-wall: #f8ead7;
+  --q-air: #fff5e5;
+  --q-sky: #d1dce7;
+}
+
+.kitchen-home .quiet-kitchen[data-season=winter] {
+  --q-wall: #edeae5;
+  --q-air: #f8f5f0;
+  --q-sky: #c4d4e9;
+}
+
+.kitchen-home .quiet-kitchen {
+  --plaster: url("/images/kitchen-home/plaster.webp");
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  isolation: isolate;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 51% 38%,var(--q-air) 10%,var(--q-wall) 84%);
+  opacity: 1;
+}
+
+.kitchen-home .quiet-kitchen::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: var(--plaster);
+  background-size: 510px 77px;
+  opacity: .078;
+  mix-blend-mode: multiply;
+}
+
+.kitchen-home .quiet-kitchen::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--table-depth) + 13%);
+  content: "";
+  background: var(--plaster) center / 720px 110px;
+  opacity: .24;
+  mask-image: linear-gradient(transparent,#000 66%);
+}
+
+.kitchen-home .q-bay {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: -1px;
+  transform: translateX(-50%);
+  width: min(84%,1640px);
+  height: 78%;
+  --cap-h: clamp(116px,27.3vw,41svh);
+  --hem-h: clamp(38px,6.8vw,9.7svh);
+}
+
+.kitchen-home .q-bay::before {
+  content: "";
+  position: absolute;
+  left: 9.8%;
+  right: 9.7%;
+  bottom: calc(var(--hem-h)*.54);
+  height: 2px;
+  background: #bca27c;
+  opacity: .35;
+}
+
+.kitchen-home .q-land {
+  position: absolute;
+  inset: 0;
+  background-image: var(--quiet-land);
+  background-size: 81% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .48;
+  filter: saturate(.76);
+  mask-image: url("/images/kitchen-home/cap-mask.png"),url("/images/kitchen-home/stem-mask.png"),url("/images/kitchen-home/hem-mask.png");
+  mask-mode: alpha;
+  mask-repeat: no-repeat;
+  mask-position: 0 0,0 var(--cap-h),0 100%;
+  mask-size: 100% var(--cap-h),100% calc(100% - var(--cap-h) - var(--hem-h) + 1px),100% var(--hem-h);
+}
+
+.kitchen-home .q-trim {
+  position: absolute;
+  right: 0;
+  left: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  opacity: .46;
+  filter: saturate(.72);
+}
+
+.kitchen-home .q-cap {
+  top: 0;
+  height: var(--cap-h);
+  background-image: url("/images/kitchen-home/cap.webp");
+}
+
+.kitchen-home .q-stem {
+  top: calc(var(--cap-h) - .2px);
+  bottom: calc(var(--hem-h) - .2px);
+  background-image: url("/images/kitchen-home/stem.webp");
+}
+
+.kitchen-home .q-hem {
+  bottom: 0;
+  height: var(--hem-h);
+  background-image: url("/images/kitchen-home/hem.webp");
+}
+
+.kitchen-home .q-sill {
+  position: absolute;
+  left: 5.6%;
+  right: 5.6%;
+  bottom: calc(var(--hem-h)*.54 - 8px);
+  height: 9px;
+  border: 1px solid #d5bd96;
+  border-top-color: #fff4da;
+  border-radius: 3px;
+  background: linear-gradient(#fae7c7,#ebd2ad);
+  box-shadow: 0 3px 5px #9e805118;
+  opacity: .78;
+}
+
+.kitchen-home .worktable {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--table-depth);
+  pointer-events: none;
+}
+
+.kitchen-home .q-counter {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px #86654245);
+}
+
+.kitchen-home .q-counter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--table-silhouette);
+  background: linear-gradient(to bottom,#fff4dd2e,#fff3d833 68%,#ffedd51f),url("/images/kitchen-home/tabletop.webp") center bottom / var(--counter-art-width,100%) 100% no-repeat;
+  filter: saturate(.73);
+}
+
+@media (max-width:850px) {
+  .kitchen-home .q-bay {
+    width: 93%;
+    height: 78%;
+    --cap-h: clamp(122px,29.9vw,40svh);
+    --hem-h: clamp(31px,7.6vw,8svh);
+  }
+}
+
+@media (max-width:600px) {
+  .kitchen-home .q-bay {
+    width: 100.8%;
+    height: 77%;
+    --cap-h: clamp(95px,32.5vw,29svh);
+    --hem-h: clamp(29px,8.2vw,7svh);
+  }
+
+  .kitchen-home .q-land {
+    background: linear-gradient(160deg,var(--q-sky),#e2eaf0 72%);
+    opacity: .44;
+  }
+
+  .kitchen-home .q-land::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 76%;
+    background: var(--quiet-land) 74% bottom / cover no-repeat;
+    mask-image: linear-gradient(to bottom,transparent,#000 14%);
+  }
+
+  .kitchen-home .q-trim {
+    opacity: .41;
+  }
+
+  .kitchen-home .q-counter {
+    --counter-art-width: max(145%,630px);
+  }
+}
+
+@media (max-height:540px) and (min-width:601px) {
+  .kitchen-home .q-bay {
+    height: 83%;
+    --cap-h: 38svh;
+    --hem-h: 9svh;
+  }
+}
+
+@media (forced-colors:active) {
+  .kitchen-home .quiet-kitchen,.kitchen-home .q-counter {
+    display: none;
+  }
+}
+
+.kitchen-home .q-counter > svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.kitchen-home .kb-stage,.kitchen-home .kb-food,.kitchen-home .kb-flare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kitchen-home .kb-stage {
+  z-index: 1;
+  overflow: clip;
+  isolation: isolate;
+  /* The window remains translucent to the kitchen illustration throughout the burst. */
+  -webkit-mask: linear-gradient(#000,#000),linear-gradient(#000,#000) var(--quiet-x,0px) var(--quiet-y,0px) / var(--quiet-width,0px) var(--quiet-height,0px) no-repeat;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000,#000),linear-gradient(#000,#000) var(--quiet-x,0px) var(--quiet-y,0px) / var(--quiet-width,0px) var(--quiet-height,0px) no-repeat;
+  mask-composite: exclude;
+}
+
+.kitchen-home .kb-stage .kb-item.sticker {
+  --angle: 0deg;
+  left: var(--kx,50%);
+  top: var(--ky,50%);
+  width: var(--kw,54px);
+  height: var(--kh,50px);
+  aspect-ratio: auto;
+  display: block;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  will-change: auto;
+}
+
+.kitchen-home .kb-stage .kb-item.sticker[hidden] {
+  display: none !important;
+}
+
+.kitchen-home .kb-stage .kb-item.settled {
+  opacity: 1;
+}
+
+.kitchen-home .kb-stage .kb-item.flight {
+  will-change: transform,opacity;
+}
+
+.kitchen-home .kb-stage .kb-picture {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  transform: rotate(var(--angle));
+  filter: drop-shadow(1.4px 0 0 #fff9ed) drop-shadow(-1.4px 0 0 #fff9ed) drop-shadow(0 1.6px 0 #fff8e7) drop-shadow(0 3px 2px #61463736);
+}
+
+.kitchen-home .kb-stage .settled .kb-picture {
+  animation: kb-bob var(--kb-period,5s) ease-in-out var(--kb-phase,-.8s) infinite alternate;
+}
+
+@keyframes kb-bob {
+  from {
+    transform: translateY(.8px) rotate(var(--angle));
+  }
+
+  to {
+    transform: translateY(-2.6px) rotate(calc(var(--angle) + 1.8deg));
+  }
+}
+
+.kitchen-home .kb-flare {
+  z-index: 3;
+}
+
+.kitchen-home .kb-stage svg.kb-trails {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.kitchen-home .kb-stage .kb-trails path {
+  filter: drop-shadow(0 1px 0 #fff2c8);
+}
+
+.kitchen-home .kb-star,.kitchen-home .kb-petal,.kitchen-home .kb-tick {
+  position: absolute;
+  left: var(--ox);
+  top: var(--oy);
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kitchen-home .kb-star {
+  clip-path: polygon(50% 0,61% 35%,100% 50%,62% 63%,50% 100%,38% 64%,0 50%,37% 37%);
+  background: #ffdf85;
+}
+
+.kitchen-home .kb-tick {
+  height: 3px;
+  width: clamp(20px,2.9vw,54px);
+  border-radius: 100%;
+  background: linear-gradient(90deg,transparent,#d7a05f 55%,#ffe4a0);
+  transform-origin: center;
+}
+
+.kitchen-home .kb-petal {
+  border-radius: 76% 12% 73% 22%;
+  background: var(--kb-color,#d98c7e);
+  box-shadow: inset 0 -1px 0 #a6585124;
+}
+
+@media (max-width:720px) {
+  .kitchen-home .kb-tick {
+    height: 2px;
+    width: 22px;
+  }
+
+  .kitchen-home .kb-stage .kb-picture {
+    filter: drop-shadow(1px 0 0 #fff9ed) drop-shadow(-1px 0 0 #fff9ed) drop-shadow(0 1.4px 0 #fff8e7) drop-shadow(0 2px 1px #65442f33);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .kitchen-home .kb-stage .kb-picture {
+    animation: none !important;
+  }
+
+  .kitchen-home .kb-flare {
+    display: none !important;
+  }
+}

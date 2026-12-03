@@ -5,7 +5,7 @@ import { Camera, Plus, Heart, LockKeyhole, Users, Trash2, RefreshCw, ImagePlus, 
 import { recipes, type Recipe } from '@/lib/recipes';
 import { api, formatDate, type Post, type User } from '@/lib/client';
 import {MealConfirmation} from './meal-confirmation';
-import {identifyDish,type SuggestedDish} from '@/lib/vision/prediction';
+import { runAiTask, type AiTaskResult } from '@/lib/ai/tasks';
 import type {Meal} from '@/lib/vision/meal';
 import { Empty, FoodImage } from './ui';
 
@@ -55,14 +55,15 @@ export function RecordForm({user,initialRecipe,onSaved,onLogin}:{user:User|null;
  const [title,setTitle]=useState(initialRecipe?.title||''),[body,setBody]=useState('');
  const [visibility,setVisibility]=useState<'private'|'community'>('private');
  const [photo,setPhoto]=useState<{url:string;file?:File}|null>(null),[busy,setBusy]=useState(false),[saving,setSaving]=useState(false);
- const [candidates,setCandidates]=useState<SuggestedDish[]|null>(null),[confirmed,setConfirmed]=useState<Meal|null>(null);
+ const [candidates,setCandidates]=useState<AiTaskResult<'meal.identify'>|null>(null),[confirmed,setConfirmed]=useState<Meal|null>(null);
  const [generation,bump]=useState(0),[error,setError]=useState(''),[scanError,setScanError]=useState(''),[manual,setManual]=useState(''),[showManual,setShowManual]=useState(false),[needsConfirm,setNeedsConfirm]=useState(false);
- const input=useRef<HTMLInputElement>(null),img=useRef<HTMLImageElement>(null),seq=useRef(0),uploaded=useRef(''),savingRef=useRef(false);
- useEffect(()=>()=>{seq.current++},[]);
+ const input=useRef<HTMLInputElement>(null),img=useRef<HTMLImageElement>(null),scanRequest=useRef<AbortController|null>(null),uploaded=useRef(''),savingRef=useRef(false);
+ useEffect(()=>()=>{scanRequest.current?.abort();scanRequest.current=null},[]);
  useEffect(()=>()=>{if(photo?.url.startsWith('blob:'))URL.revokeObjectURL(photo.url)},[photo]);
  function resetEstimate(){setConfirmed(null);setManual('');setShowManual(false);setNeedsConfirm(true);}
+ function stopScan(){scanRequest.current?.abort();scanRequest.current=null;setBusy(false);}
  function replace(p:typeof photo){
-   seq.current++;uploaded.current='';setPhoto(p);setCandidates(null);setError('');setScanError('');setBusy(false);setConfirmed(null);setManual('');setShowManual(false);setNeedsConfirm(false);bump(x=>x+1);
+   stopScan();uploaded.current='';setPhoto(p);setCandidates(null);setError('');setScanError('');setConfirmed(null);setManual('');setShowManual(false);setNeedsConfirm(false);bump(x=>x+1);
  }
  function choose(file?:File){
    if(input.current)input.current.value='';if(!file)return;
@@ -70,10 +71,12 @@ export function RecordForm({user,initialRecipe,onSaved,onLogin}:{user:User|null;
    replace({url:URL.createObjectURL(file),file});
  }
  async function scan(){
-   if(!photo||!img.current||busy)return;const request=++seq.current;resetEstimate();setCandidates(null);bump(n=>n+1);setScanError('');setBusy(true);
-   try{const found=await identifyDish(img.current);if(seq.current===request)setCandidates(found);}
-   catch{if(seq.current===request)setScanError('本机模型未能完成识别。请检查网络后重试，也可手动选菜。');}
-   finally{if(seq.current===request)setBusy(false);}
+   if(!photo||!img.current||scanRequest.current)return;
+   const request=new AbortController();scanRequest.current=request;
+   resetEstimate();setCandidates(null);bump(n=>n+1);setScanError('');setBusy(true);
+   try{const found=await runAiTask('meal.identify',{image:img.current},{signal:request.signal});if(!request.signal.aborted)setCandidates(found);}
+   catch{if(!request.signal.aborted)setScanError('本机模型未能完成识别。请检查网络后重试，也可手动选菜。');}
+   finally{if(scanRequest.current===request){scanRequest.current=null;setBusy(false);}}
  }
  function accept(m:Meal){setConfirmed(m);setNeedsConfirm(false);setManual('');setShowManual(false);setError('');if(!title.trim()||recipes.some(r=>r.title===title))setTitle(m.items.map(x=>x.title).join('、').slice(0,80));}
  async function submit(e:React.FormEvent){
@@ -94,7 +97,7 @@ export function RecordForm({user,initialRecipe,onSaved,onLogin}:{user:User|null;
  <div className="scan-bar">{photo?<button type="button" className="primary-button" disabled={busy} onClick={scan}>{busy?<LoaderCircle size={16} className="spin"/>:<Sparkles size={16}/>} {busy?'正在本机识别…':candidates?'再识别一次':'识别照片中的菜品'}</button>:<button type="button" className="text-button" onClick={()=>replace({url:'/images/world/kung-pao-chicken.webp'})}>用宫保鸡丁示例试试</button>}</div>
  <p className="muted">照片在本机识别，首次使用需下载模型。只有保存饭本时才上传你选择的照片。</p>{busy&&<p role="status">正在准备模型并读取照片，请稍候。</p>}{scanError&&<p role="alert" className="inline-error">{scanError}</p>}
  <MealConfirmation key={generation} suggestions={candidates} initialId={photo?'':initialRecipe?.id||''} onChange={resetEstimate} onConfirm={accept} confirmed={confirmed}/>
- <button type="button" className="text-button" onClick={()=>{setShowManual(true);setNeedsConfirm(false);setConfirmed(null);setCandidates(null);setManual('');bump(n=>n+1)}}>只记照片或手填热量</button>{showManual&&<label className="form-label">手填热量（千卡，可留空）<input className="field" type="number" min="0" max="20000" value={manual} onChange={e=>setManual(e.target.value)}/></label>}
+ <button type="button" className="text-button" onClick={()=>{stopScan();setScanError('');setShowManual(true);setNeedsConfirm(false);setConfirmed(null);setCandidates(null);setManual('');bump(n=>n+1)}}>只记照片或手填热量</button>{showManual&&<label className="form-label">手填热量（千卡，可留空）<input className="field" type="number" min="0" max="20000" value={manual} onChange={e=>setManual(e.target.value)}/></label>}
  <label className="form-label" htmlFor="record-title">今天吃了什么？</label><input id="record-title" className="field" maxLength={80} value={title} onChange={e=>setTitle(e.target.value)} placeholder="给这顿饭起个名字"/>
  <label className="form-label" htmlFor="record-body">给这餐写句话</label><textarea id="record-body" className="field" rows={2} maxLength={1000} value={body} onChange={e=>setBody(e.target.value)} placeholder="记下做法、口感或心情"/>
  <fieldset className="visibility-field"><legend>这份记录谁可以看？</legend>{(['private','community'] as const).map(v=><label key={v} className={visibility===v?'selected':''}><input type="radio" name="visibility" checked={visibility===v} onChange={()=>setVisibility(v)}/>{v==='private'?<LockKeyhole size={16}/>:<Users size={16}/>} {v==='private'?'仅自己可见':'发布到小饭圈'}</label>)}</fieldset>

@@ -8,7 +8,8 @@ function release(){
   worker?.terminate();
   worker=undefined;
 }
-export async function predict(canvas:HTMLCanvasElement):Promise<Category[]>{
+export async function predict(canvas:HTMLCanvasElement,signal?:AbortSignal):Promise<Category[]>{
+  signal?.throwIfAborted();
   if(active)throw Error('上一张照片正在识别。');
   active=true;
   clearTimeout(idle);
@@ -22,15 +23,23 @@ export async function predict(canvas:HTMLCanvasElement):Promise<Category[]>{
     }
     const engine=worker??=new Worker('/vision/aiy-v1/classifier-worker.js');
     return await new Promise<Category[]>((resolve,reject)=>{
-      const fail=()=>{clearTimeout(timeout);release();reject(Error('设备上的识别引擎未能运行。'));};
+      function clean() {
+        clearTimeout(timeout);
+        signal?.removeEventListener('abort', abort);
+        engine.onerror=null;
+        engine.onmessage=null;
+      }
+      function fail() { clean(); release(); reject(Error('设备上的识别引擎未能运行。')); }
+      function abort() { clean(); release(); reject(signal?.reason); }
       const timeout=setTimeout(fail,120000);
+      signal?.addEventListener('abort',abort,{once:true});
       engine.onerror=fail;
       engine.onmessage=({data})=>{
-        clearTimeout(timeout);
         if(!Array.isArray(data?.ranks)){fail();return;}
+        clean();
         resolve(data.ranks);
       };
-      engine.postMessage(rgb,[rgb.buffer]);
+      try { engine.postMessage(rgb,[rgb.buffer]); } catch { fail(); }
     });
   }finally{active=false;idle=setTimeout(release,45000);}
 }

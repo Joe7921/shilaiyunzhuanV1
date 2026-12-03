@@ -7,7 +7,8 @@ import {FoodImage} from './ui';
 export default function BlindBox({dessert,candidates,open,onPrefs}:{dessert:boolean;candidates:Recipe[];open:(r:Recipe)=>void;onPrefs:()=>void}){
  const [quick,setQuick]=useState(false),[noOven,setNoOven]=useState(false);
  const pool=useMemo(()=>boxPool(candidates,dessert,quick,noOven),[candidates,dessert,quick,noOven]);
- return <section className="box-page page-content"><header className="box-hero"><img src="/images/brand/dessert-tea.webp" alt="圆眼橘猫和小鸭在甜品台前打开缎带礼盒"/><div><p className="table-stamp"><Gift size={17}/> 食来运转</p><h1>{dessert?'甜品盲盒':'美食盲盒'}</h1><p>{dessert?'给今天留一口甜的。':'下一餐，揭晓一道家常好味。'}</p></div></header><nav className="box-tabs" aria-label="选择盲盒"><a href="#blindbox" aria-current={!dessert?'page':undefined}><ChefHat size={18}/>美食盲盒</a><a href="#dessert" aria-current={dessert?'page':undefined}><CakeSlice size={18}/>甜品盲盒</a></nav>
+ return <section className="box-page page-content kitchen-tool-page"><header className="kitchen-tool-heading"><h1>美食盲盒</h1>
+ <nav className="blindbox-kind" aria-label="选择盲盒"><a href="#blindbox" aria-current={!dessert?'page':undefined}><ChefHat size={16}/>正餐</a><a href="#dessert" aria-current={dessert?'page':undefined}><CakeSlice size={16}/>甜品</a></nav></header>
  <div className="box-filters"><button aria-pressed={quick} onClick={()=>setQuick(!quick)}>30 分钟内</button><button aria-pressed={noOven} onClick={()=>setNoOven(!noOven)}>不用烤箱</button><button onClick={onPrefs}><SlidersHorizontal size={15}/>我的忌口</button></div>
  <BoxDraw key={pool.map(r=>r.id).join('|')+dessert} pool={pool} dessert={dessert} open={open}/>
  {pool.length>0&&<details className="box-shelf"><summary>看看盒里有哪些{dessert?'甜品':'菜'}（{pool.length}） <ChevronDown size={16}/></summary><div>{pool.map(r=><button key={r.id} onClick={()=>open(r)}>{r.title}</button>)}</div></details>}</section>

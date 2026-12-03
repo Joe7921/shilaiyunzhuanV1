@@ -1,0 +1,112 @@
+.food-scene-section .scene-page-content {
+  --scene-ink: var(--kh-ink, #4d382b);
+  --scene-muted: #745f50;
+  --scene-line: #dfc9a9;
+  --scene-paper: #fff9eb;
+  --scene-accent: #8a4d39;
+  width: min(1100px, calc(100% - clamp(24px, 8vw, 132px)));
+  min-width: 0;
+  margin-inline: auto;
+  border: 1px solid #d3af80;
+  border-radius: clamp(16px, 2vw, 25px);
+  background: linear-gradient(135deg, #fffaf0f2, #fff5e5e8);
+  box-shadow: inset 0 0 0 3px #fff9e6a8, 0 4px 0 #b48b602e, 0 10px 25px #6b482719;
+  color: var(--scene-ink);
+}
+
+.food-scene-section .scene-page-content > :is(.page-content, .magic-room, .mr-page, .food-notebook) {
+  --directory-ink: var(--scene-ink);
+  --directory-muted: var(--scene-muted);
+  --directory-line: var(--scene-line);
+  --directory-paper: var(--scene-paper);
+  --directory-accent: var(--scene-accent);
+  --k-ink: var(--scene-ink);
+  --k-muted: var(--scene-muted);
+  --k-line: var(--scene-line);
+  --k-paper: var(--scene-paper);
+  --k-red: var(--scene-accent);
+  --k-heading: var(--kh-serif);
+  --mr-ink: var(--scene-ink);
+  --mr-paper: var(--scene-paper);
+  --mr-copper: #865a38;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-inline: 0;
+  padding: clamp(22px, 3.4vw, 44px) clamp(16px, 3.8vw, 52px);
+}
+
+.food-scene-section .scene-page-content :is(.directory-heading, .notebook-heading, .kitchen-tool-heading) h1 {
+  color: var(--scene-ink);
+  font-family: var(--kh-serif);
+  font-size: clamp(32px, 3.8vw, 53px);
+  line-height: 1.2;
+}
+
+.food-scene-section .scene-page-content > .section-back {
+  width: 100%;
+  margin: 0;
+  padding: 12px clamp(16px, 3.8vw, 52px) 0;
+}
+
+.food-scene-section .scene-page-content > .section-back + :is(.page-content, .magic-room, .mr-page) {
+  padding-top: 12px;
+}
+
+.food-scene-section .scene-page-content :is(.room-scene, .room-paper) {
+  max-width: none;
+  margin: 0;
+}
+
+.food-scene-section .scene-page-content .room-scene {
+  min-height: 0;
+  border-radius: 0;
+  padding-bottom: clamp(20px, 3vw, 32px);
+  border-bottom: 1px solid var(--scene-line);
+  background: transparent;
+  color: var(--scene-ink);
+}
+
+.food-scene-section .scene-page-content .room-scene::after { display: none; }
+.food-scene-section .scene-page-content .room-scene > div { padding: 0; max-width: none; }
+.food-scene-section .scene-page-content .room-scene .eyeline { color: var(--scene-accent); }
+.food-scene-section .scene-page-content .room-scene h1 {
+  color: var(--scene-ink);
+  font-family: var(--kh-serif);
+  font-size: clamp(32px, 3.8vw, 53px);
+}
+.food-scene-section .scene-page-content .room-scene div > p:last-child {
+  max-width: none;
+  color: var(--scene-muted);
+}
+.food-scene-section .scene-page-content .room-paper {
+  padding: clamp(20px, 3vw, 32px) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.food-scene-section .scene-page-content .directory-icon {
+  background: #f5e7cf;
+  border-color: #dfc5a0;
+  color: #815537;
+}
+
+.food-scene-section .scene-page-content .kitchen-ink-button:hover {
+  background: #684832;
+}
+
+.food-scene-section .scene-page-content :is(.recipe-info > p, .recipe-meta) {
+  color: var(--scene-muted);
+}
+
+@media (min-width: 681px) {
+  .food-scene-section .notebook-contents .empty-state {
+    padding-block: clamp(18px, 2.5svh, 30px);
+  }
+  .food-scene-section .notebook-contents .empty-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+  }
+}

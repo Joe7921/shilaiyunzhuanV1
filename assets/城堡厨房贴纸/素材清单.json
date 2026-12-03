@@ -1,0 +1,3067 @@
+{
+  "version": 1,
+  "coordinates": "bbox 对应 WebP 原图的左、上、宽、高像素。窗景特效的 viewBox 和 scale 对应原 SVG 局部视口和导出倍率。",
+  "renderer": "components/palace-art.tsx",
+  "rendererSha256": "1159c034f8df1445307cd4a988de115319dcf0411f536fb99d9a6b319fa6bc0e",
+  "sources": [
+    {
+      "title": "秋枫",
+      "path": "原画/窗景/autumn.webp",
+      "source": "public/images/palace/autumn.webp",
+      "width": 625,
+      "height": 625,
+      "sha256": "70fd029b663ddd25ef42b1c06c106a1e2d90fa33ad0304054b01b19ed09a5337"
+    },
+    {
+      "title": "圣诞",
+      "path": "原画/厨房/christmas-gingerbread.webp",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "4a108225c80f864f8e00af909a32f2b6119a03a013e9c536d05d9ee8d10da2af"
+    },
+    {
+      "title": "日常",
+      "path": "原画/厨房/daily-kitten-soup.webp",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "8f7b08d85e67fc1c095c22755febfa8607505251763e6e3bca26e19e68847cae"
+    },
+    {
+      "title": "端午",
+      "path": "原画/厨房/dragonboat.webp",
+      "source": "public/images/palace/dragonboat.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "a8ba93576aabc27b181444c648bf00567e56ab23c19451846722081c3aa89ea3"
+    },
+    {
+      "title": "早期日常厨房",
+      "path": "原画/早期素材/everyday.webp",
+      "source": "public/images/palace/everyday.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "82d64399446686f23eae0c220bd863e5a83ef554e8f1ab133ef1d5b360df1450"
+    },
+    {
+      "title": "万圣",
+      "path": "原画/厨房/halloween.webp",
+      "source": "public/images/palace/halloween.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "17aaa5b5850c205c602e98e22b092c77f8d24e6752d7a797eaece6a941aa97ab"
+    },
+    {
+      "title": "早期猫咪脸部图层",
+      "path": "原画/早期素材/kitten-everyday.webp",
+      "source": "public/images/palace/kitten-everyday.webp",
+      "width": 440,
+      "height": 440,
+      "sha256": "fd035be5d77bd0cb24353525d5467fc419edc4f7c00191e1f360cf21f0b5e19a"
+    },
+    {
+      "title": "早期新春厨房",
+      "path": "原画/早期素材/lunar-dumplings.webp",
+      "source": "public/images/palace/lunar-dumplings.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "b409ad030f62ee277caba8c526f3a6cbb11b69b1100991e3bfe50b232eddfe25"
+    },
+    {
+      "title": "新春",
+      "path": "原画/厨房/lunar-kitten-feast.webp",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "4836a932f728492d4759b18d77ba1b2ba6ccd27a428915d220f998b833364f36"
+    },
+    {
+      "title": "中秋",
+      "path": "原画/厨房/midautumn-mooncakes.webp",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "77e2e7fb26009960bb5f9fee9413a7fe637c6530233a120136175636c53637ce"
+    },
+    {
+      "title": "七夕",
+      "path": "原画/厨房/qixi.webp",
+      "source": "public/images/palace/qixi.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "ec2cd6e5c2399d1ef991c4aeab221f3f97a082d5e4b082fa646f291a78887e24"
+    },
+    {
+      "title": "城堡初稿",
+      "path": "原画/早期素材/room.webp",
+      "source": "public/images/palace/room.webp",
+      "width": 1586,
+      "height": 992,
+      "sha256": "f67bb06abaca73ca3352f3f23923c1240c58cd613d2d35532d2ad55f7047d537"
+    },
+    {
+      "title": "春樱",
+      "path": "原画/窗景/spring.webp",
+      "source": "public/images/palace/spring.webp",
+      "width": 625,
+      "height": 625,
+      "sha256": "ba27057afe9d5e38472ef68f27d7c80b5351b9b85d06233e8a72db90d909c2b2"
+    },
+    {
+      "title": "夏荫",
+      "path": "原画/窗景/summer.webp",
+      "source": "public/images/palace/summer.webp",
+      "width": 625,
+      "height": 625,
+      "sha256": "62065fc40d591d02d96381ef07b54aec54f8c9c2cfc57dae1bf84cadf0f4669b"
+    },
+    {
+      "title": "冬雪",
+      "path": "原画/窗景/winter.webp",
+      "source": "public/images/palace/winter.webp",
+      "width": 625,
+      "height": 625,
+      "sha256": "946a6f8d48dcc40d96fe026c5bcf6e845380691e0be9b576a97200227e2e237e"
+    },
+    {
+      "title": "魔法厨房桌面原画",
+      "path": "原画/同系列品牌插画/magic-kitchen.webp",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "width": 1600,
+      "height": 640,
+      "sha256": "d5861cc8cfc9a22e1709937f368828b2001ab797483a1256dbcf5e551188471a"
+    },
+    {
+      "title": "魔法厨房手机构图",
+      "path": "原画/同系列品牌插画/magic-kitchen-mobile.webp",
+      "source": "public/images/brand/magic-kitchen-mobile.webp",
+      "width": 800,
+      "height": 477,
+      "sha256": "07bf03cdafe771328f43f430f94612550513fe707991bf6b6e400a1833283787"
+    },
+    {
+      "title": "魔法帽面碗猫",
+      "path": "原画/同系列品牌插画/noodle-mage.webp",
+      "source": "public/images/brand/noodle-mage.webp",
+      "width": 477,
+      "height": 480,
+      "sha256": "72ba49483fe0d612efce18078f3440fd59cc81cdcff6cdc6db5355812d368e86"
+    },
+    {
+      "title": "魔法猫小图标",
+      "path": "原画/同系列品牌插画/noodle-mage-mark.webp",
+      "source": "public/images/brand/noodle-mage-mark.webp",
+      "width": 127,
+      "height": 128,
+      "sha256": "5b51546f646b92e13de29c85a7205d0fb0bed646d47174029921168856ab3e95"
+    },
+    {
+      "title": "野餐厨房桌面原画",
+      "path": "原画/同系列品牌插画/picnic.webp",
+      "source": "public/images/brand/picnic.webp",
+      "width": 1584,
+      "height": 586,
+      "sha256": "88c3e76c670951847fdf15a79dd3e4b0f751de6f5ee1837fa55905a685401c1e"
+    },
+    {
+      "title": "野餐厨房手机构图",
+      "path": "原画/同系列品牌插画/picnic-mobile.webp",
+      "source": "public/images/brand/picnic-mobile.webp",
+      "width": 848,
+      "height": 483,
+      "sha256": "624583460e89ee75e72377f2e427c35c608698315ccc4489cd216ba30691aa94"
+    },
+    {
+      "title": "导航猫咪头像",
+      "path": "原画/同系列品牌插画/picnic-mark.webp",
+      "source": "public/images/brand/picnic-mark.webp",
+      "width": 190,
+      "height": 192,
+      "sha256": "1a061f885f6e28256dd55246632a96208faabd3bc2732e14b84ae09ec069bd41"
+    },
+    {
+      "title": "甜品茶会原画",
+      "path": "原画/同系列品牌插画/dessert-tea.webp",
+      "source": "public/images/brand/dessert-tea.webp",
+      "width": 1296,
+      "height": 864,
+      "sha256": "e6781fdd8b4dc61c162ff4777b53fda283a4e5848ee4ab480166acb776ff7c8f"
+    },
+    {
+      "title": "甜品茶会小图标",
+      "path": "原画/同系列品牌插画/dessert-mark.webp",
+      "source": "public/images/brand/dessert-mark.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": "678b4b890edc872dadfd7066a6c93eb1ac17494c1b7137df39bd3d99b29e4dad"
+    }
+  ],
+  "scenes": [
+    {
+      "theme": "日常",
+      "season": "春樱",
+      "path": "场景/日常/春樱.webp"
+    },
+    {
+      "theme": "日常",
+      "season": "夏荫",
+      "path": "场景/日常/夏荫.webp"
+    },
+    {
+      "theme": "日常",
+      "season": "秋枫",
+      "path": "场景/日常/秋枫.webp"
+    },
+    {
+      "theme": "日常",
+      "season": "冬雪",
+      "path": "场景/日常/冬雪.webp"
+    },
+    {
+      "theme": "新春",
+      "season": "春樱",
+      "path": "场景/新春/春樱.webp"
+    },
+    {
+      "theme": "新春",
+      "season": "夏荫",
+      "path": "场景/新春/夏荫.webp"
+    },
+    {
+      "theme": "新春",
+      "season": "秋枫",
+      "path": "场景/新春/秋枫.webp"
+    },
+    {
+      "theme": "新春",
+      "season": "冬雪",
+      "path": "场景/新春/冬雪.webp"
+    },
+    {
+      "theme": "端午",
+      "season": "春樱",
+      "path": "场景/端午/春樱.webp"
+    },
+    {
+      "theme": "端午",
+      "season": "夏荫",
+      "path": "场景/端午/夏荫.webp"
+    },
+    {
+      "theme": "端午",
+      "season": "秋枫",
+      "path": "场景/端午/秋枫.webp"
+    },
+    {
+      "theme": "端午",
+      "season": "冬雪",
+      "path": "场景/端午/冬雪.webp"
+    },
+    {
+      "theme": "七夕",
+      "season": "春樱",
+      "path": "场景/七夕/春樱.webp"
+    },
+    {
+      "theme": "七夕",
+      "season": "夏荫",
+      "path": "场景/七夕/夏荫.webp"
+    },
+    {
+      "theme": "七夕",
+      "season": "秋枫",
+      "path": "场景/七夕/秋枫.webp"
+    },
+    {
+      "theme": "七夕",
+      "season": "冬雪",
+      "path": "场景/七夕/冬雪.webp"
+    },
+    {
+      "theme": "中秋",
+      "season": "春樱",
+      "path": "场景/中秋/春樱.webp"
+    },
+    {
+      "theme": "中秋",
+      "season": "夏荫",
+      "path": "场景/中秋/夏荫.webp"
+    },
+    {
+      "theme": "中秋",
+      "season": "秋枫",
+      "path": "场景/中秋/秋枫.webp"
+    },
+    {
+      "theme": "中秋",
+      "season": "冬雪",
+      "path": "场景/中秋/冬雪.webp"
+    },
+    {
+      "theme": "万圣",
+      "season": "春樱",
+      "path": "场景/万圣/春樱.webp"
+    },
+    {
+      "theme": "万圣",
+      "season": "夏荫",
+      "path": "场景/万圣/夏荫.webp"
+    },
+    {
+      "theme": "万圣",
+      "season": "秋枫",
+      "path": "场景/万圣/秋枫.webp"
+    },
+    {
+      "theme": "万圣",
+      "season": "冬雪",
+      "path": "场景/万圣/冬雪.webp"
+    },
+    {
+      "theme": "圣诞",
+      "season": "春樱",
+      "path": "场景/圣诞/春樱.webp"
+    },
+    {
+      "theme": "圣诞",
+      "season": "夏荫",
+      "path": "场景/圣诞/夏荫.webp"
+    },
+    {
+      "theme": "圣诞",
+      "season": "秋枫",
+      "path": "场景/圣诞/秋枫.webp"
+    },
+    {
+      "theme": "圣诞",
+      "season": "冬雪",
+      "path": "场景/圣诞/冬雪.webp"
+    }
+  ],
+  "weatherExamples": [
+    "场景/天气示例/七夕·冬雪·烟花夜.webp",
+    "场景/天气示例/万圣·秋枫·雷雨.webp",
+    "场景/天气示例/圣诞·冬雪·暖炉飘雪.webp",
+    "场景/天气示例/日常·春樱·雨天.webp",
+    "场景/天气示例/端午·夏荫·薄雾.webp"
+  ],
+  "stickers": [
+    {
+      "theme": "日常",
+      "name": "猫咪舀汤与花瓷汤锅",
+      "path": "贴纸/日常/猫咪舀汤与花瓷汤锅.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        678,
+        429,
+        498,
+        459
+      ],
+      "width": 498,
+      "height": 459,
+      "visiblePixels": 116679,
+      "sha256": "bd928b501545ce02f0fb13724f9e4289ac42de0797a23f9d4785d4e23e7ad211"
+    },
+    {
+      "theme": "日常",
+      "name": "系蓝领巾的小鸭",
+      "path": "贴纸/日常/系蓝领巾的小鸭.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        478,
+        644,
+        174,
+        214
+      ],
+      "width": 174,
+      "height": 214,
+      "visiblePixels": 19629,
+      "sha256": "cd0074d899b6d84712df38efb813e6bcc41334ff84df9403def5e95f819628dc"
+    },
+    {
+      "theme": "日常",
+      "name": "蔷薇茶壶",
+      "path": "贴纸/日常/蔷薇茶壶.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        61,
+        120,
+        169,
+        100
+      ],
+      "width": 169,
+      "height": 100,
+      "visiblePixels": 7778,
+      "sha256": "e6891dc6c077ebcdef57a52471667eedfca73b7abff02257725885e001e50b98"
+    },
+    {
+      "theme": "日常",
+      "name": "铜汤锅",
+      "path": "贴纸/日常/铜汤锅.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        64,
+        320,
+        167,
+        93
+      ],
+      "width": 167,
+      "height": 93,
+      "visiblePixels": 8351,
+      "sha256": "d5c8685f96077cc59d5dadb8f1c6ddd077c087d427b9c05e91130db64ff440ff"
+    },
+    {
+      "theme": "日常",
+      "name": "盘装可颂",
+      "path": "贴纸/日常/盘装可颂.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        294,
+        814,
+        275,
+        115
+      ],
+      "width": 275,
+      "height": 115,
+      "visiblePixels": 18999,
+      "sha256": "b7775840206b4e3c7691bbcd42eeebe6d778bc4f3a888ac779d4290a3ce447f8"
+    },
+    {
+      "theme": "日常",
+      "name": "蓝莓草莓花碗",
+      "path": "贴纸/日常/蓝莓草莓花碗.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        597,
+        806,
+        159,
+        134
+      ],
+      "width": 159,
+      "height": 134,
+      "visiblePixels": 13128,
+      "sha256": "cadfc8c865cee96f0206ba01be32cc9d4cec6d8b52f60d3b908b2f36ce3d5834"
+    },
+    {
+      "theme": "日常",
+      "name": "蜂蜜罐与蜜棒",
+      "path": "贴纸/日常/蜂蜜罐与蜜棒.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        1190,
+        690,
+        122,
+        152
+      ],
+      "width": 122,
+      "height": 152,
+      "visiblePixels": 8842,
+      "sha256": "35e2ac82174a08e6dcd2325217eae060aaf5bd80d74bd48893d114ddf7190293"
+    },
+    {
+      "theme": "日常",
+      "name": "南瓜片拼盘",
+      "path": "贴纸/日常/南瓜片拼盘.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        1068,
+        830,
+        267,
+        101
+      ],
+      "width": 267,
+      "height": 101,
+      "visiblePixels": 17944,
+      "sha256": "74c4a3e754fb8d76f7c74e0c88f5887c5476c4e625d6e853576e0c39f5f8323e"
+    },
+    {
+      "theme": "日常",
+      "name": "举汤勺的围裙猫咪",
+      "path": "贴纸/日常/举汤勺的围裙猫咪.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        678,
+        429,
+        498,
+        422
+      ],
+      "width": 498,
+      "height": 422,
+      "visiblePixels": 77786,
+      "sha256": "af4c5b60b07a604025055195caec4f1fb9a622c16d2dae56ccc360d908080462"
+    },
+    {
+      "theme": "新春",
+      "name": "穿新年围裙包饺子的猫咪",
+      "path": "贴纸/新春/穿新年围裙包饺子的猫咪.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        272,
+        445,
+        357,
+        409
+      ],
+      "width": 357,
+      "height": 409,
+      "visiblePixels": 87398,
+      "sha256": "032d02f004004a29dd5fdea817f7ce66d64ce0d42e32a9778764d415c5a4439d"
+    },
+    {
+      "theme": "新春",
+      "name": "围红围巾捏饺子的小鸭",
+      "path": "贴纸/新春/围红围巾捏饺子的小鸭.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        779,
+        621,
+        176,
+        181
+      ],
+      "width": 176,
+      "height": 181,
+      "visiblePixels": 17026,
+      "sha256": "58ce4bc55c2e5a7ac1d4113f0ac9866e2e845d2e45ca41d981897a1739a93ebc"
+    },
+    {
+      "theme": "新春",
+      "name": "牡丹宫灯",
+      "path": "贴纸/新春/牡丹宫灯.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        132,
+        29,
+        247,
+        391
+      ],
+      "width": 247,
+      "height": 391,
+      "visiblePixels": 41723,
+      "sha256": "ff1b75027007ced14ec1a3a5e18c803635ff506198b4b698e48f5532f30158dc"
+    },
+    {
+      "theme": "新春",
+      "name": "饺子蒸笼与金桔元宵",
+      "path": "贴纸/新春/饺子蒸笼与金桔元宵.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        0,
+        653,
+        450,
+        300
+      ],
+      "width": 450,
+      "height": 300,
+      "visiblePixels": 79137,
+      "sha256": "275ddde18a9bd0c7d8e79229f81152c0743c56e53c179f4ce3164c12ec65528b"
+    },
+    {
+      "theme": "新春",
+      "name": "案板上的饺子与面皮",
+      "path": "贴纸/新春/案板上的饺子与面皮.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        552,
+        749,
+        378,
+        144
+      ],
+      "width": 378,
+      "height": 144,
+      "visiblePixels": 40083,
+      "sha256": "faf75d1161baeda8228247851322e083473bf1295ac69ae4715820861aa5cfac"
+    },
+    {
+      "theme": "新春",
+      "name": "橙片年年有鱼",
+      "path": "贴纸/新春/橙片年年有鱼.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        1016,
+        775,
+        361,
+        187
+      ],
+      "width": 361,
+      "height": 187,
+      "visiblePixels": 48211,
+      "sha256": "f39956694e818dd206e874e3ca7123b67e394eb9705a0426928ff0943166d277"
+    },
+    {
+      "theme": "新春",
+      "name": "牡丹瓷碗里的元宵",
+      "path": "贴纸/新春/牡丹瓷碗里的元宵.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        289,
+        826,
+        161,
+        125
+      ],
+      "width": 161,
+      "height": 125,
+      "visiblePixels": 13290,
+      "sha256": "979bbb70e8adb431580f0d7c50f57dcdb10b771b89c1b23e7a5fa58f1b5e02f1"
+    },
+    {
+      "theme": "新春",
+      "name": "金桔花瓷碗",
+      "path": "贴纸/新春/金桔花瓷碗.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        0,
+        797,
+        201,
+        156
+      ],
+      "width": 201,
+      "height": 156,
+      "visiblePixels": 18434,
+      "sha256": "304124c3c5c6dee3c45c9fee5836d182c0d89efc431f901d8352f42bb4b0ed87"
+    },
+    {
+      "theme": "端午",
+      "name": "裹粽叶的厨师猫",
+      "path": "贴纸/端午/裹粽叶的厨师猫.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        349,
+        357,
+        478,
+        491
+      ],
+      "width": 478,
+      "height": 491,
+      "visiblePixels": 131657,
+      "sha256": "395896e637fb91c5baeda880e80916bac7a43ae916cd06223c5da9a9201d1b2f"
+    },
+    {
+      "theme": "端午",
+      "name": "给粽子系彩绳的小鸭",
+      "path": "贴纸/端午/给粽子系彩绳的小鸭.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        832,
+        505,
+        312,
+        316
+      ],
+      "width": 312,
+      "height": 316,
+      "visiblePixels": 56596,
+      "sha256": "af941f52e8b566e549269378531a5176df3ad94346185f3ff84f2e2198093839"
+    },
+    {
+      "theme": "端午",
+      "name": "龙舟与船鼓",
+      "path": "贴纸/端午/龙舟与船鼓.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        0,
+        307,
+        348,
+        456
+      ],
+      "width": 348,
+      "height": 456,
+      "visiblePixels": 88981,
+      "sha256": "c7b2736a0180e21022bbb59892b53fddff9c5ff64b192454187fdac9c3603b30"
+    },
+    {
+      "theme": "端午",
+      "name": "红枣蜜粽",
+      "path": "贴纸/端午/红枣蜜粽.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        749,
+        796,
+        199,
+        148
+      ],
+      "width": 199,
+      "height": 148,
+      "visiblePixels": 16011,
+      "sha256": "3b6108f239c7f70edfcd9952da5f415ca5c571930105d64a1c3899f7e957819e"
+    },
+    {
+      "theme": "端午",
+      "name": "五彩绳筒",
+      "path": "贴纸/端午/五彩绳筒.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        1233,
+        849,
+        353,
+        142
+      ],
+      "width": 353,
+      "height": 142,
+      "visiblePixels": 18283,
+      "sha256": "2cb9f0dc397978dcd177d4a97a193302288992ebb2651ced874c7f6397374d0d"
+    },
+    {
+      "theme": "端午",
+      "name": "一捧红枣",
+      "path": "贴纸/端午/一捧红枣.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        383,
+        835,
+        177,
+        78
+      ],
+      "width": 177,
+      "height": 78,
+      "visiblePixels": 8518,
+      "sha256": "dd5440641954153fdd487a6ceaeb0191b2feb42b2cd0b26bf28ee43ad117a268"
+    },
+    {
+      "theme": "端午",
+      "name": "金剪刀",
+      "path": "贴纸/端午/金剪刀.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        1029,
+        864,
+        208,
+        128
+      ],
+      "width": 208,
+      "height": 128,
+      "visiblePixels": 7353,
+      "sha256": "6565a6985a296081f4d7ccfd26e9db4d991e8d275e7f4797e466af25415717be"
+    },
+    {
+      "theme": "端午",
+      "name": "花瓷碗里的金桔",
+      "path": "贴纸/端午/花瓷碗里的金桔.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        575,
+        831,
+        167,
+        123
+      ],
+      "width": 167,
+      "height": 123,
+      "visiblePixels": 13785,
+      "sha256": "0156ecc9babb677020e902d87d0ef40843dcbad1b98e741b11b565eb19918b4b"
+    },
+    {
+      "theme": "端午",
+      "name": "竹蒸笼青粽与毛刷罐",
+      "path": "贴纸/端午/竹蒸笼青粽与毛刷罐.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        1097,
+        595,
+        479,
+        304
+      ],
+      "width": 479,
+      "height": 304,
+      "visiblePixels": 102245,
+      "sha256": "9b6642562ff0db6982f6768bb3b3576105435fe0edad6bf365f45b6e1088970a"
+    },
+    {
+      "theme": "七夕",
+      "name": "系礼盒的猫咪",
+      "path": "贴纸/七夕/系礼盒的猫咪.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        394,
+        367,
+        452,
+        406
+      ],
+      "width": 452,
+      "height": 406,
+      "visiblePixels": 107765,
+      "sha256": "63f763f0b8bb316f963cf2fa3b598031d163e4ef2269830f50aa32f22510772d"
+    },
+    {
+      "theme": "七夕",
+      "name": "花围裙小鸭",
+      "path": "贴纸/七夕/花围裙小鸭.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        938,
+        510,
+        257,
+        283
+      ],
+      "width": 257,
+      "height": 283,
+      "visiblePixels": 43417,
+      "sha256": "550f0a31f5cee2609110436b47d783439482f3a365378079eeac3c8170723891"
+    },
+    {
+      "theme": "七夕",
+      "name": "蝴蝶结草莓点心礼盒",
+      "path": "贴纸/七夕/蝴蝶结草莓点心礼盒.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        576,
+        612,
+        418,
+        224
+      ],
+      "width": 418,
+      "height": 224,
+      "visiblePixels": 51710,
+      "sha256": "d3e847040125f5d7dc3a265f926ef72ecb9faa75db452e22855e8d558f0a4df0"
+    },
+    {
+      "theme": "七夕",
+      "name": "织布机与祥云锦缎",
+      "path": "贴纸/七夕/织布机与祥云锦缎.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        0,
+        427,
+        362,
+        340
+      ],
+      "width": 362,
+      "height": 340,
+      "visiblePixels": 62681,
+      "sha256": "9e001844404e325f23a99a66ea1b3fc9c7ef62195b9d05b59555b1c71142e35c"
+    },
+    {
+      "theme": "七夕",
+      "name": "莲花流苏灯",
+      "path": "贴纸/七夕/莲花流苏灯.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        13,
+        0,
+        169,
+        270
+      ],
+      "width": 169,
+      "height": 270,
+      "visiblePixels": 18241,
+      "sha256": "356da055c5eec75f8890033fa62be3bdc3d60d3797122b793c7c2005db1f28ea"
+    },
+    {
+      "theme": "七夕",
+      "name": "祥云鹊桥与双鹊",
+      "path": "贴纸/七夕/祥云鹊桥与双鹊.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        11,
+        257,
+        346,
+        208
+      ],
+      "width": 346,
+      "height": 208,
+      "visiblePixels": 29148,
+      "sha256": "916a7684439e16a221ad94495496ac264f80aad54de9c07a3b0e9857988d7ae2"
+    },
+    {
+      "theme": "七夕",
+      "name": "相望的两只喜鹊",
+      "path": "贴纸/七夕/相望的两只喜鹊.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        12,
+        258,
+        319,
+        160
+      ],
+      "width": 319,
+      "height": 160,
+      "visiblePixels": 13139,
+      "sha256": "fc8a44e16c92473940173587ab4536653429447f22cc1306b4dd9b31b64bcbfd"
+    },
+    {
+      "theme": "七夕",
+      "name": "前景粉玫瑰",
+      "path": "贴纸/七夕/前景粉玫瑰.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        88,
+        719,
+        137,
+        141
+      ],
+      "width": 137,
+      "height": 141,
+      "visiblePixels": 14015,
+      "sha256": "e38278205f745824a60d8a71a4826995cf4988243f1329e055a4a028f9e6728a"
+    },
+    {
+      "theme": "七夕",
+      "name": "紫花茶杯与茶托",
+      "path": "贴纸/七夕/紫花茶杯与茶托.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        1159,
+        726,
+        189,
+        133
+      ],
+      "width": 189,
+      "height": 133,
+      "visiblePixels": 16758,
+      "sha256": "e4dd6e529890751b762fc639342d25faab868e7084f505d324e0384a3cc089da"
+    },
+    {
+      "theme": "七夕",
+      "name": "紫花描金奶壶",
+      "path": "贴纸/七夕/紫花描金奶壶.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        1342,
+        672,
+        189,
+        171
+      ],
+      "width": 189,
+      "height": 171,
+      "visiblePixels": 20093,
+      "sha256": "86af6a2b91f6f0fa61498dc89fa7391153aaaf0e52768fb3128231acb4724a4f"
+    },
+    {
+      "theme": "七夕",
+      "name": "双喜鹊饼干盘",
+      "path": "贴纸/七夕/双喜鹊饼干盘.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        679,
+        841,
+        277,
+        115
+      ],
+      "width": 277,
+      "height": 115,
+      "visiblePixels": 21461,
+      "sha256": "c8c8634d95e2a7a070ad151e5b172d050f97e36b1baf12ba50aa8bf2e633ff66"
+    },
+    {
+      "theme": "七夕",
+      "name": "左侧草莓挞与花边盘",
+      "path": "贴纸/七夕/左侧草莓挞与花边盘.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        379,
+        789,
+        294,
+        138
+      ],
+      "width": 294,
+      "height": 138,
+      "visiblePixels": 27862,
+      "sha256": "89958e97a1096c23dcfc9ef66de9b4afca85ddef21996e33b7d8678736cead64"
+    },
+    {
+      "theme": "中秋",
+      "name": "压月饼的猫咪",
+      "path": "贴纸/中秋/压月饼的猫咪.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        296,
+        325,
+        402,
+        494
+      ],
+      "width": 402,
+      "height": 494,
+      "visiblePixels": 131384,
+      "sha256": "e169da4ff5882d772ade918f6807f5642de2c9bfeee0aca5f624ef0ec395f1f4"
+    },
+    {
+      "theme": "中秋",
+      "name": "捧桂花茶的小鸭",
+      "path": "贴纸/中秋/捧桂花茶的小鸭.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        818,
+        513,
+        350,
+        250
+      ],
+      "width": 350,
+      "height": 250,
+      "visiblePixels": 47649,
+      "sha256": "4c872f7b4bb837d824537b81667d2b42a6c3de90f69aa0920954faac36dbe9e6"
+    },
+    {
+      "theme": "中秋",
+      "name": "桂花玉兔灯",
+      "path": "贴纸/中秋/桂花玉兔灯.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        54,
+        356,
+        254,
+        366
+      ],
+      "width": 254,
+      "height": 366,
+      "visiblePixels": 59979,
+      "sha256": "d181725c69e181576dca6b5384c3966e85942c572c162e614d0b475a24396f54"
+    },
+    {
+      "theme": "中秋",
+      "name": "暖金六角吊灯",
+      "path": "贴纸/中秋/暖金六角吊灯.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        1294,
+        0,
+        96,
+        211
+      ],
+      "width": 96,
+      "height": 211,
+      "visiblePixels": 8728,
+      "sha256": "2f86aed0dc3b68335ead1a658d7b252bc98794235a5df2106fe4afc755cb1aee"
+    },
+    {
+      "theme": "中秋",
+      "name": "桂花茶壶与藤垫",
+      "path": "贴纸/中秋/桂花茶壶与藤垫.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        1341,
+        588,
+        245,
+        213
+      ],
+      "width": 245,
+      "height": 213,
+      "visiblePixels": 32972,
+      "sha256": "97b2d6ae4616aaa724e772c61a143c12d8c1e5e73a61bedee67ea364010221d0"
+    },
+    {
+      "theme": "中秋",
+      "name": "桂花蛋黄月饼拼盘",
+      "path": "贴纸/中秋/桂花蛋黄月饼拼盘.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        807,
+        691,
+        689,
+        282
+      ],
+      "width": 689,
+      "height": 282,
+      "visiblePixels": 132599,
+      "sha256": "8bff115210fd7e4250b276af171cd7b99d9df339ace0ce9a777d824f8c02a26f"
+    },
+    {
+      "theme": "中秋",
+      "name": "月饼木模与饼胚",
+      "path": "贴纸/中秋/月饼木模与饼胚.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        575,
+        671,
+        168,
+        181
+      ],
+      "width": 168,
+      "height": 181,
+      "visiblePixels": 22391,
+      "sha256": "d524536f40e8a09e2bcd3aae13588d6a92e5581baea2e7c3fd6d1103f267d340"
+    },
+    {
+      "theme": "中秋",
+      "name": "花瓷咸蛋黄碗",
+      "path": "贴纸/中秋/花瓷咸蛋黄碗.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        249,
+        844,
+        205,
+        140
+      ],
+      "width": 205,
+      "height": 140,
+      "visiblePixels": 20741,
+      "sha256": "cd43d1afb88b452988cd1b2988db23bc2ab7569e8f56fbf0517c7e0c4e154962"
+    },
+    {
+      "theme": "中秋",
+      "name": "满月流苏挂饰",
+      "path": "贴纸/中秋/满月流苏挂饰.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        188,
+        1,
+        152,
+        363
+      ],
+      "width": 152,
+      "height": 363,
+      "visiblePixels": 22721,
+      "sha256": "27c29f95867903b12f71ea45ca050548da9ad4fff34084c165994ad53cf39945"
+    },
+    {
+      "theme": "圣诞",
+      "name": "擀姜饼的猫咪",
+      "path": "贴纸/圣诞/擀姜饼的猫咪.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        763,
+        456,
+        455,
+        363
+      ],
+      "width": 455,
+      "height": 363,
+      "visiblePixels": 93194,
+      "sha256": "0bc3f406b2726221d198ed64ffb10e7eaf8ccc91dbdcf116c96cb5774cefc767"
+    },
+    {
+      "theme": "圣诞",
+      "name": "捧星星饼干的小鸭",
+      "path": "贴纸/圣诞/捧星星饼干的小鸭.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        493,
+        627,
+        183,
+        204
+      ],
+      "width": 183,
+      "height": 204,
+      "visiblePixels": 20823,
+      "sha256": "2d16f4c26bafbab6f8738fb203fb06ac2333f2332b3e40943553856eeb236f39"
+    },
+    {
+      "theme": "圣诞",
+      "name": "姜饼烤盘",
+      "path": "贴纸/圣诞/姜饼烤盘.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        343,
+        822,
+        468,
+        162
+      ],
+      "width": 468,
+      "height": 162,
+      "visiblePixels": 58647,
+      "sha256": "fa1ecb9b046540994c2abcef516bdd909b2027dd51d2bef8eb76847a37cfe5bb"
+    },
+    {
+      "theme": "圣诞",
+      "name": "蝴蝶结姜饼铁盒",
+      "path": "贴纸/圣诞/蝴蝶结姜饼铁盒.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        275,
+        694,
+        235,
+        148
+      ],
+      "width": 235,
+      "height": 148,
+      "visiblePixels": 24676,
+      "sha256": "c5c88a12c22174b2072b0523bca02f966992d0e524100e9a5c3cc625e8011d7c"
+    },
+    {
+      "theme": "圣诞",
+      "name": "冬青果枝",
+      "path": "贴纸/圣诞/冬青果枝.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        1373,
+        869,
+        201,
+        93
+      ],
+      "width": 201,
+      "height": 93,
+      "visiblePixels": 8904,
+      "sha256": "c5165ffc7d126efbebb01bd6627205db563c9c20477fcd789efa35f8eec7069f"
+    },
+    {
+      "theme": "圣诞",
+      "name": "系绳肉桂棒",
+      "path": "贴纸/圣诞/系绳肉桂棒.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        98,
+        869,
+        199,
+        96
+      ],
+      "width": 199,
+      "height": 96,
+      "visiblePixels": 9585,
+      "sha256": "ff21888943de61bdc475b84abe2dc79a0938f6f029c355f8aa0bc99de674486a"
+    },
+    {
+      "theme": "圣诞",
+      "name": "圣诞姜饼人",
+      "path": "贴纸/圣诞/圣诞姜饼人.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        648,
+        845,
+        133,
+        111
+      ],
+      "width": 133,
+      "height": 111,
+      "visiblePixels": 8583,
+      "sha256": "5e41da8d6f3ae45c01b39c6b337bd722f0a1bbd849f67c171d02ca93b203c596"
+    },
+    {
+      "theme": "圣诞",
+      "name": "圣诞树挂袜",
+      "path": "贴纸/圣诞/圣诞树挂袜.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        1472,
+        404,
+        82,
+        155
+      ],
+      "width": 82,
+      "height": 155,
+      "visiblePixels": 6028,
+      "sha256": "13ca2b2f179caeb1dce6ad099307aefdf171d2a5e7630a3ef072f1d2ecf9bd96"
+    },
+    {
+      "theme": "圣诞",
+      "name": "星顶圣诞树和礼盒",
+      "path": "贴纸/圣诞/星顶圣诞树和礼盒.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        0,
+        0,
+        370,
+        742
+      ],
+      "width": 370,
+      "height": 742,
+      "visiblePixels": 178460,
+      "sha256": "0bd1457785c02379f21beec350ffeacb0b750d57118f779eefa1f8b8c8d8185d"
+    },
+    {
+      "theme": "万圣节",
+      "name": "端南瓜蛋糕的猫咪",
+      "path": "贴纸/万圣节/端南瓜蛋糕的猫咪.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        289,
+        404,
+        484,
+        439
+      ],
+      "width": 484,
+      "height": 439,
+      "visiblePixels": 120040,
+      "sha256": "4b2036bcdcb7dec105e6e3d80b5a7c1c48a23b8bf05006cac0ea2beff2940821"
+    },
+    {
+      "theme": "万圣节",
+      "name": "举南瓜蛋糕的小鸭",
+      "path": "贴纸/万圣节/举南瓜蛋糕的小鸭.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        761,
+        543,
+        268,
+        313
+      ],
+      "width": 268,
+      "height": 313,
+      "visiblePixels": 46336,
+      "sha256": "1c235e45a4599f7472b4ef2d9ce7c5cb3fd3b94c718c3f7cbab9ef976fc36830"
+    },
+    {
+      "theme": "万圣节",
+      "name": "切片南瓜派和花边盘",
+      "path": "贴纸/万圣节/切片南瓜派和花边盘.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        1165,
+        810,
+        279,
+        154
+      ],
+      "width": 279,
+      "height": 154,
+      "visiblePixels": 27507,
+      "sha256": "b4989d579ee0970807531efa4fe9e8795a9a01cc149bf4b2e31e5d9e09a6eb25"
+    },
+    {
+      "theme": "万圣节",
+      "name": "幽灵饼干棒",
+      "path": "贴纸/万圣节/幽灵饼干棒.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        7,
+        452,
+        108,
+        170
+      ],
+      "width": 108,
+      "height": 170,
+      "visiblePixels": 10415,
+      "sha256": "3b287f0d8c68e1c5febaab4cf4946d0b9d8882538536b419aa8bfae16def4244"
+    },
+    {
+      "theme": "万圣节",
+      "name": "铜灯和白南瓜",
+      "path": "贴纸/万圣节/铜灯和白南瓜.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        1374,
+        159,
+        138,
+        154
+      ],
+      "width": 138,
+      "height": 154,
+      "visiblePixels": 10798,
+      "sha256": "04b11d66f34295589f7a67d31d8564d4b7b16fd6af1e848f1471579636649694"
+    },
+    {
+      "theme": "万圣节",
+      "name": "南瓜派和切片",
+      "path": "贴纸/万圣节/南瓜派和切片.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        1044,
+        673,
+        408,
+        293
+      ],
+      "width": 408,
+      "height": 293,
+      "visiblePixels": 86928,
+      "sha256": "e11bc6d7a775ab61caec14ba9b51a75c2986c568fb3e336d3bd7cb927fb68b67"
+    },
+    {
+      "theme": "万圣节",
+      "name": "木勺南瓜汤和坚果铜杯",
+      "path": "贴纸/万圣节/木勺南瓜汤和坚果铜杯.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        28,
+        654,
+        321,
+        302
+      ],
+      "width": 321,
+      "height": 302,
+      "visiblePixels": 47304,
+      "sha256": "52eb82fa459c6c7e7b5826dc3168159af4f97980812dba42871b292c17b8fd5b"
+    },
+    {
+      "theme": "万圣节",
+      "name": "笑脸南瓜和幽灵饼干",
+      "path": "贴纸/万圣节/笑脸南瓜和幽灵饼干.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        7,
+        350,
+        381,
+        295
+      ],
+      "width": 381,
+      "height": 295,
+      "visiblePixels": 64895,
+      "sha256": "0b6c3d2f9560d9dc4ccaa0f4c511854511424cdeec468c1d5ac3ffe99ff1e640"
+    },
+    {
+      "theme": "万圣节",
+      "name": "三枚南瓜纸杯蛋糕",
+      "path": "贴纸/万圣节/三枚南瓜纸杯蛋糕.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        487,
+        748,
+        495,
+        228
+      ],
+      "width": 495,
+      "height": 228,
+      "visiblePixels": 70029,
+      "sha256": "b74de90c260d37c24749016673dfd11d38ffbb6e19de32e89d4b1be6befba212"
+    },
+    {
+      "theme": "端午",
+      "name": "花绣香囊与五彩流苏",
+      "path": "贴纸/端午/花绣香囊与五彩流苏.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        270,
+        0,
+        149,
+        498
+      ],
+      "width": 149,
+      "height": 498,
+      "visiblePixels": 21487,
+      "sha256": "5aed6083308661a1f852820f16c76d15f1ff014157125f7bc0a004ac2870c1d2"
+    },
+    {
+      "theme": "端午",
+      "name": "青粽蒸笼与端午桌景",
+      "path": "贴纸/端午/青粽蒸笼与端午桌景.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        1027,
+        595,
+        559,
+        394
+      ],
+      "width": 559,
+      "height": 394,
+      "visiblePixels": 137257,
+      "sha256": "1771faf616273281303e0491ae486abefc9af5dffb4c537da1f51e1c72c022bb"
+    },
+    {
+      "theme": "春樱",
+      "name": "山丘城堡",
+      "path": "贴纸/春樱/山丘城堡.png",
+      "source": "public/images/palace/spring.webp",
+      "bbox": [
+        405,
+        119,
+        193,
+        168
+      ],
+      "width": 193,
+      "height": 168,
+      "visiblePixels": 14066,
+      "sha256": "2e6c2d45dea8cdc01e3823732c13b4496d9d69011ea2d0845ca0a751d6de8a5d"
+    },
+    {
+      "theme": "春樱",
+      "name": "湖畔石拱桥",
+      "path": "贴纸/春樱/湖畔石拱桥.png",
+      "source": "public/images/palace/spring.webp",
+      "bbox": [
+        390,
+        374,
+        103,
+        42
+      ],
+      "width": 103,
+      "height": 42,
+      "visiblePixels": 2028,
+      "sha256": "7cdbe1cf40d7b2a90765ffd4dc0ed5867b55bbd510fdfa8e66349b226b4f2dfb"
+    },
+    {
+      "theme": "春樱",
+      "name": "村庄小屋",
+      "path": "贴纸/春樱/村庄小屋.png",
+      "source": "public/images/palace/spring.webp",
+      "bbox": [
+        252,
+        325,
+        115,
+        61
+      ],
+      "width": 115,
+      "height": 61,
+      "visiblePixels": 3139,
+      "sha256": "b434b44e04e59c6fa7e96b314e9790a9630aa61594d1cb942069ca031d55eb53"
+    },
+    {
+      "theme": "春樱",
+      "name": "樱花枝梢",
+      "path": "贴纸/春樱/樱花枝梢.png",
+      "source": "public/images/palace/spring.webp",
+      "bbox": [
+        120,
+        169,
+        100,
+        78
+      ],
+      "width": 100,
+      "height": 78,
+      "visiblePixels": 2950,
+      "sha256": "a455e708137503f777467259f89e327dcf03ce7925bf082b8b084c080f9d7dfa"
+    },
+    {
+      "theme": "夏荫",
+      "name": "山丘城堡",
+      "path": "贴纸/夏荫/山丘城堡.png",
+      "source": "public/images/palace/summer.webp",
+      "bbox": [
+        405,
+        119,
+        193,
+        168
+      ],
+      "width": 193,
+      "height": 168,
+      "visiblePixels": 14066,
+      "sha256": "706b55e681763c8959f46925cffdf4289a12af4f05cbb2ae3f7169b0f032afc2"
+    },
+    {
+      "theme": "夏荫",
+      "name": "湖畔石拱桥",
+      "path": "贴纸/夏荫/湖畔石拱桥.png",
+      "source": "public/images/palace/summer.webp",
+      "bbox": [
+        390,
+        374,
+        103,
+        42
+      ],
+      "width": 103,
+      "height": 42,
+      "visiblePixels": 2028,
+      "sha256": "d6c70e39ff2c4b4fb131d1c19e86e21f028d887ebb4cc6130b2d25f24b5f1bff"
+    },
+    {
+      "theme": "夏荫",
+      "name": "村庄小屋",
+      "path": "贴纸/夏荫/村庄小屋.png",
+      "source": "public/images/palace/summer.webp",
+      "bbox": [
+        252,
+        325,
+        115,
+        61
+      ],
+      "width": 115,
+      "height": 61,
+      "visiblePixels": 3139,
+      "sha256": "76804f8e0348dc1b89fc91239f1077464c3186d1de90977855a5f3ed7fec4833"
+    },
+    {
+      "theme": "夏荫",
+      "name": "夏日绿叶枝梢",
+      "path": "贴纸/夏荫/夏日绿叶枝梢.png",
+      "source": "public/images/palace/summer.webp",
+      "bbox": [
+        164,
+        185,
+        66,
+        62
+      ],
+      "width": 66,
+      "height": 62,
+      "visiblePixels": 1847,
+      "sha256": "4d0ad32af59b609d51f9290cfbee304b73be3ab4e9ae1c5bbb25c4bdfc6242cf"
+    },
+    {
+      "theme": "秋枫",
+      "name": "山丘城堡",
+      "path": "贴纸/秋枫/山丘城堡.png",
+      "source": "public/images/palace/autumn.webp",
+      "bbox": [
+        405,
+        119,
+        193,
+        168
+      ],
+      "width": 193,
+      "height": 168,
+      "visiblePixels": 14066,
+      "sha256": "4e1394f3d238c4dcbd0a5546e3ceb7a557a271033621630ebb2aa5a3e9fce105"
+    },
+    {
+      "theme": "秋枫",
+      "name": "湖畔石拱桥",
+      "path": "贴纸/秋枫/湖畔石拱桥.png",
+      "source": "public/images/palace/autumn.webp",
+      "bbox": [
+        390,
+        374,
+        103,
+        42
+      ],
+      "width": 103,
+      "height": 42,
+      "visiblePixels": 2028,
+      "sha256": "f6f3763975fe5d7ca44a732aa7bd5ecb7959e1922720f99bc35ffa0047c61c57"
+    },
+    {
+      "theme": "秋枫",
+      "name": "村庄小屋",
+      "path": "贴纸/秋枫/村庄小屋.png",
+      "source": "public/images/palace/autumn.webp",
+      "bbox": [
+        252,
+        325,
+        115,
+        61
+      ],
+      "width": 115,
+      "height": 61,
+      "visiblePixels": 3139,
+      "sha256": "eb6ec84f9a97e94b69991f76570c864fac3d3707b4a750810b84617673f3faca"
+    },
+    {
+      "theme": "秋枫",
+      "name": "橘红枫叶枝梢",
+      "path": "贴纸/秋枫/橘红枫叶枝梢.png",
+      "source": "public/images/palace/autumn.webp",
+      "bbox": [
+        283,
+        137,
+        67,
+        59
+      ],
+      "width": 67,
+      "height": 59,
+      "visiblePixels": 1646,
+      "sha256": "08d6ebd885bd16cfe25b714ce94b8b12030e94caccc7b6a60122fdf479b7a346"
+    },
+    {
+      "theme": "冬雪",
+      "name": "山丘城堡",
+      "path": "贴纸/冬雪/山丘城堡.png",
+      "source": "public/images/palace/winter.webp",
+      "bbox": [
+        405,
+        119,
+        193,
+        168
+      ],
+      "width": 193,
+      "height": 168,
+      "visiblePixels": 14066,
+      "sha256": "d9b94fca1821b9ed8efcde63f392ff862476676fd2dda40a01d86de731257918"
+    },
+    {
+      "theme": "冬雪",
+      "name": "湖畔石拱桥",
+      "path": "贴纸/冬雪/湖畔石拱桥.png",
+      "source": "public/images/palace/winter.webp",
+      "bbox": [
+        390,
+        374,
+        103,
+        42
+      ],
+      "width": 103,
+      "height": 42,
+      "visiblePixels": 2028,
+      "sha256": "a626c6f6a8a985a3deb94b66a7493daafa71b5cc35a2cef8dd5ae65373933b72"
+    },
+    {
+      "theme": "冬雪",
+      "name": "村庄小屋",
+      "path": "贴纸/冬雪/村庄小屋.png",
+      "source": "public/images/palace/winter.webp",
+      "bbox": [
+        252,
+        325,
+        115,
+        61
+      ],
+      "width": 115,
+      "height": 61,
+      "visiblePixels": 3139,
+      "sha256": "22d32d00b84aabaca7f46bb182334996941e126262ae4af364c962ace72e3f9b"
+    },
+    {
+      "theme": "冬雪",
+      "name": "枝头积雪",
+      "path": "贴纸/冬雪/枝头积雪.png",
+      "source": "public/images/palace/winter.webp",
+      "bbox": [
+        105,
+        175,
+        111,
+        53
+      ],
+      "width": 111,
+      "height": 53,
+      "visiblePixels": 1025,
+      "sha256": "a0040f97a307070c10be8ce3f74f363cb5e98c591c1ba676b9c4a20176217f36"
+    },
+    {
+      "theme": "早期城堡",
+      "name": "端蛋包饭的橘猫",
+      "path": "贴纸/早期城堡/端蛋包饭的橘猫.png",
+      "source": "public/images/palace/room.webp",
+      "bbox": [
+        831,
+        367,
+        371,
+        439
+      ],
+      "width": 371,
+      "height": 439,
+      "visiblePixels": 103469,
+      "sha256": "5992461bc1b7c99dfc134e644605178b41693d0b44fe8828af5dca3228b5340a"
+    },
+    {
+      "theme": "早期城堡",
+      "name": "系蓝巾的小鸭",
+      "path": "贴纸/早期城堡/系蓝巾的小鸭.png",
+      "source": "public/images/palace/room.webp",
+      "bbox": [
+        1097,
+        648,
+        121,
+        159
+      ],
+      "width": 121,
+      "height": 159,
+      "visiblePixels": 12115,
+      "sha256": "04e0d0143554a29dd7619c0781934cdf30e4e45afdbf764766c6416bf384c1c5"
+    },
+    {
+      "theme": "早期城堡",
+      "name": "摊开的插画菜谱",
+      "path": "贴纸/早期城堡/摊开的插画菜谱.png",
+      "source": "public/images/palace/room.webp",
+      "bbox": [
+        542,
+        781,
+        457,
+        149
+      ],
+      "width": 457,
+      "height": 149,
+      "visiblePixels": 52852,
+      "sha256": "fc3075891602b94fcb2ddcd361c8849068e6551433d1fc7c1ef5bb2f213fc6b6"
+    },
+    {
+      "theme": "早期城堡",
+      "name": "装番茄的藤篮",
+      "path": "贴纸/早期城堡/装番茄的藤篮.png",
+      "source": "public/images/palace/room.webp",
+      "bbox": [
+        1388,
+        747,
+        183,
+        154
+      ],
+      "width": 183,
+      "height": 154,
+      "visiblePixels": 18027,
+      "sha256": "48587126b157a2789a6b9c9a39f7a518a4c55d1ab6c3a6d3f715fc70d83ab661"
+    },
+    {
+      "theme": "早期日常",
+      "name": "舀南瓜汤的橘猫",
+      "path": "贴纸/早期日常/舀南瓜汤的橘猫.png",
+      "source": "public/images/palace/everyday.webp",
+      "bbox": [
+        678,
+        434,
+        543,
+        417
+      ],
+      "width": 543,
+      "height": 417,
+      "visiblePixels": 93654,
+      "sha256": "5a9f462484b0336a1756ca17f1f9cc967006a16838d96192b15f23fe845e4421"
+    },
+    {
+      "theme": "早期日常",
+      "name": "举花茶杯的小鸭",
+      "path": "贴纸/早期日常/举花茶杯的小鸭.png",
+      "source": "public/images/palace/everyday.webp",
+      "bbox": [
+        482,
+        648,
+        240,
+        211
+      ],
+      "width": 240,
+      "height": 211,
+      "visiblePixels": 25238,
+      "sha256": "f1a0d1b5834fbdce18df7087e8525fbd07d90730d07d05bd8be55d424e6b0d3c"
+    },
+    {
+      "theme": "早期日常",
+      "name": "牛角面包和瓷盘",
+      "path": "贴纸/早期日常/牛角面包和瓷盘.png",
+      "source": "public/images/palace/everyday.webp",
+      "bbox": [
+        294,
+        817,
+        270,
+        111
+      ],
+      "width": 270,
+      "height": 111,
+      "visiblePixels": 18357,
+      "sha256": "ea353e905af1992c921a852698d03f5e2e35c217f4aa5238fb0e4094b68368b0"
+    },
+    {
+      "theme": "早期日常",
+      "name": "蓝花南瓜汤盅",
+      "path": "贴纸/早期日常/蓝花南瓜汤盅.png",
+      "source": "public/images/palace/everyday.webp",
+      "bbox": [
+        711,
+        693,
+        284,
+        162
+      ],
+      "width": 284,
+      "height": 162,
+      "visiblePixels": 31647,
+      "sha256": "f9387a24609af3a4b7511876e404e06db2936b85a6f58f8b06b687939bfc3e8c"
+    },
+    {
+      "theme": "早期新春",
+      "name": "绿格头巾包饺猫",
+      "path": "贴纸/早期新春/绿格头巾包饺猫.png",
+      "source": "public/images/palace/lunar-dumplings.webp",
+      "bbox": [
+        276,
+        457,
+        378,
+        396
+      ],
+      "width": 378,
+      "height": 396,
+      "visiblePixels": 85872,
+      "sha256": "c93684aa2bbf29fa598e404c8735df2be9624a6e22c732577e760a3244e43e78"
+    },
+    {
+      "theme": "早期新春",
+      "name": "红围巾小鸭",
+      "path": "贴纸/早期新春/红围巾小鸭.png",
+      "source": "public/images/palace/lunar-dumplings.webp",
+      "bbox": [
+        780,
+        628,
+        171,
+        175
+      ],
+      "width": 171,
+      "height": 175,
+      "visiblePixels": 16773,
+      "sha256": "50c5553fa06e7542e1aa4bf760558432b124724dc24fb16729678a66bd38ea66"
+    },
+    {
+      "theme": "早期新春",
+      "name": "牡丹红灯笼",
+      "path": "贴纸/早期新春/牡丹红灯笼.png",
+      "source": "public/images/palace/lunar-dumplings.webp",
+      "bbox": [
+        131,
+        0,
+        248,
+        420
+      ],
+      "width": 248,
+      "height": 420,
+      "visiblePixels": 43538,
+      "sha256": "cb6492fcdeb1cc56b37c3d5e1368ff880af21e58ba980b2655dafc3ebd480dd5"
+    },
+    {
+      "theme": "早期新春",
+      "name": "清蒸鱼圆盘",
+      "path": "贴纸/早期新春/清蒸鱼圆盘.png",
+      "source": "public/images/palace/lunar-dumplings.webp",
+      "bbox": [
+        1019,
+        780,
+        360,
+        166
+      ],
+      "width": 360,
+      "height": 166,
+      "visiblePixels": 44244,
+      "sha256": "9d09ebf740c0fde1a00fa4193d0c7753881e1be56647b2c9bc7179c8ee134ef2"
+    },
+    {
+      "theme": "早期日常",
+      "name": "原有猫脸柔边图层",
+      "path": "贴纸/早期日常/原有猫脸柔边图层.png",
+      "source": "public/images/palace/kitten-everyday.webp",
+      "bbox": [
+        84,
+        129,
+        217,
+        156
+      ],
+      "width": 217,
+      "height": 156,
+      "visiblePixels": 24556,
+      "sha256": "05bdc7023a7225c3c6b918ce4f9595774b3ba30185cf1a0a0605979caaa2b168"
+    },
+    {
+      "theme": "城堡陈设",
+      "name": "玫瑰金拱窗与格纹窗帘",
+      "path": "贴纸/城堡陈设/玫瑰金拱窗与格纹窗帘.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        247,
+        0,
+        1028,
+        667
+      ],
+      "width": 1028,
+      "height": 667,
+      "visiblePixels": 197705,
+      "sha256": "e92381849c721ce0ae94d1d55618e5a0b351cd11939ea1e63c08cd2452323c08"
+    },
+    {
+      "theme": "城堡陈设",
+      "name": "蓝瓦小塔壁饰",
+      "path": "贴纸/城堡陈设/蓝瓦小塔壁饰.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        1322,
+        0,
+        126,
+        275
+      ],
+      "width": 126,
+      "height": 275,
+      "visiblePixels": 17198,
+      "sha256": "bf965b9ba4cb8f626a57a3cd873ccb38e98d15426892bc4ce905c3ed6f8fc259"
+    },
+    {
+      "theme": "城堡陈设",
+      "name": "雕花石砌壁炉",
+      "path": "贴纸/城堡陈设/雕花石砌壁炉.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        1267,
+        430,
+        319,
+        291
+      ],
+      "width": 319,
+      "height": 291,
+      "visiblePixels": 84141,
+      "sha256": "59e2ae96ead82a8e5d95cfdda427cc32c4a7b775bf59cd6df23b7d781376f87b"
+    },
+    {
+      "theme": "城堡陈设",
+      "name": "黄铜烛台",
+      "path": "贴纸/城堡陈设/黄铜烛台.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        1341,
+        303,
+        65,
+        129
+      ],
+      "width": 65,
+      "height": 129,
+      "visiblePixels": 2226,
+      "sha256": "3229ed45ff37ab4fd3bf8474b3c57cfeace7b00234b78488631aeaceda8f2862"
+    },
+    {
+      "theme": "城堡陈设",
+      "name": "悬挂的两口铜锅",
+      "path": "贴纸/城堡陈设/悬挂的两口铜锅.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        1398,
+        25,
+        188,
+        196
+      ],
+      "width": 188,
+      "height": 196,
+      "visiblePixels": 15889,
+      "sha256": "0d544866059f2f179db7a85bcc657dff410e53f42cee5fff4699fbce1dfa470d"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "金色烟花",
+      "path": "贴纸/窗景特效/金色烟花.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        -38,
+        -38,
+        76,
+        76
+      ],
+      "scale": 3,
+      "width": 228,
+      "height": 228,
+      "visiblePixels": 8998,
+      "sha256": "2fb611bc1071cab2582543459b4bb121f79723e69471ff3c4cac0c63fba61687"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "粉色烟花",
+      "path": "贴纸/窗景特效/粉色烟花.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        -38,
+        -38,
+        76,
+        76
+      ],
+      "scale": 3,
+      "width": 228,
+      "height": 228,
+      "visiblePixels": 8998,
+      "sha256": "27ce497b682db145a4e084ace006afb33d96c2818f1a5f40231df8c1570d7a0e"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "窗前弯月",
+      "path": "贴纸/窗景特效/窗前弯月.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        135,
+        22,
+        35,
+        37
+      ],
+      "scale": 5,
+      "width": 175,
+      "height": 185,
+      "visiblePixels": 11591,
+      "sha256": "24c4687f883fb36f73453673cb8e26b183f30e0db948a318bf921be68226398b"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "壁炉里的火苗",
+      "path": "贴纸/窗景特效/壁炉里的火苗.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        0,
+        0,
+        103,
+        85
+      ],
+      "scale": 3,
+      "width": 309,
+      "height": 255,
+      "visiblePixels": 39518,
+      "sha256": "71d85d0ece4f000c1224d5a32930141bf4f32ec31cf8a168763264adc0ecfb83"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "餐点热气",
+      "path": "贴纸/窗景特效/餐点热气.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        -7,
+        -44,
+        15,
+        50
+      ],
+      "scale": 3,
+      "width": 45,
+      "height": 150,
+      "visiblePixels": 1443,
+      "sha256": "1416152dcbcd305f1dff7dee5688863a276af08775619fe1f6d4723581c23819"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "浅色云朵",
+      "path": "贴纸/窗景特效/浅色云朵.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        0,
+        42,
+        420,
+        48
+      ],
+      "scale": 2,
+      "width": 840,
+      "height": 96,
+      "visiblePixels": 14793,
+      "sha256": "bd4daf3717bf56f40e0facc3933c6dd4af8a8bc316fb719bbb4aeb3a43d6d050"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "窗外雨丝",
+      "path": "贴纸/窗景特效/窗外雨丝.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        0,
+        0,
+        420,
+        300
+      ],
+      "scale": 2,
+      "width": 840,
+      "height": 600,
+      "visiblePixels": 6420,
+      "sha256": "b54897faef1cc44b46caf01fed265c7041e56749c5a468e0f88958a3057e66b5"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "飘雪",
+      "path": "贴纸/窗景特效/飘雪.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        0,
+        0,
+        420,
+        300
+      ],
+      "scale": 2,
+      "width": 840,
+      "height": 600,
+      "visiblePixels": 3724,
+      "sha256": "8996e9241bb39631bf40519ba5e287e3a4b26894524abe18e6c965df1c5fb805"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "薄雾",
+      "path": "贴纸/窗景特效/薄雾.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        0,
+        130,
+        420,
+        68
+      ],
+      "scale": 2,
+      "width": 840,
+      "height": 136,
+      "visiblePixels": 26433,
+      "sha256": "8656ab1e745bc4ab765a6fdbd79c9581423e0dc743c7cf5cc6c55bf533e58507"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "飘落的樱瓣",
+      "path": "贴纸/窗景特效/飘落的樱瓣.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        0,
+        51,
+        420,
+        200
+      ],
+      "scale": 2,
+      "width": 840,
+      "height": 400,
+      "visiblePixels": 1104,
+      "sha256": "f4fa1cd9a721cd77ab845168dc29392918e3ad97118dcb664deaa86e3259dfc2"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "飘落的秋叶",
+      "path": "贴纸/窗景特效/飘落的秋叶.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        0,
+        51,
+        420,
+        200
+      ],
+      "scale": 2,
+      "width": 840,
+      "height": 400,
+      "visiblePixels": 1104,
+      "sha256": "fdd0e46364402cf19e3c3e44de3ff7c014ac1b82655595f21bf395487bf8d13b"
+    },
+    {
+      "theme": "窗景特效",
+      "name": "夏夜萤光",
+      "path": "贴纸/窗景特效/夏夜萤光.png",
+      "source": "components/palace-art.tsx",
+      "viewBox": [
+        0,
+        51,
+        420,
+        200
+      ],
+      "scale": 2,
+      "width": 840,
+      "height": 400,
+      "visiblePixels": 624,
+      "sha256": "b9c03432f1a8cbec1b4c6a2a885ba185df34457e77e04c55447eecefebf5d36c"
+    },
+    {
+      "theme": "野餐厨房",
+      "name": "端蛋包饭的头巾猫",
+      "path": "贴纸/野餐厨房/端蛋包饭的头巾猫.png",
+      "source": "public/images/brand/picnic-mobile.webp",
+      "bbox": [
+        190,
+        7,
+        492,
+        375
+      ],
+      "width": 492,
+      "height": 375,
+      "visiblePixels": 101203,
+      "sha256": "ca08f10452a73cf25334be6c2722656780e08e995fa16609f6a6d2bc08908f55"
+    },
+    {
+      "theme": "野餐厨房",
+      "name": "拿木勺的小鸭",
+      "path": "贴纸/野餐厨房/拿木勺的小鸭.png",
+      "source": "public/images/brand/picnic-mobile.webp",
+      "bbox": [
+        667,
+        192,
+        177,
+        239
+      ],
+      "width": 177,
+      "height": 239,
+      "visiblePixels": 26211,
+      "sha256": "7bf1047eb8a9bde0484cb548e1ad88356c7ff56a41dff84e7395fcd8359f4acd"
+    },
+    {
+      "theme": "野餐厨房",
+      "name": "笑脸小番茄",
+      "path": "贴纸/野餐厨房/笑脸小番茄.png",
+      "source": "public/images/brand/picnic-mobile.webp",
+      "bbox": [
+        535,
+        307,
+        108,
+        101
+      ],
+      "width": 108,
+      "height": 101,
+      "visiblePixels": 5054,
+      "sha256": "c39d30b7e7593bc84dd67336670faa8a451a20d7307efacdc18da7c10d395242"
+    },
+    {
+      "theme": "野餐厨房",
+      "name": "图画食谱",
+      "path": "贴纸/野餐厨房/图画食谱.png",
+      "source": "public/images/brand/picnic-mobile.webp",
+      "bbox": [
+        5,
+        315,
+        320,
+        165
+      ],
+      "width": 320,
+      "height": 165,
+      "visiblePixels": 38305,
+      "sha256": "3289f9f95d4528aa3a9098dd3540125355d2bb031883d23f5eda96829e19fbab"
+    },
+    {
+      "theme": "野餐厨房",
+      "name": "粉色炖锅",
+      "path": "贴纸/野餐厨房/粉色炖锅.png",
+      "source": "public/images/brand/picnic-mobile.webp",
+      "bbox": [
+        692,
+        77,
+        153,
+        98
+      ],
+      "width": 153,
+      "height": 98,
+      "visiblePixels": 8090,
+      "sha256": "1a24ca2266cc57861d55af08cc46db14308b53a542622cb586d8c40667440101"
+    },
+    {
+      "theme": "甜品茶会",
+      "name": "打开点心盒的猫咪",
+      "path": "贴纸/甜品茶会/打开点心盒的猫咪.png",
+      "source": "public/images/brand/dessert-tea.webp",
+      "bbox": [
+        532,
+        138,
+        408,
+        536
+      ],
+      "width": 408,
+      "height": 536,
+      "visiblePixels": 144300,
+      "sha256": "1293effac86485eefa625a5e3ca6f5e8d60827b4693fbabda5e48c5174acbb6c"
+    },
+    {
+      "theme": "甜品茶会",
+      "name": "扶礼盒的小鸭",
+      "path": "贴纸/甜品茶会/扶礼盒的小鸭.png",
+      "source": "public/images/brand/dessert-tea.webp",
+      "bbox": [
+        1091,
+        452,
+        180,
+        246
+      ],
+      "width": 180,
+      "height": 246,
+      "visiblePixels": 29686,
+      "sha256": "f9d8e611e4469fe5e925deffa94795c7d3ff08714207d3751d74f4c761295a36"
+    },
+    {
+      "theme": "甜品茶会",
+      "name": "蝴蝶结草莓蛋糕盒",
+      "path": "贴纸/甜品茶会/蝴蝶结草莓蛋糕盒.png",
+      "source": "public/images/brand/dessert-tea.webp",
+      "bbox": [
+        816,
+        370,
+        314,
+        365
+      ],
+      "width": 314,
+      "height": 365,
+      "visiblePixels": 77979,
+      "sha256": "b55fa5bb742c307948ea7b72f3dd3aa26265940490e074e9ac20cc202fded0fb"
+    },
+    {
+      "theme": "甜品茶会",
+      "name": "贝壳蛋糕与莓果盘",
+      "path": "贴纸/甜品茶会/贝壳蛋糕与莓果盘.png",
+      "source": "public/images/brand/dessert-tea.webp",
+      "bbox": [
+        460,
+        625,
+        282,
+        137
+      ],
+      "width": 282,
+      "height": 137,
+      "visiblePixels": 25611,
+      "sha256": "59370811ae13ea500660290ffe697eeb690978eca7c008a669c6ec474dcdf7af"
+    },
+    {
+      "theme": "野餐厨房",
+      "name": "蓝格头巾猫头像",
+      "path": "贴纸/野餐厨房/蓝格头巾猫头像.png",
+      "source": "public/images/brand/picnic-mark.webp",
+      "bbox": [
+        0,
+        14,
+        189,
+        178
+      ],
+      "width": 189,
+      "height": 178,
+      "visiblePixels": 16506,
+      "sha256": "fbd3183b77fa8a67f3b600336109f2207a8acc530ac0ac78ab58a56f3ab14276"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "魔法帽面碗猫",
+      "path": "贴纸/魔法厨房/魔法帽面碗猫.png",
+      "source": "public/images/brand/noodle-mage.webp",
+      "bbox": [
+        14,
+        0,
+        463,
+        478
+      ],
+      "width": 463,
+      "height": 478,
+      "visiblePixels": 135729,
+      "sha256": "e7b588b7e64372014bafd33d1dad3752ee4849e41dda1dab5b6ecb52acc386b6"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "戴紫色星帽的占卜猫与水晶球",
+      "path": "贴纸/魔法厨房/戴紫色星帽的占卜猫与水晶球.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        824,
+        42,
+        627,
+        571
+      ],
+      "width": 627,
+      "height": 571,
+      "visiblePixels": 217053,
+      "sha256": "378b21b72f4b445f4fb2de6fc4ed7178c5420700fec73b8305971c4452f4fb2e"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "金座星座水晶球",
+      "path": "贴纸/魔法厨房/金座星座水晶球.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        911,
+        363,
+        247,
+        248
+      ],
+      "width": 247,
+      "height": 248,
+      "visiblePixels": 46799,
+      "sha256": "690c34764e2127dda30ffc2127200bf33c6c3fce865170051c66dd874ce6b089"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "烫金星纹魔法书",
+      "path": "贴纸/魔法厨房/烫金星纹魔法书.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        584,
+        441,
+        356,
+        184
+      ],
+      "width": 356,
+      "height": 184,
+      "visiblePixels": 46839,
+      "sha256": "40c88b1e56d87ebb609d34defd4e0d37100468783421105f9b0c941ad4d60cca"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "漂浮的小笼包",
+      "path": "贴纸/魔法厨房/漂浮的小笼包.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        719,
+        146,
+        113,
+        95
+      ],
+      "width": 113,
+      "height": 95,
+      "visiblePixels": 6766,
+      "sha256": "409d96570834728567560c7eb5e1fb23e1477abd2d8cd8e372fcc5d82abc25fe"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "漂浮的草莓",
+      "path": "贴纸/魔法厨房/漂浮的草莓.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        816,
+        81,
+        69,
+        75
+      ],
+      "width": 69,
+      "height": 75,
+      "visiblePixels": 3143,
+      "sha256": "7efdaee11b60d78e4a10c23df588daa0314da322af4606c80d6fb3e9d79a059c"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "漂浮的星纹香菇",
+      "path": "贴纸/魔法厨房/漂浮的星纹香菇.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        922,
+        70,
+        94,
+        81
+      ],
+      "width": 94,
+      "height": 81,
+      "visiblePixels": 4659,
+      "sha256": "04b42d94a432c8c98c4ef35bc51009c9fa982632d18b6c2acaa34b6574101161"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "金色月牙",
+      "path": "贴纸/魔法厨房/金色月牙.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        747,
+        27,
+        54,
+        54
+      ],
+      "width": 54,
+      "height": 54,
+      "visiblePixels": 872,
+      "sha256": "5a1ce1d72c79d238ccb7b5ba90339453171197f68ccca1b74c869caba7330144"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "卷云魔法纹样",
+      "path": "贴纸/魔法厨房/卷云魔法纹样.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        643,
+        226,
+        193,
+        101
+      ],
+      "width": 193,
+      "height": 101,
+      "visiblePixels": 6854,
+      "sha256": "690756228313757627082a50404c0606012c04501808d080c8a5cb7dca88ade6"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "白米花碗与葱姜",
+      "path": "贴纸/魔法厨房/白米花碗与葱姜.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        1141,
+        490,
+        298,
+        126
+      ],
+      "width": 298,
+      "height": 126,
+      "visiblePixels": 22781,
+      "sha256": "1eaf98a9efce2c0139e6d4bcf680fd7443708d3fabbd70ef0ce549cf0bd0df41"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "香料罐、金色调料壶与蒜头",
+      "path": "贴纸/魔法厨房/香料罐、金色调料壶与蒜头.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        1361,
+        418,
+        214,
+        188
+      ],
+      "width": 214,
+      "height": 188,
+      "visiblePixels": 23457,
+      "sha256": "8b71999abce7030f07082861d6f6c518a80e852ff15f39b4a5d5af7fffd3856f"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "蒜头",
+      "path": "贴纸/魔法厨房/蒜头.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        1442,
+        521,
+        94,
+        86
+      ],
+      "width": 94,
+      "height": 86,
+      "visiblePixels": 4694,
+      "sha256": "c1b8c6a82ae32429900ffc0d0404bf9279d31d0f54637973c65d33da2a70cbdc"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "窗前黄铜提灯",
+      "path": "贴纸/魔法厨房/窗前黄铜提灯.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        1450,
+        77,
+        66,
+        109
+      ],
+      "width": 66,
+      "height": 109,
+      "visiblePixels": 3903,
+      "sha256": "2514cb44037f0433924134fb23f1becd5685481e19c2198c5d2062e4cad6582f"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "厨房小炖锅",
+      "path": "贴纸/魔法厨房/厨房小炖锅.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        1449,
+        340,
+        115,
+        70
+      ],
+      "width": 115,
+      "height": 70,
+      "visiblePixels": 4446,
+      "sha256": "1f4650a92647eff7ca52df62ae160e5bf85e25355700c3de265d6c3598c0cd46"
+    },
+    {
+      "theme": "魔法厨房",
+      "name": "魔法书前占卜的橘猫与厨房食材",
+      "path": "贴纸/魔法厨房/魔法书前占卜的橘猫与厨房食材.png",
+      "source": "public/images/brand/magic-kitchen.webp",
+      "bbox": [
+        584,
+        42,
+        991,
+        583
+      ],
+      "width": 991,
+      "height": 583,
+      "visiblePixels": 309264,
+      "sha256": "9dcdf6acfc29bd9f14b27fd7002e6ef6d9bbae05dc70fd8f035e2860fb586211"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "壁炉边的提环铜灯笼",
+      "path": "贴纸/环境陈设/壁炉边的提环铜灯笼.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        1411,
+        159,
+        101,
+        149
+      ],
+      "width": 101,
+      "height": 149,
+      "visiblePixels": 8569,
+      "sha256": "0f45bf0bf425b6a12f2f43b05a975ba28fbbd6f3caf2b0f677450c7094bc0776"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "卷铁金光壁灯",
+      "path": "贴纸/环境陈设/卷铁金光壁灯.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        1183,
+        140,
+        87,
+        160
+      ],
+      "width": 87,
+      "height": 160,
+      "visiblePixels": 5226,
+      "sha256": "46b20760249bd7bedeb78afce51cec5e3f7d1d2556b446aa4917044f920aee71"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "圣诞一品红花壶",
+      "path": "贴纸/环境陈设/圣诞一品红花壶.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        1249,
+        233,
+        156,
+        160
+      ],
+      "width": 156,
+      "height": 160,
+      "visiblePixels": 12696,
+      "sha256": "1b57e68b2a194e4a41392ce729ce6af6bb43e5e6e1b599cca0a82ca85e335b8c"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "壁炉上的粉玫瑰花壶",
+      "path": "贴纸/环境陈设/壁炉上的粉玫瑰花壶.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        1394,
+        237,
+        192,
+        195
+      ],
+      "width": 192,
+      "height": 195,
+      "visiblePixels": 19201,
+      "sha256": "df0a1103d6a6e17fe9210fe245fa1925a45c484fc4b2a0d5451c7aa1a0e33242"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "垂穗如意挂结",
+      "path": "贴纸/环境陈设/垂穗如意挂结.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        1442,
+        0,
+        121,
+        217
+      ],
+      "width": 121,
+      "height": 217,
+      "visiblePixels": 8202,
+      "sha256": "a0fb78a8e09291d8f4218333b9ec99d7bf3d489cee548b58905bb386c124d3eb"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "花枝红梅牡丹瓷瓶",
+      "path": "贴纸/环境陈设/花枝红梅牡丹瓷瓶.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        0,
+        161,
+        241,
+        432
+      ],
+      "width": 241,
+      "height": 432,
+      "visiblePixels": 38904,
+      "sha256": "a5287a7e417f5b7554396835add84fddd658d38afbd55f0ce4a58f64dfb73996"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "书架垂叶藤",
+      "path": "贴纸/环境陈设/书架垂叶藤.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        1285,
+        24,
+        124,
+        215
+      ],
+      "width": 124,
+      "height": 215,
+      "visiblePixels": 7106,
+      "sha256": "9f7feb29d7a4ab502410eb882e7c6bd6b0ba2bf32d62670f2e7edeebfcfd02a3"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "窗边垂藤盆栽",
+      "path": "贴纸/环境陈设/窗边垂藤盆栽.png",
+      "source": "public/images/brand/picnic.webp",
+      "bbox": [
+        1250,
+        0,
+        221,
+        206
+      ],
+      "width": 221,
+      "height": 206,
+      "visiblePixels": 14703,
+      "sha256": "eeb49ae310e5a8b08dab0d5a6d486d31784cd5b843de07708fef2c11988cd058"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "端午悬艾草束",
+      "path": "贴纸/环境陈设/端午悬艾草束.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        160,
+        0,
+        130,
+        345
+      ],
+      "width": 130,
+      "height": 345,
+      "visiblePixels": 18000,
+      "sha256": "8c83981f931ded112d03e0322c3d54682fd9d8131a5054eac3f5d14f5b8e2468"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "金色八芒星挂饰",
+      "path": "贴纸/环境陈设/金色八芒星挂饰.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        169,
+        303,
+        81,
+        97
+      ],
+      "width": 81,
+      "height": 97,
+      "visiblePixels": 2421,
+      "sha256": "300a35cc24bc9d6124ee5ed00be5c35068e21649b1488a90a1c35c206fd58e58"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "圣诞松果",
+      "path": "贴纸/环境陈设/圣诞松果.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        152,
+        396,
+        54,
+        60
+      ],
+      "width": 54,
+      "height": 60,
+      "visiblePixels": 2007,
+      "sha256": "70862b16a8273dd127208d003f0cae1e73249d124c9cf77f406f15613809feb6"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "单只褶边水饺",
+      "path": "贴纸/用餐元素/单只褶边水饺.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        773,
+        821,
+        82,
+        43
+      ],
+      "width": 82,
+      "height": 43,
+      "visiblePixels": 1962,
+      "sha256": "e087ece9123365e581b0d483a29a17591484f9808c0d1d1400df7b5a2e00f835"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "叠放的饺子皮",
+      "path": "贴纸/用餐元素/叠放的饺子皮.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        573,
+        776,
+        117,
+        61
+      ],
+      "width": 117,
+      "height": 61,
+      "visiblePixels": 4899,
+      "sha256": "864986f34a6c92b44e5a7389db1d63dbe3ee15db8041d40fa48aa2229e368561"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "花纹整月饼",
+      "path": "贴纸/用餐元素/花纹整月饼.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        507,
+        859,
+        146,
+        105
+      ],
+      "width": 146,
+      "height": 105,
+      "visiblePixels": 11786,
+      "sha256": "54ada0a84349a01df1b6df29b6ad3eab5de7526e1d1d05d4b46230d44e18551e"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "半切蛋黄月饼",
+      "path": "贴纸/用餐元素/半切蛋黄月饼.png",
+      "source": "public/images/palace/midautumn-mooncakes.webp",
+      "bbox": [
+        1013,
+        795,
+        212,
+        139
+      ],
+      "width": 212,
+      "height": 139,
+      "visiblePixels": 23083,
+      "sha256": "a0849b10a7595f6de8f63a1daf1c1d15624240f7e1ab20f41fda32e14c015286"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "彩绳青粽",
+      "path": "贴纸/用餐元素/彩绳青粽.png",
+      "source": "public/images/palace/dragonboat.webp",
+      "bbox": [
+        834,
+        667,
+        162,
+        150
+      ],
+      "width": 162,
+      "height": 150,
+      "visiblePixels": 12481,
+      "sha256": "23640193a15b4096c258ff1f5db8ac3fe9bee6bc892f9190be0f5ac61a94b0f5"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "单块红烧肉",
+      "path": "贴纸/用餐元素/单块红烧肉.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        1457,
+        846,
+        63,
+        64
+      ],
+      "width": 63,
+      "height": 64,
+      "visiblePixels": 2595,
+      "sha256": "62098bf681035ec960e38452d5047df65f17d50e362a9e919707aa7b7d6d4485"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "莲藕切片",
+      "path": "贴纸/用餐元素/莲藕切片.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        1386,
+        769,
+        54,
+        46
+      ],
+      "width": 54,
+      "height": 46,
+      "visiblePixels": 1296,
+      "sha256": "7341ef59d6f3186137f1f43e2bf4df0451093b96246667a83b0335aaab90c317"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "黄油可颂",
+      "path": "贴纸/用餐元素/黄油可颂.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        336,
+        815,
+        192,
+        98
+      ],
+      "width": 192,
+      "height": 98,
+      "visiblePixels": 11984,
+      "sha256": "3bdc8030beba2577aa1f6832fc14ee58c40f8b6ff10dac7a348aefcaf9d2e2e9"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "喜鹊糖霜饼干",
+      "path": "贴纸/用餐元素/喜鹊糖霜饼干.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        702,
+        840,
+        123,
+        92
+      ],
+      "width": 123,
+      "height": 92,
+      "visiblePixels": 6162,
+      "sha256": "3905a5282a74167f32c60845f8d8f64716bbc8292ac93d23db215b325e8a9dcf"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "草莓爱心奶油挞",
+      "path": "贴纸/用餐元素/草莓爱心奶油挞.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        447,
+        788,
+        160,
+        116
+      ],
+      "width": 160,
+      "height": 116,
+      "visiblePixels": 12563,
+      "sha256": "e18737877d82bd8be11ee08d10827d2a14c921a8647de753b95586b6b63bc080"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "小南瓜奶油纸杯蛋糕",
+      "path": "贴纸/用餐元素/小南瓜奶油纸杯蛋糕.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        783,
+        775,
+        117,
+        149
+      ],
+      "width": 117,
+      "height": 149,
+      "visiblePixels": 11399,
+      "sha256": "920446a0ae7b8874279e7d681edb37b627c2125014a88ecf76793e5180b43864"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "雪花糖霜星形饼干",
+      "path": "贴纸/用餐元素/雪花糖霜星形饼干.png",
+      "source": "public/images/palace/christmas-gingerbread.webp",
+      "bbox": [
+        396,
+        878,
+        118,
+        80
+      ],
+      "width": 118,
+      "height": 80,
+      "visiblePixels": 5274,
+      "sha256": "9489c153e58df462b67340fc718ec0a5b8a84f0548a19351ed7be0e2398f5a39"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "鲜桃切片",
+      "path": "贴纸/用餐元素/鲜桃切片.png",
+      "source": "public/images/palace/daily-kitten-soup.webp",
+      "bbox": [
+        195,
+        829,
+        106,
+        62
+      ],
+      "width": 106,
+      "height": 62,
+      "visiblePixels": 3984,
+      "sha256": "8c3bc627283cf2c8536db08326fe7f5dfbd3fa6cb78e218884eaa3b19efc10a2"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "奶油南瓜派切角",
+      "path": "贴纸/用餐元素/奶油南瓜派切角.png",
+      "source": "public/images/palace/halloween.webp",
+      "bbox": [
+        1230,
+        812,
+        167,
+        119
+      ],
+      "width": 167,
+      "height": 119,
+      "visiblePixels": 12806,
+      "sha256": "18639b27adfa5f2727706765215e65b8689169e34c18b0aa12a53e9922fc9518"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "朱红筷子与青花筷枕",
+      "path": "贴纸/用餐元素/朱红筷子与青花筷枕.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        437,
+        879,
+        198,
+        81
+      ],
+      "width": 198,
+      "height": 81,
+      "visiblePixels": 5139,
+      "sha256": "ed13d56d818a4bf582b46e455e6b1c6997bc40a0c31b2b5f9e72ab43040bc8a6"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "打蛋器与蓝花调理碗",
+      "path": "贴纸/用餐元素/打蛋器与蓝花调理碗.png",
+      "source": "public/images/palace/room.webp",
+      "bbox": [
+        147,
+        712,
+        212,
+        191
+      ],
+      "width": 212,
+      "height": 191,
+      "visiblePixels": 22380,
+      "sha256": "cc44c3670e8c64fc610ce51aa4ec64acbeb916d5ae5fd926f803d8a9417e56e2"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "蓝花白瓷饭碗",
+      "path": "贴纸/用餐元素/蓝花白瓷饭碗.png",
+      "source": "public/images/palace/room.webp",
+      "bbox": [
+        1208,
+        775,
+        182,
+        133
+      ],
+      "width": 182,
+      "height": 133,
+      "visiblePixels": 17119,
+      "sha256": "9bf290b400062da017ef6b4e79e3662b3d6b84ed25fe02d0bb29861dcc209a4f"
+    },
+    {
+      "theme": "用餐元素",
+      "name": "紫花金边茶杯",
+      "path": "贴纸/用餐元素/紫花金边茶杯.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        1183,
+        726,
+        166,
+        115
+      ],
+      "width": 166,
+      "height": 115,
+      "visiblePixels": 11838,
+      "sha256": "468c3a18cf6479a399d1ffd48ceca129b94f9b0c6718fad75e90a33a52c6519f"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "双环梅花镂空挂饰",
+      "path": "贴纸/环境陈设/双环梅花镂空挂饰.png",
+      "source": "public/images/palace/lunar-kitten-feast.webp",
+      "bbox": [
+        271,
+        291,
+        91,
+        263
+      ],
+      "width": 91,
+      "height": 263,
+      "visiblePixels": 7559,
+      "sha256": "55bacbfc0a1a5eeb86a522fd60b861edf602a81bd8e954f9d9317738dcf30491"
+    },
+    {
+      "theme": "环境陈设",
+      "name": "紫花描金瓷盖罐",
+      "path": "贴纸/环境陈设/紫花描金瓷盖罐.png",
+      "source": "public/images/palace/qixi.webp",
+      "bbox": [
+        1355,
+        230,
+        84,
+        99
+      ],
+      "width": 84,
+      "height": 99,
+      "visiblePixels": 5748,
+      "sha256": "35f4ac934c3f46a01cb3637d2443d45f8de6cfe084614352f8c14b008ef244b4"
+    }
+  ]
+}

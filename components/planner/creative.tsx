@@ -3,10 +3,10 @@ import { publicSiteOrigin } from '@/lib/share-links';
 import {useMemo,useState} from 'react';
 import {ChefHat,Flower2,Stars,NotebookPen,Award} from 'lucide-react';
 import {seasonalContext,seasonalFoods,traditionalDishes,traditionalGroups,seasonCalendar,type SeasonalGroup} from '@/lib/planner/season';
-import {makeWish,type WishResult} from '@/lib/planner/wish';
-import {seasonalGuide,assessNutrition,type NutritionCondition} from '@/lib/planner/nutrition';
+import {makeWish} from '@/lib/planner/wish';
+import {assessNutrition,type NutritionCondition} from '@/lib/planner/nutrition';
 import {assessCook,cookLevels,nextChallenge,type CookReport} from '@/lib/planner/coach';
-import {predictCookIssue} from '@/lib/planner/cook-model';
+import {runAiTask,type AiTaskResult} from '@/lib/ai/tasks';
 import {matchesPrefs,type Preferences} from '@/lib/client';
 import type {Recipe} from '@/lib/recipes';
 import {money,toolsFit,type Constraints} from '@/lib/planner/local';
@@ -54,12 +54,12 @@ export function SeasonalDesk({day,pool,open,reminder,onReminder,conditions}:{day
 }
 export function PracticeDesk({pool,store,kind,open,restricted}:{pool:Recipe[];store:PlannerStore;kind:'coach'|'pitfalls';open:(r:Recipe)=>void;restricted:boolean}){
  const [id,setId]=useState(pool[0]?.id||''),[method,setMethod]=useState(''),[outcome,setOutcome]=useState(''),[minutes,setMinutes]=useState(''),[independent,setIndependent]=useState(true),[failed,setFailed]=useState(false),[notice,setNotice]=useState('');
- const [result,setResult]=useState<{report:CookReport;model:ReturnType<typeof predictCookIssue>}|null>(null);
+ const [result,setResult]=useState<{report:CookReport;model:AiTaskResult<'cook.assess'>}|null>(null);
  const dish=pool.find(r=>r.id===id);
  const next=result&&dish?nextChallenge(pool,result.report.progress,dish.id):undefined;
  async function judge(){
    if(!dish||method.trim().length<4||outcome.trim().length<2||Number(minutes)<=0||!Number.isFinite(Number(minutes))){setNotice('请补全做法、成品描述及实际耗时。');return}
-   const model=predictCookIssue(method,outcome);
+   const model=await runAiTask('cook.assess',{method,outcome});
    const report=assessCook({recipe:dish,method,outcome,independent,minutes:Number(minutes),failed:failed||model.label==='夹生'},store.data.cooking[0]);
    setResult({report,model});if(report.credited){const saved=await store.save('cooking',[report.progress]);setNotice(saved?'这道新菜已计入闯关。':'本次进度未保存。')}else setNotice('本次复盘已完成。');
  }

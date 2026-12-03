@@ -1,0 +1,279 @@
+.food-directory,
+.recipe-directory {
+  --directory-ink: #352540;
+  --directory-muted: #655d65;
+  --directory-line: #d8cec1;
+  --directory-paper: #fffaf1;
+  --directory-accent: #9c4938;
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 56px) clamp(54px, 7vw, 94px);
+  color: var(--directory-ink);
+}
+
+.directory-heading h1,
+.calendar-feature h2 {
+  margin: 0;
+  color: var(--directory-ink);
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.directory-heading h1 {
+  font-size: clamp(35px, 4.8vw, 62px);
+}
+
+.directory-switch,
+.collection-sections {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(15px, 4vw, 40px);
+  margin: 20px 0 0;
+  border-bottom: 1px solid var(--directory-line);
+}
+
+.directory-switch a,
+.collection-sections a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  color: var(--directory-muted);
+  text-decoration: none;
+  font-weight: 550;
+}
+
+.directory-switch a[aria-current],
+.collection-sections a[aria-current] {
+  color: var(--directory-ink);
+  font-weight: 700;
+}
+
+.directory-switch a[aria-current]::after,
+.collection-sections a[aria-current]::after {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--directory-accent);
+  content: '';
+}
+
+.directory-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 58px);
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.directory-list li {
+  border-bottom: 1px solid var(--directory-line);
+  min-width: 0;
+}
+
+.directory-list li > :is(button, a) {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding: 23px 5px 23px 0;
+  text-align: left;
+  text-decoration: none;
+  color: var(--directory-ink);
+  border: 0;
+  background: transparent;
+}
+
+.directory-list li > :is(button, a):hover .directory-label b {
+  color: var(--directory-accent);
+}
+
+.directory-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #dccbb5;
+  border-radius: 50%;
+  background: #f0e7d9;
+  color: var(--directory-ink);
+}
+
+.directory-label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.directory-label b {
+  font-size: 1.09rem;
+}
+
+.directory-label small {
+  color: var(--directory-muted);
+  font-size: .87rem;
+  line-height: 1.55;
+}
+
+.directory-list li > :is(button, a) > svg { color: #88766c; }
+.food-directory :focus-visible,
+.recipe-directory :focus-visible { outline: 2px solid var(--directory-accent); outline-offset: 3px; }
+
+.catalogue-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 25px 0 14px;
+}
+
+.catalogue-search,
+.catalogue-select,
+.catalogue-preferences {
+  min-height: 44px;
+  border: 1px solid var(--directory-line);
+  border-radius: 8px;
+  background: var(--directory-paper);
+}
+
+.catalogue-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  flex: 1 1 220px;
+  color: var(--directory-muted);
+}
+
+.catalogue-search input {
+  background: transparent;
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+
+.catalogue-search:focus-within { outline: 2px solid var(--directory-accent); }
+.catalogue-search input:focus-visible { outline: none; }
+.catalogue-select { display: inline-flex; align-items: center; gap: 0; padding-left: 12px; }
+.catalogue-select span { padding-right: 7px; color: var(--directory-muted); font-size: .78rem; }
+.catalogue-select select { background: transparent; border: 0; min-height: 42px; padding-right: 4px; color: var(--directory-ink); }
+.catalogue-preferences { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; }
+
+.catalogue-shelves { display: flex; flex-wrap: wrap; gap: 5px 8px; }
+.catalogue-shelves button {
+  min-height: 36px;
+  padding: 4px 13px;
+  background: transparent;
+  color: var(--directory-muted);
+  border-radius: 99px;
+  border: 1px solid transparent;
+}
+.catalogue-shelves button[aria-pressed=true] { color: var(--directory-paper); background: var(--directory-ink); }
+.catalogue-shelves button:hover { border-color: var(--directory-line); }
+.catalogue-count { margin: 20px 0 13px; color: var(--directory-muted); font-size: .84rem; }
+
+.calendar-upcoming { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 24px 0 0; }
+.calendar-upcoming button {
+  display: grid;
+  text-align: left;
+  gap: 4px;
+  padding: 13px 16px;
+  border: 1px solid var(--directory-line);
+  border-radius: 8px;
+  background: var(--directory-paper);
+}
+.calendar-upcoming button[aria-pressed=true] { background: var(--directory-ink); color: var(--directory-paper); }
+.calendar-upcoming small { font-variant-numeric: tabular-nums; font-size: .82rem; }
+.calendar-upcoming b { font-size: 1.05rem; }
+.calendar-feature {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0;
+  margin: 0 0 20px;
+  border-block: 1px solid var(--directory-line);
+}
+.calendar-feature small { color: var(--directory-accent); font-variant-numeric: tabular-nums; }
+.calendar-feature h2 { font-size: clamp(25px, 3vw, 40px); margin: 7px 0 6px; }
+.calendar-feature p { color: var(--directory-muted); font-size: .92rem; }
+.calendar-feature img { width: clamp(70px, 14vw, 130px); aspect-ratio: 1.35; border-radius: 7px; object-fit: cover; }
+.calendar-source a { display: inline-flex; gap: 4px; align-items: center; }
+
+.food-app .kitchen-tool-page {
+  max-width: 1100px;
+  width: 100%;
+  padding-inline: clamp(20px, 5vw, 56px);
+  margin-inline: auto;
+}
+.kitchen-tool-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 0 clamp(15px, 2vw, 25px);
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.kitchen-tool-heading h1 {
+  margin: 0;
+  color: var(--ink);
+  font: 700 clamp(30px, 4vw, 48px)/1.18 var(--food-serif);
+}
+.kitchen-tool-page .desk-conditions {
+  margin-bottom: 22px;
+}
+.kitchen-tool-page .desk-conditions[open] > .desk-button {
+  margin-top: 10px;
+}
+.kitchen-tool-page .desk-panel:is([data-tool="party"], [data-tool="saving"], [data-tool="diet"], [data-tool="coach"], [data-tool="pitfalls"]) > h2:first-of-type {
+  display: none;
+}
+.kitchen-tool-page .blindbox-kind {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--paper);
+}
+.blindbox-kind a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 39px;
+  padding: 4px 14px;
+  border-radius: 99px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.blindbox-kind a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 680px) {
+  .food-directory, .recipe-directory { padding-inline: 20px; }
+  .directory-list { grid-template-columns: 1fr; }
+  .directory-list li > :is(button, a) { padding-block: 15px; gap: 12px; }
+  .directory-icon { width: 39px; height: 39px; }
+  .directory-label b { font-size: 1.01rem; }
+  .directory-switch, .collection-sections { margin-top: 13px; }
+  .catalogue-controls { margin-top: 18px; gap: 8px; }
+  .catalogue-search { flex-basis: 100%; }
+  .catalogue-select { padding-left: 6px; }
+  .catalogue-select span { padding-right: 3px; }
+  .catalogue-preferences { padding-inline: 9px; }
+  .calendar-upcoming { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .calendar-upcoming button { padding: 10px 14px; }
+}

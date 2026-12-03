@@ -1,0 +1,1591 @@
+{
+  "deckId": "rws-78",
+  "contentVersion": "1.0",
+  "language": "zh-CN",
+  "sources": {
+    "meaning": "https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_3",
+    "majorSymbols": "https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_2",
+    "plates": "https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck_(Roses_%26_Lilies)",
+    "spread": "https://labyrinthos.co/blogs/learn-tarot-with-labyrinthos-academy/3-card-tarot-spreads-simple-tarot-spreads-organized-by-layout"
+  },
+  "spread": {
+    "id": "situation-action-outcome",
+    "nameZh": "现状、行动、结果",
+    "positions": [
+      {
+        "id": "situation",
+        "label": "现状"
+      },
+      {
+        "id": "action",
+        "label": "行动"
+      },
+      {
+        "id": "outcome",
+        "label": "结果"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "major-00",
+      "arcana": "major",
+      "suit": null,
+      "rank": "0",
+      "nameZh": "愚者",
+      "nameEn": "The Fool",
+      "symbols": "山崖、白犬、白花与随身包袱",
+      "meaning": {
+        "upright": "贸然冒进，过了分寸",
+        "reversed": "疏忽、心不在焉"
+      },
+      "culinaryPrompt": {
+        "upright": "如果想冒一次险，只试一种新搭配，留一个熟悉的底味。",
+        "reversed": "把关键的备料和关火时机写清楚。"
+      },
+      "artBrief": "银猫背着格布包走到山道断口，白犬从脚边提醒它，爪中拈一朵白花。",
+      "meaningReference": "III §3, The Fool",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_00_Fool.jpeg"
+    },
+    {
+      "id": "major-01",
+      "arcana": "major",
+      "suit": null,
+      "rank": "1",
+      "nameZh": "魔术师",
+      "nameEn": "The Magician",
+      "symbols": "一手举杖一手指地、无限符号、四花色器物",
+      "meaning": {
+        "upright": "技巧、自信、主动施为",
+        "reversed": "心绪不宁，难以安定"
+      },
+      "culinaryPrompt": {
+        "upright": "把现有食材和会用的工具组合起来。",
+        "reversed": "减少同时开火的工序，让注意力只跟着一口锅。"
+      },
+      "artBrief": "银猫在工作台前一爪举杖、一爪指地；杖、杯、剑、星币各一件，头顶以缎带盘出横八。",
+      "meaningReference": "III §3, The Magician",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_01_Magician.jpeg"
+    },
+    {
+      "id": "major-02",
+      "arcana": "major",
+      "suit": null,
+      "rank": "2",
+      "nameZh": "女祭司",
+      "nameEn": "The High Priestess",
+      "symbols": "明暗双柱、帷幕、卷轴与新月",
+      "meaning": {
+        "upright": "静默、智慧、尚未揭晓的事",
+        "reversed": "只见表面，自视过高"
+      },
+      "culinaryPrompt": {
+        "upright": "保留一种食材的本味，先尝再调。",
+        "reversed": "问清一个会影响选择的条件，例如能否吃辣。"
+      },
+      "artBrief": "戴月冠的猫守着夹在明暗石柱之间的石榴纹帘，爪上卷轴半掩，脚旁一弯新月。",
+      "meaningReference": "III §3, The High Priestess",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_02_High_Priestess.jpeg"
+    },
+    {
+      "id": "major-03",
+      "arcana": "major",
+      "suit": null,
+      "rank": "3",
+      "nameZh": "皇后",
+      "nameEn": "The Empress",
+      "symbols": "星冠、麦穗、金星纹盾与丰茂的土地",
+      "meaning": {
+        "upright": "丰饶、行动、孕育成果",
+        "reversed": "事情渐明，也有举棋不定的读法"
+      },
+      "culinaryPrompt": {
+        "upright": "让一季正当时的食材做主角。",
+        "reversed": "从纠结的组合中挑出一种主料，围绕它定做法。"
+      },
+      "artBrief": "城堡麦田边，星冠猫坐在软垫上，金星小盾靠住座脚，麦浪延伸到画外。",
+      "meaningReference": "III §3, The Empress",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg"
+    },
+    {
+      "id": "major-04",
+      "arcana": "major",
+      "suit": null,
+      "rank": "4",
+      "nameZh": "皇帝",
+      "nameEn": "The Emperor",
+      "symbols": "公羊头石座、权杖、山脉",
+      "meaning": {
+        "upright": "稳固、保护、秩序与权威",
+        "reversed": "仁慈、体恤，也可能遇到阻碍"
+      },
+      "culinaryPrompt": {
+        "upright": "用定量和固定顺序把一道熟悉的菜做稳。",
+        "reversed": "给同桌留一点自行调味的余地。"
+      },
+      "artBrief": "披红斗篷的银猫执杖端坐，羊角刻在石椅两侧，身后是分层的裸岩。",
+      "meaningReference": "III §3, The Emperor",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg"
+    },
+    {
+      "id": "major-05",
+      "arcana": "major",
+      "suit": null,
+      "rank": "5",
+      "nameZh": "教皇",
+      "nameEn": "The Hierophant",
+      "symbols": "双柱、交叉钥匙、两名听教者",
+      "meaning": {
+        "upright": "结盟、求教、受到指引",
+        "reversed": "相互理解，也可能过度迁就"
+      },
+      "culinaryPrompt": {
+        "upright": "参考有来历的家常做法，把一个关键手法讲透。",
+        "reversed": "共用一锅底，保留各自添料的余地。"
+      },
+      "artBrief": "老猫师傅在两柱间授课，两只学徒猫背对观者；交叉钥匙清楚画在阶前。",
+      "meaningReference": "III §3, The Hierophant",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_05_Hierophant.jpeg"
+    },
+    {
+      "id": "major-06",
+      "arcana": "major",
+      "suit": null,
+      "rank": "6",
+      "nameZh": "恋人",
+      "nameEn": "The Lovers",
+      "symbols": "两人、上方天使、山与两株树",
+      "meaning": {
+        "upright": "吸引、亲近、跨过考验",
+        "reversed": "计划落空，关系中出现阻力"
+      },
+      "culinaryPrompt": {
+        "upright": "让两种风味形成互补，说明它们为何合得来。",
+        "reversed": "把容易打架的调味分开上桌。"
+      },
+      "artBrief": "两只猫隔着花径相望，背后分别立着果树与焰形树，天使张翼护在山峰上。",
+      "meaningReference": "III §3, The Lovers",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_06_Lovers.jpeg"
+    },
+    {
+      "id": "major-07",
+      "arcana": "major",
+      "suit": null,
+      "rank": "7",
+      "nameZh": "战车",
+      "nameEn": "The Chariot",
+      "symbols": "星篷战车、黑白两只斯芬克斯",
+      "meaning": {
+        "upright": "凯旋、得到援助，也有逞强之意",
+        "reversed": "争执、失利"
+      },
+      "culinaryPrompt": {
+        "upright": "选一道能按明确顺序一气完成的菜。",
+        "reversed": "多道工序撞在一起时，先舍去一道次要配菜。"
+      },
+      "artBrief": "掌车的猫站在星纹顶篷下，车前两只黑白斯芬克斯朝向略异，远处城门刚开。",
+      "meaningReference": "III §3, The Chariot",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_07_Chariot.jpeg"
+    },
+    {
+      "id": "major-08",
+      "arcana": "major",
+      "suit": null,
+      "rank": "8",
+      "nameZh": "力量",
+      "nameEn": "Strength",
+      "symbols": "温和的人、狮子、无限符号",
+      "meaning": {
+        "upright": "勇气、力量、宽厚",
+        "reversed": "力量失衡，软弱或强压"
+      },
+      "culinaryPrompt": {
+        "upright": "用温和而可控的动作处理食材，例如轻翻易碎的豆腐。",
+        "reversed": "把猛烈的火候或过重的调味收回来。"
+      },
+      "artBrief": "银猫用双爪轻轻扶住狮口，花环连到狮鬃上方，头顶丝带盘成横八。",
+      "meaningReference": "III §3, Strength",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_08_Strength.jpeg"
+    },
+    {
+      "id": "major-09",
+      "arcana": "major",
+      "suit": null,
+      "rank": "9",
+      "nameZh": "隐士",
+      "nameEn": "The Hermit",
+      "symbols": "斗篷、手杖、星灯与高处",
+      "meaning": {
+        "upright": "审慎、留心判断",
+        "reversed": "隐藏、因害怕而过度谨慎"
+      },
+      "culinaryPrompt": {
+        "upright": "优先独自也能从容完成的做法，给出判断熟度的线索。",
+        "reversed": "明确哪个步骤可以照常做，免去不必要的反复检查。"
+      },
+      "artBrief": "披灰斗篷的老猫独立雪坡，一爪拄杖，灯里一颗六角星照亮脚边。",
+      "meaningReference": "III §3, The Hermit",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_09_Hermit.jpeg"
+    },
+    {
+      "id": "major-10",
+      "arcana": "major",
+      "suit": null,
+      "rank": "10",
+      "nameZh": "命运之轮",
+      "nameEn": "Wheel of Fortune",
+      "symbols": "转轮、沿轮升降的形象与四角翼兽",
+      "meaning": {
+        "upright": "转机、好运、上升",
+        "reversed": "增多、充裕，也可能过剩"
+      },
+      "culinaryPrompt": {
+        "upright": "在用户允许的范围内，给熟悉食材换一个当季搭档。",
+        "reversed": "食材富余时，先安排最容易用掉的一项。"
+      },
+      "artBrief": "金轮悬在城堡钟楼外，一升一降的形象沿轮缘错开，四角翼兽各捧一册书。",
+      "meaningReference": "III §3, Wheel of Fortune",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_10_Wheel_of_Fortune.jpeg"
+    },
+    {
+      "id": "major-11",
+      "arcana": "major",
+      "suit": null,
+      "rank": "11",
+      "nameZh": "正义",
+      "nameEn": "Justice",
+      "symbols": "天平、直立宝剑、双柱",
+      "meaning": {
+        "upright": "公平、正直、合乎尺度",
+        "reversed": "偏见、过严、纠纷复杂"
+      },
+      "culinaryPrompt": {
+        "upright": "同桌有不同口味时，把基础调味与蘸料分开。",
+        "reversed": "避免把一道家常菜的份量或调味写得过于死板。"
+      },
+      "artBrief": "银猫正面坐在两柱间，一爪举直剑，一爪提平衡的双盘秤。",
+      "meaningReference": "III §3, Justice",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_11_Justice.jpeg"
+    },
+    {
+      "id": "major-12",
+      "arcana": "major",
+      "suit": null,
+      "rank": "12",
+      "nameZh": "倒吊人",
+      "nameEn": "The Hanged Man",
+      "symbols": "单脚悬挂、交叠的腿、头后光轮",
+      "meaning": {
+        "upright": "审慎、洞察、作出牺牲",
+        "reversed": "偏重自身，也可指群体"
+      },
+      "culinaryPrompt": {
+        "upright": "接受一道取舍，例如舍去复杂装饰，给关键工序留时间。",
+        "reversed": "共餐时确认每人的需求，别让一道菜只照顾一人。"
+      },
+      "artBrief": "猫从长叶的木架上单脚倒悬，另一条腿自然折起，表情安静，光轮绕着耳尖。",
+      "meaningReference": "III §3, The Hanged Man",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_12_Hanged_Man.jpeg"
+    },
+    {
+      "id": "major-13",
+      "arcana": "major",
+      "suit": null,
+      "rank": "13",
+      "nameZh": "死神",
+      "nameEn": "Death",
+      "symbols": "白马、骷髅骑士、黑旗白花与远方旭日",
+      "meaning": {
+        "upright": "结束、消逝，旧事到了终点",
+        "reversed": "停滞、迟钝、难以动弹"
+      },
+      "culinaryPrompt": {
+        "upright": "结束不合用的原方案，保留下次仍可用的食材。",
+        "reversed": "把迟迟开不了工的菜改成能马上动手的版本。"
+      },
+      "artBrief": "骷髅骑士举着白花黑旗穿过收割后的田地；银猫在石阶上望见双塔间初升的太阳。",
+      "meaningReference": "III §3, Death",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_13_Death.jpeg"
+    },
+    {
+      "id": "major-14",
+      "arcana": "major",
+      "suit": null,
+      "rank": "14",
+      "nameZh": "节制",
+      "nameEn": "Temperance",
+      "symbols": "双杯倾注、一足在水一足在岸、有翼身影",
+      "meaning": {
+        "upright": "适度、调和、节用、妥善安排",
+        "reversed": "组合失衡，彼此牵扯"
+      },
+      "culinaryPrompt": {
+        "upright": "选择可分次调节的咸淡或浓稀，尝过再补。",
+        "reversed": "把冲突的两种重味减到一种，或分碗添加。"
+      },
+      "artBrief": "带羽翼的银猫站在泉边，清水由一只杯流入另一只；两脚分别落在水里和岸上。",
+      "meaningReference": "III §3, Temperance",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_14_Temperance.jpeg"
+    },
+    {
+      "id": "major-15",
+      "arcana": "major",
+      "suit": null,
+      "rank": "15",
+      "nameZh": "恶魔",
+      "nameEn": "The Devil",
+      "symbols": "有角的形象、台座、两条松链",
+      "meaning": {
+        "upright": "强烈的力量、猛烈的驱动",
+        "reversed": "盲目、软弱、受困于不利局面"
+      },
+      "culinaryPrompt": {
+        "upright": "保留用户最期待的那一种浓郁风味。",
+        "reversed": "一旦选定主味，就把会盖住它的配料减掉。"
+      },
+      "artBrief": "带角的夜色剪影蹲在炉台上，两只猫各连一条宽松的链，链扣留有可见空隙。",
+      "meaningReference": "III §3, The Devil",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_15_Devil.jpeg"
+    },
+    {
+      "id": "major-16",
+      "arcana": "major",
+      "suit": null,
+      "rank": "16",
+      "nameZh": "高塔",
+      "nameEn": "The Tower",
+      "symbols": "雷击、坠落的塔冠、两名下坠者",
+      "meaning": {
+        "upright": "突如其来的破裂或变故",
+        "reversed": "冲击较轻，或处境受压"
+      },
+      "culinaryPrompt": {
+        "upright": "对关键材料缺失准备真正能成立的替代做法。",
+        "reversed": "局部修补即可，例如只换不合用的配菜。"
+      },
+      "artBrief": "一道闪电击开窄塔顶的冠饰，两名披斗篷的角色跌向下方，砖块散在雷光里。",
+      "meaningReference": "III §3, The Tower",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_16_Tower.jpeg"
+    },
+    {
+      "id": "major-17",
+      "arcana": "major",
+      "suit": null,
+      "rank": "17",
+      "nameZh": "星星",
+      "nameEn": "The Star",
+      "symbols": "一大七小八颗星、双壶、岸与水池",
+      "meaning": {
+        "upright": "可指失落；原书也记载希望与好前景",
+        "reversed": "自负，或感到无力"
+      },
+      "culinaryPrompt": {
+        "upright": "读作希望时，给寻常饭菜添一个容易做到的小亮点。",
+        "reversed": "选一项有把握完成的小改动。"
+      },
+      "artBrief": "星空只留一大七小八颗星；银猫跪在池畔，把两只壶分别倾向池面和泥土。",
+      "meaningReference": "III §3, The Star",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_17_Star.jpeg"
+    },
+    {
+      "id": "major-18",
+      "arcana": "major",
+      "suit": null,
+      "rank": "18",
+      "nameZh": "月亮",
+      "nameEn": "The Moon",
+      "symbols": "月亮、双塔、犬与狼、出水的螯虾",
+      "meaning": {
+        "upright": "不明、误判、暗处的危险",
+        "reversed": "起伏不定，疑惑或错误减轻"
+      },
+      "culinaryPrompt": {
+        "upright": "先确认影响口感的未知条件，例如用户说的清淡是少油还是少辣。",
+        "reversed": "把可控的一项写清，例如先少量调味再试。"
+      },
+      "artBrief": "城堡双塔夹着蜿蜒小路，犬与狼隔路望月，一只螯虾从水面探出。",
+      "meaningReference": "III §3, The Moon",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_18_Moon.jpeg"
+    },
+    {
+      "id": "major-19",
+      "arcana": "major",
+      "suit": null,
+      "rank": "19",
+      "nameZh": "太阳",
+      "nameEn": "The Sun",
+      "symbols": "太阳、白马、孩童、红旗与向日葵",
+      "meaning": {
+        "upright": "喜悦、满足，生活中的幸福",
+        "reversed": "同为喜悦与满足，程度较轻"
+      },
+      "culinaryPrompt": {
+        "upright": "给这餐留一个让人期待的环节，例如出锅时才揭盖。",
+        "reversed": "把庆祝缩到一个小细节，一人份也能享受。"
+      },
+      "artBrief": "幼猫骑白马举着宽红旗，矮墙后探出向日葵，圆日照亮整张牌。",
+      "meaningReference": "III §3, The Sun",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_19_Sun.jpeg"
+    },
+    {
+      "id": "major-20",
+      "arcana": "major",
+      "suit": null,
+      "rank": "20",
+      "nameZh": "审判",
+      "nameEn": "Judgement",
+      "symbols": "天使吹号、十字旗、起身回应的众人",
+      "meaning": {
+        "upright": "更新、局势转换、结果明朗",
+        "reversed": "犹疑、怯弱；也可指审议或裁定"
+      },
+      "culinaryPrompt": {
+        "upright": "换一种做法使用熟悉食材，让这一餐有新意。",
+        "reversed": "从两个可行做法中定一个，讲清取舍。"
+      },
+      "artBrief": "云上天使吹响挂十字旗的号角，下方猫群起身倾听，抬爪回应。",
+      "meaningReference": "III §3, Judgement",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_20_Judgement.jpeg"
+    },
+    {
+      "id": "major-21",
+      "arcana": "major",
+      "suit": null,
+      "rank": "21",
+      "nameZh": "世界",
+      "nameEn": "The World",
+      "symbols": "环形花冠、舞者与双杖、四角生灵",
+      "meaning": {
+        "upright": "完成、获得回报、抵达或远行",
+        "reversed": "固着、停止进展"
+      },
+      "culinaryPrompt": {
+        "upright": "让主食、主菜或汤有一个完整收束，优先考虑用户已有食材。",
+        "reversed": "沿用熟悉搭配，只改变一个步骤，打破重复感。"
+      },
+      "artBrief": "银猫在月桂环内起舞，两爪各握一短杖；四角分列人、鹰、狮、公牛。",
+      "meaningReference": "III §3, The World",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_21_World.jpeg"
+    },
+    {
+      "id": "wands-01",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "ace",
+      "nameZh": "权杖首牌",
+      "nameEn": "Ace of Wands",
+      "symbols": "云手举起抽芽的木杖",
+      "meaning": {
+        "upright": "起始、创造、发起行动",
+        "reversed": "开端衰落，喜悦打了折扣"
+      },
+      "culinaryPrompt": {
+        "upright": "把新点子变成一个能立即动手的首步。",
+        "reversed": "先试小份，让一次失败的成本低一点。"
+      },
+      "artBrief": "晨雾里一只爪从云中伸出，举着唯一一枝新芽杖，山坡小堡才刚亮灯。",
+      "meaningReference": "III §2, Wands — Ace",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_01.jpeg"
+    },
+    {
+      "id": "wands-02",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "two",
+      "nameZh": "权杖二",
+      "nameEn": "Two of Wands",
+      "symbols": "城墙、地球仪、一持一固定的两杖",
+      "meaning": {
+        "upright": "富足与壮观，也有得而怅然的读法",
+        "reversed": "惊奇、震动，或不安"
+      },
+      "culinaryPrompt": {
+        "upright": "手里选择多时，问用户最期待留下哪一种味道。",
+        "reversed": "提供一项幅度小、能掌控的新尝试。"
+      },
+      "artBrief": "银猫站在露台上把玩小地球仪，另一爪扶杖，第二杖扣在墙环中。",
+      "meaningReference": "III §2, Wands — Two",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_02.jpeg"
+    },
+    {
+      "id": "wands-03",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "three",
+      "nameZh": "权杖三",
+      "nameEn": "Three of Wands",
+      "symbols": "高处的背影、三杖、远航的船",
+      "meaning": {
+        "upright": "已有根基，向外拓展或合作",
+        "reversed": "辛劳与困境渐止"
+      },
+      "culinaryPrompt": {
+        "upright": "若有搭手，把备料和掌勺分开做。",
+        "reversed": "让忙碌后的收尾尽量简单。"
+      },
+      "artBrief": "三枝杖在海崖排开，猫背对读者扶杖看船，远帆运向城堡渡口。",
+      "meaningReference": "III §2, Wands — Three",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_03.jpeg"
+    },
+    {
+      "id": "wands-04",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "four",
+      "nameZh": "权杖四",
+      "nameEn": "Four of Wands",
+      "symbols": "四杖成门、花环、欢迎的人群",
+      "meaning": {
+        "upright": "安居、和睦、收获后的休息",
+        "reversed": "仍有欢庆、兴盛与美好"
+      },
+      "culinaryPrompt": {
+        "upright": "用一餐可分享的家常菜庆祝收工。",
+        "reversed": "在同一道菜上加一点看得见的庆祝感。"
+      },
+      "artBrief": "四枝杖撑起花叶拱廊，两只猫在花门下举花迎客。",
+      "meaningReference": "III §2, Wands — Four",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_04.jpeg"
+    },
+    {
+      "id": "wands-05",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "five",
+      "nameZh": "权杖五",
+      "nameEn": "Five of Wands",
+      "symbols": "五人各执一杖，相互交错",
+      "meaning": {
+        "upright": "较量、练习中的竞争",
+        "reversed": "争论、矛盾，可能夹带诡计"
+      },
+      "culinaryPrompt": {
+        "upright": "若有几种想法，可用同一主料比较两种处理。",
+        "reversed": "出现口味分歧时，把争议调味留到上桌。"
+      },
+      "artBrief": "五只学徒猫在院内各持一杖演练，杖梢交错，五个握点都可数。",
+      "meaningReference": "III §2, Wands — Five",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_05.jpeg"
+    },
+    {
+      "id": "wands-06",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "six",
+      "nameZh": "权杖六",
+      "nameEn": "Six of Wands",
+      "symbols": "桂冠骑手、胜利之杖、随行者",
+      "meaning": {
+        "upright": "胜利、好消息、期待实现",
+        "reversed": "疑虑、不忠，或消息久候未至"
+      },
+      "culinaryPrompt": {
+        "upright": "优先做用户已经有把握、又乐意端上桌的拿手菜。",
+        "reversed": "安排能等一会儿再吃也合适的做法。"
+      },
+      "artBrief": "骑小马的猫高举系月桂环的杖，五枝随行杖从队伍里探出。",
+      "meaningReference": "III §2, Wands — Six",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_06.jpeg"
+    },
+    {
+      "id": "wands-07",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "seven",
+      "nameZh": "权杖七",
+      "nameEn": "Seven of Wands",
+      "symbols": "高处持杖者与从下方举起的六杖",
+      "meaning": {
+        "upright": "据有优势，勇于应对竞争",
+        "reversed": "困惑、焦虑、犹豫不决"
+      },
+      "culinaryPrompt": {
+        "upright": "守住用户最看重的条件，再考虑其他口味。",
+        "reversed": "给出一个明确的先后顺序，缩小选择范围。"
+      },
+      "artBrief": "猫站在石阶最高处横执一杖，下方六枝杖由不同方向伸来。",
+      "meaningReference": "III §2, Wands — Seven",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_07.jpeg"
+    },
+    {
+      "id": "wands-08",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "eight",
+      "nameZh": "权杖八",
+      "nameEn": "Eight of Wands",
+      "symbols": "八杖斜过旷野，下方河流",
+      "meaning": {
+        "upright": "事情推进迅速，接近落定",
+        "reversed": "争执、嫉妒、内部不和"
+      },
+      "culinaryPrompt": {
+        "upright": "适合选从下锅到出锅衔接紧凑的做法。",
+        "reversed": "多人意见相左时，先定一个共有的基础味。"
+      },
+      "artBrief": "八枝细杖沿同一斜线飞过河谷，每枝都有独立末梢，田地留作静景。",
+      "meaningReference": "III §2, Wands — Eight",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_08.jpeg"
+    },
+    {
+      "id": "wands-09",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "nine",
+      "nameZh": "权杖九",
+      "nameEn": "Nine of Wands",
+      "symbols": "包扎头部的人、身后一排杖",
+      "meaning": {
+        "upright": "带着防备坚持，可能需要等待",
+        "reversed": "障碍、逆境"
+      },
+      "culinaryPrompt": {
+        "upright": "选择中途短暂停一下仍好继续的做法。",
+        "reversed": "遇到工具或时间限制，直接减工序。"
+      },
+      "artBrief": "额头扎布的猫扶住第九杖，回头看守身后八杖排成的围栏。",
+      "meaningReference": "III §2, Wands — Nine",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_09.jpeg"
+    },
+    {
+      "id": "wands-10",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "ten",
+      "nameZh": "权杖十",
+      "nameEn": "Ten of Wands",
+      "symbols": "弯身负十杖、前方聚落",
+      "meaning": {
+        "upright": "担子沉重，连成果也会成为负担",
+        "reversed": "遭遇掣肘，事情难办"
+      },
+      "culinaryPrompt": {
+        "upright": "同一口锅或同一份底料承担两步，减轻操劳。",
+        "reversed": "指出最容易卡住的一步，并备好替代材料。"
+      },
+      "artBrief": "小猫抱着扇状的十枝杖弯腰进城，在最上层露出数得清的十个杖头。",
+      "meaningReference": "III §2, Wands — Ten",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_10.jpeg"
+    },
+    {
+      "id": "wands-11",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "page",
+      "nameZh": "权杖侍从",
+      "nameEn": "Page of Wands",
+      "symbols": "年轻信使凝视发芽的杖",
+      "meaning": {
+        "upright": "忠实的信使，消息传来",
+        "reversed": "消息令人不安，或心意摇摆"
+      },
+      "culinaryPrompt": {
+        "upright": "把别人的一道拿手菜整理成易照做的步骤。",
+        "reversed": "确认真正想吃的方向后再备料。"
+      },
+      "artBrief": "沙色路边，戴羽帽的小猫抬头端详自己手中正在发芽的长杖。",
+      "meaningReference": "III §2, Wands — Page",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_11.jpeg"
+    },
+    {
+      "id": "wands-12",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "knight",
+      "nameZh": "权杖骑士",
+      "nameEn": "Knight of Wands",
+      "symbols": "举杖骑士、腾起的马、远处的山",
+      "meaning": {
+        "upright": "出发、迁移、离开熟悉之处",
+        "reversed": "中断、分离、失和"
+      },
+      "culinaryPrompt": {
+        "upright": "做方便携带或换个地点也能享用的一餐。",
+        "reversed": "挑一道可以安全分阶段完成的菜。"
+      },
+      "artBrief": "披短斗篷的猫带杖上路，小马扬起前蹄，风将披风吹向身后。",
+      "meaningReference": "III §2, Wands — Knight",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_12.jpeg"
+    },
+    {
+      "id": "wands-13",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "queen",
+      "nameZh": "权杖王后",
+      "nameEn": "Queen of Wands",
+      "symbols": "向日葵、发芽杖、黑猫与王座",
+      "meaning": {
+        "upright": "亲切、热诚、经营有成",
+        "reversed": "愿意帮忙，做事节俭"
+      },
+      "culinaryPrompt": {
+        "upright": "选能热情招待客人、容易分盛的菜。",
+        "reversed": "用普通食材做足份量，照顾同桌。"
+      },
+      "artBrief": "猫王后坐在狮纹椅上，一爪执杖一爪持葵花，一只小黑猫蹲在阶前。",
+      "meaningReference": "III §2, Wands — Queen",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_13.jpeg"
+    },
+    {
+      "id": "wands-14",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": "king",
+      "nameZh": "权杖国王",
+      "nameEn": "King of Wands",
+      "symbols": "花杖、狮纹王座、火蜥蜴纹",
+      "meaning": {
+        "upright": "诚恳、有担当、待人友好",
+        "reversed": "为人严肃，但能宽容"
+      },
+      "culinaryPrompt": {
+        "upright": "用可重复的步骤做出稳定的一餐。",
+        "reversed": "基础比例说明白，装盘和辣度留给个人。"
+      },
+      "artBrief": "披火蜥蜴纹袍的猫王握发芽权杖，爪边露出一只小火蜥蜴。",
+      "meaningReference": "III §2, Wands — King",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_14.jpeg"
+    },
+    {
+      "id": "cups-01",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "ace",
+      "nameZh": "圣杯首牌",
+      "nameEn": "Ace of Cups",
+      "symbols": "云手托杯、鸽子、溢水与池塘",
+      "meaning": {
+        "upright": "滋养、喜悦、富足、心有所归",
+        "reversed": "不稳、变动，真心难辨"
+      },
+      "culinaryPrompt": {
+        "upright": "把舒适的口感或熟悉的底味放在中心。",
+        "reversed": "优先选可边做边调的汤底或酱汁。"
+      },
+      "artBrief": "乳白鸽从云端落向一只高杯，清泉从杯沿落入荷池，银猫在池岸看水纹。",
+      "meaningReference": "III §2, Cups — Ace",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_01.jpeg"
+    },
+    {
+      "id": "cups-02",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "two",
+      "nameZh": "圣杯二",
+      "nameEn": "Two of Cups",
+      "symbols": "两人各举一杯、双蛇杖与翼狮头",
+      "meaning": {
+        "upright": "相互亲近、友谊、契合",
+        "reversed": "热情或强烈情感"
+      },
+      "culinaryPrompt": {
+        "upright": "找出两个能相互衬托的味道。",
+        "reversed": "把用户格外想吃的那种风味集中在一处。"
+      },
+      "artBrief": "两只猫隔窗互举一杯，窗棂中央嵌双蛇杖，上方是有翼的狮头。",
+      "meaningReference": "III §2, Cups — Two (upright); III §4, Cups — Two (reversed)",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_02.jpeg"
+    },
+    {
+      "id": "cups-03",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "three",
+      "nameZh": "圣杯三",
+      "nameEn": "Three of Cups",
+      "symbols": "三人举杯成环、脚边的收成",
+      "meaning": {
+        "upright": "圆满、欢庆、共同享受成果",
+        "reversed": "收尾、办成，也可提示享乐过度"
+      },
+      "culinaryPrompt": {
+        "upright": "选择容易摆在桌中央、方便一起分食的做法。",
+        "reversed": "收尾用一个小份配菜就足够。"
+      },
+      "artBrief": "三只猫在收获后的庭院围圈举杯，三只杯沿相碰，脚边散着果实。",
+      "meaningReference": "III §2, Cups — Three",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_03.jpeg"
+    },
+    {
+      "id": "cups-04",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "four",
+      "nameZh": "圣杯四",
+      "nameEn": "Four of Cups",
+      "symbols": "树下抱臂者、地上三杯、云中一杯",
+      "meaning": {
+        "upright": "厌倦、对眼前选择提不起劲",
+        "reversed": "新事物、新指引或新关系"
+      },
+      "culinaryPrompt": {
+        "upright": "从用户吃腻的做法中换掉一个可感知的细节。",
+        "reversed": "介绍一种以前少用、但好上手的方法。"
+      },
+      "artBrief": "猫抱爪靠着果树，对草上的三杯无动于衷；云爪从侧面递来第四杯。",
+      "meaningReference": "III §2, Cups — Four",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_04.jpeg"
+    },
+    {
+      "id": "cups-05",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "five",
+      "nameZh": "圣杯五",
+      "nameEn": "Five of Cups",
+      "symbols": "三杯倾倒、两杯仍立、桥与远屋",
+      "meaning": {
+        "upright": "有所失落，手中仍有留下的东西",
+        "reversed": "重逢、结盟、来讯"
+      },
+      "culinaryPrompt": {
+        "upright": "先利用仍然可用的材料，再决定要补哪一项。",
+        "reversed": "把久未同桌的两种家常食材重新组合。"
+      },
+      "artBrief": "篷衣猫望着倒下的三杯，身后两杯仍在石上，过桥能见小屋。",
+      "meaningReference": "III §2, Cups — Five",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_05.jpeg"
+    },
+    {
+      "id": "cups-06",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "six",
+      "nameZh": "圣杯六",
+      "nameEn": "Six of Cups",
+      "symbols": "童年庭院、两名孩子、六只盛花的杯",
+      "meaning": {
+        "upright": "旧日记忆，来自往昔的快乐",
+        "reversed": "更新，目光转向将来"
+      },
+      "culinaryPrompt": {
+        "upright": "从熟悉的家常味道切入，不擅自指定用户的家乡菜。",
+        "reversed": "用熟悉食材试一种新的处理方式。"
+      },
+      "artBrief": "小猫把一杯白花递给更小的伙伴，老院里另有五只花杯。",
+      "meaningReference": "III §2, Cups — Six",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_06.jpeg"
+    },
+    {
+      "id": "cups-07",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "seven",
+      "nameZh": "圣杯七",
+      "nameEn": "Seven of Cups",
+      "symbols": "七只云中杯，各现不同景象",
+      "meaning": {
+        "upright": "想象丰富，眼前的选项尚不踏实",
+        "reversed": "意愿变明确，着手计划"
+      },
+      "culinaryPrompt": {
+        "upright": "先把许多可能收敛为一个主菜方向。",
+        "reversed": "将已经明确的想法落实成材料和第一步。"
+      },
+      "artBrief": "猫抬爪望向七杯，杯内各现人首、披布人影、蛇、城堡、珠宝、花冠和龙。",
+      "meaningReference": "III §2, Cups — Seven",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_07.jpeg"
+    },
+    {
+      "id": "cups-08",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "eight",
+      "nameZh": "圣杯八",
+      "nameEn": "Eight of Cups",
+      "symbols": "八杯留在原地、持杖者离去、月与山",
+      "meaning": {
+        "upright": "事情渐淡，离开一度看重的事",
+        "reversed": "大喜、满足、宴饮"
+      },
+      "culinaryPrompt": {
+        "upright": "放下已失去吸引力的方案，换一道不同做法。",
+        "reversed": "如果这餐值得庆祝，做便于分装的小宴菜。"
+      },
+      "artBrief": "夜路上，披风猫背向八只叠放的杯子走向山口，月光落在空出的缺口。",
+      "meaningReference": "III §2, Cups — Eight",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_08.jpeg"
+    },
+    {
+      "id": "cups-09",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "nine",
+      "nameZh": "圣杯九",
+      "nameEn": "Nine of Cups",
+      "symbols": "坐在弧形杯架前的人、九杯",
+      "meaning": {
+        "upright": "如愿、自在、感到满足",
+        "reversed": "诚实、忠诚；也可有小失误"
+      },
+      "culinaryPrompt": {
+        "upright": "保留用户心里最期待的那一口。",
+        "reversed": "说清新手最容易失手的一步，照样可以享受成品。"
+      },
+      "artBrief": "猫坐在木凳上，身后弧形架摆满九杯，肩膀放松，尾巴自然垂下。",
+      "meaningReference": "III §2, Cups — Nine",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_09.jpeg"
+    },
+    {
+      "id": "cups-10",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "ten",
+      "nameZh": "圣杯十",
+      "nameEn": "Ten of Cups",
+      "symbols": "彩虹十杯、家人、住处",
+      "meaning": {
+        "upright": "家庭友爱，心满意足",
+        "reversed": "表面平静，内里有怒意或不和"
+      },
+      "culinaryPrompt": {
+        "upright": "优先考虑好分盛、各人都能自行调味的家常菜。",
+        "reversed": "有不同口味时把酱料拆开上桌。"
+      },
+      "artBrief": "两只大猫站在小屋旁举爪指向彩虹，幼猫起舞，虹中恰有十杯。",
+      "meaningReference": "III §2, Cups — Ten",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_10.jpeg"
+    },
+    {
+      "id": "cups-11",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "page",
+      "nameZh": "圣杯侍从",
+      "nameEn": "Page of Cups",
+      "symbols": "杯中探出的鱼、海岸与年轻侍者",
+      "meaning": {
+        "upright": "消息、学习、反思，愿意相助",
+        "reversed": "诱惑、执著，或被表象蒙蔽"
+      },
+      "culinaryPrompt": {
+        "upright": "把准备尝试的新做法写成容易观察的一小步。",
+        "reversed": "比较食材实际口感，别只凭名字选料。"
+      },
+      "artBrief": "围格纹巾的学徒猫靠着岸栏，与从杯口探头的一条鱼四目相对。",
+      "meaningReference": "III §2, Cups — Page",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_11.jpeg"
+    },
+    {
+      "id": "cups-12",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "knight",
+      "nameZh": "圣杯骑士",
+      "nameEn": "Knight of Cups",
+      "symbols": "白马缓行、骑士举杯、河流",
+      "meaning": {
+        "upright": "邀请、提议，有人或消息接近",
+        "reversed": "花言巧语、虚假承诺"
+      },
+      "culinaryPrompt": {
+        "upright": "留一个邀请别人一同完成或分享的环节。",
+        "reversed": "写清用时与可得食材，让推荐经得起核对。"
+      },
+      "artBrief": "猫骑士沿小溪慢行，举杯向桥另一边的客人发出邀请。",
+      "meaningReference": "III §2, Cups — Knight",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_12.jpeg"
+    },
+    {
+      "id": "cups-13",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "queen",
+      "nameZh": "圣杯王后",
+      "nameEn": "Queen of Cups",
+      "symbols": "岸边王座、有盖的装饰杯",
+      "meaning": {
+        "upright": "体贴、投入、富于想象且会行动",
+        "reversed": "原书并列善意与不可信两种读法"
+      },
+      "culinaryPrompt": {
+        "upright": "用用户自己表达的口感偏好照顾这顿饭。",
+        "reversed": "对看似理想的食材先核对实际需求。"
+      },
+      "artBrief": "猫王后坐在有水纹的岸边石座，双爪捧起带盖双耳杯，凝神细看。",
+      "meaningReference": "III §2, Cups — Queen",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_13.jpeg"
+    },
+    {
+      "id": "cups-14",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": "king",
+      "nameZh": "圣杯国王",
+      "nameEn": "King of Cups",
+      "symbols": "海中王座、杯与权杖、船和海中生物",
+      "meaning": {
+        "upright": "负责、公正、富于创造",
+        "reversed": "不公正，或当面一套背后一套"
+      },
+      "culinaryPrompt": {
+        "upright": "让两种不同口味的人也能共享基础做法。",
+        "reversed": "明确列出推荐依据，避开夸张许诺。"
+      },
+      "artBrief": "银猫端坐浪中的浮台，一爪执杯一爪持杖，鱼跃和小帆分列两旁。",
+      "meaningReference": "III §2, Cups — King",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_14.jpeg"
+    },
+    {
+      "id": "swords-01",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "ace",
+      "nameZh": "宝剑首牌",
+      "nameEn": "Ace of Swords",
+      "symbols": "云手执剑、剑尖穿过王冠",
+      "meaning": {
+        "upright": "力量集中，取得胜势，也可能走向极端",
+        "reversed": "力量仍强，结果却可能适得其反"
+      },
+      "culinaryPrompt": {
+        "upright": "选一个主味，让调味目标鲜明。",
+        "reversed": "防止主味过强，把浓味调料分次加入。"
+      },
+      "artBrief": "一道云缝里伸出猫爪，单剑直指王冠，两条枝叶从冠侧垂下。",
+      "meaningReference": "III §2, Swords — Ace",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_01.jpeg"
+    },
+    {
+      "id": "swords-02",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "two",
+      "nameZh": "宝剑二",
+      "nameEn": "Two of Swords",
+      "symbols": "蒙眼者双臂交叉持双剑、背后的海",
+      "meaning": {
+        "upright": "平衡、克制，紧张之中的和谐",
+        "reversed": "假象、失信、言行不一"
+      },
+      "culinaryPrompt": {
+        "upright": "两种偏好并存时，找一个都能接受的底味。",
+        "reversed": "先核对产品标示或用户条件再做替换。"
+      },
+      "artBrief": "银猫系着布带端坐海湾，双剑平衡交叉，月牙低悬。",
+      "meaningReference": "III §2, Swords — Two",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_02.jpeg"
+    },
+    {
+      "id": "swords-03",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "three",
+      "nameZh": "宝剑三",
+      "nameEn": "Three of Swords",
+      "symbols": "三剑穿心、雨云",
+      "meaning": {
+        "upright": "分离、失落、事情被打断",
+        "reversed": "混乱、误判、心神分散"
+      },
+      "culinaryPrompt": {
+        "upright": "一项材料或计划缺席时，重组还能完成的部分。",
+        "reversed": "把容易混淆的步骤拆开，依次处理。"
+      },
+      "artBrief": "暴雨窗上的红心纹章被三把细剑穿过，三柄从不同方向清楚露出。",
+      "meaningReference": "III §2, Swords — Three",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_03.jpeg"
+    },
+    {
+      "id": "swords-04",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "four",
+      "nameZh": "宝剑四",
+      "nameEn": "Four of Swords",
+      "symbols": "躺卧的骑士像、上方三剑、身侧一剑",
+      "meaning": {
+        "upright": "独处、休整、暂退",
+        "reversed": "谨慎安排、节用、提前防备"
+      },
+      "culinaryPrompt": {
+        "upright": "选可短暂腾出手、节奏舒缓的烹饪方式。",
+        "reversed": "先分好用量，减少浪费和临时补救。"
+      },
+      "artBrief": "石廊里一座猫骑士卧像安静合爪，墙挂三剑，台沿横放第四剑。",
+      "meaningReference": "III §2, Swords — Four",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_04.jpeg"
+    },
+    {
+      "id": "swords-05",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "five",
+      "nameZh": "宝剑五",
+      "nameEn": "Five of Swords",
+      "symbols": "取剑者、两名离去者与散落的剑",
+      "meaning": {
+        "upright": "损失、受挫、胜负留下的代价",
+        "reversed": "同样指向失落，也含哀悼"
+      },
+      "culinaryPrompt": {
+        "upright": "避免为一道菜牺牲用户最在乎的另一项条件。",
+        "reversed": "简化这餐，给失落的期待留个可行替代。"
+      },
+      "artBrief": "庭院一猫收起三剑，两剑落地，另两只猫走向海边。",
+      "meaningReference": "III §2, Swords — Five",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_05.jpeg"
+    },
+    {
+      "id": "swords-06",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "six",
+      "nameZh": "宝剑六",
+      "nameEn": "Six of Swords",
+      "symbols": "渡船、船夫、乘客、船中六剑",
+      "meaning": {
+        "upright": "渡过一段路，寻找可行的出路",
+        "reversed": "表明实情，公开或坦白"
+      },
+      "culinaryPrompt": {
+        "upright": "保留现有食材，转向另一条能走通的做法。",
+        "reversed": "把影响选择的真实用时或工具条件说清。"
+      },
+      "artBrief": "小船顺水离岸，六剑立在船头，披风猫带着幼猫坐在撑篙者前方。",
+      "meaningReference": "III §2, Swords — Six",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_06.jpeg"
+    },
+    {
+      "id": "swords-07",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "seven",
+      "nameZh": "宝剑七",
+      "nameEn": "Seven of Swords",
+      "symbols": "携五剑离去者、留下两剑与营地",
+      "meaning": {
+        "upright": "尝试、谋划，计划也可能落空",
+        "reversed": "忠告、指点，也可能是闲谈"
+      },
+      "culinaryPrompt": {
+        "upright": "如果做法有难点，先用小份试做。",
+        "reversed": "给出一条来自实际做法的关键提示。"
+      },
+      "artBrief": "银猫回头望营帐，抱走五剑，另两剑仍插在营地旁。",
+      "meaningReference": "III §2, Swords — Seven",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_07.jpeg"
+    },
+    {
+      "id": "swords-08",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "eight",
+      "nameZh": "宝剑八",
+      "nameEn": "Eight of Swords",
+      "symbols": "蒙眼被缚者、周围八剑、湿地",
+      "meaning": {
+        "upright": "受到束缚、局面紧张",
+        "reversed": "困难、意外、阻力"
+      },
+      "culinaryPrompt": {
+        "upright": "在当前工具和时限内找出可行的一步。",
+        "reversed": "为最容易发生的中断留替代步骤。"
+      },
+      "artBrief": "八剑在浅水中立成不闭合的围栏，蒙眼的猫用一只脚试探出口。",
+      "meaningReference": "III §2, Swords — Eight",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_08.jpeg"
+    },
+    {
+      "id": "swords-09",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "nine",
+      "nameZh": "宝剑九",
+      "nameEn": "Nine of Swords",
+      "symbols": "床上掩面的人、墙上九剑",
+      "meaning": {
+        "upright": "担忧、失望、夜不能安",
+        "reversed": "疑虑、恐惧、羞愧"
+      },
+      "culinaryPrompt": {
+        "upright": "挑一道用户容易驾驭、判断标准明确的菜。",
+        "reversed": "把怕失手的环节改成可以看到变化的操作。"
+      },
+      "artBrief": "小猫半夜坐起捂着脸，身后九剑平行挂在墙上，棋格被角垂落。",
+      "meaningReference": "III §2, Swords — Nine",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_09.jpeg"
+    },
+    {
+      "id": "swords-10",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "ten",
+      "nameZh": "宝剑十",
+      "nameEn": "Ten of Swords",
+      "symbols": "俯卧者背负十剑、暗天下的远方晨光",
+      "meaning": {
+        "upright": "痛楚、伤心、事情到了低处",
+        "reversed": "短暂有利的转机，尚不稳定"
+      },
+      "culinaryPrompt": {
+        "upright": "原方案撑不下去时，换一道负担更小的菜。",
+        "reversed": "利用眼前短暂空闲，先完成一项备料。"
+      },
+      "artBrief": "十剑插在倒伏斗篷的背部轮廓上，远山只亮一线晨光，以剪影画出沉重感。",
+      "meaningReference": "III §2, Swords — Ten",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_10.jpeg"
+    },
+    {
+      "id": "swords-11",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "page",
+      "nameZh": "宝剑侍从",
+      "nameEn": "Page of Swords",
+      "symbols": "风中持剑的年轻人、起伏的地势",
+      "meaning": {
+        "upright": "观察、查验、保持警觉",
+        "reversed": "准备不足，遇到意外"
+      },
+      "culinaryPrompt": {
+        "upright": "让用户观察颜色、质地等细节来决定下一步。",
+        "reversed": "先核对关键材料和器具，再开火。"
+      },
+      "artBrief": "学徒猫双爪握直剑跨过起伏草坡，回身留心风吹来的方向。",
+      "meaningReference": "III §2, Swords — Page",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_11.jpeg"
+    },
+    {
+      "id": "swords-12",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "knight",
+      "nameZh": "宝剑骑士",
+      "nameEn": "Knight of Swords",
+      "symbols": "冲锋的马、向前的剑、急风",
+      "meaning": {
+        "upright": "勇气、技能、迎上阻力",
+        "reversed": "冒失、能力与行动不相称"
+      },
+      "culinaryPrompt": {
+        "upright": "若条件齐备，可以采用干脆利落的快手做法。",
+        "reversed": "技术或工具不匹配时，降低操作难度。"
+      },
+      "artBrief": "猫骑士举剑催马越过风口，披风、云和马鬃指向同一个逆风方向。",
+      "meaningReference": "III §2, Swords — Knight",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_12.jpeg"
+    },
+    {
+      "id": "swords-13",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "queen",
+      "nameZh": "宝剑王后",
+      "nameEn": "Queen of Swords",
+      "symbols": "高举宝剑的王后、伸向前方的手",
+      "meaning": {
+        "upright": "缺席、分离、独处中的悲伤",
+        "reversed": "偏狭、苛刻、欺瞒"
+      },
+      "culinaryPrompt": {
+        "upright": "若某项配料缺席，给出清晰、能成立的取舍。",
+        "reversed": "用具体的口味差异代替武断评价。"
+      },
+      "artBrief": "王后猫侧身坐在高椅上，一爪竖剑，一爪向空处伸出，身后云层留白。",
+      "meaningReference": "III §2, Swords — Queen",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_13.jpeg"
+    },
+    {
+      "id": "swords-14",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "king",
+      "nameZh": "宝剑国王",
+      "nameEn": "King of Swords",
+      "symbols": "立剑的国王、王座与开阔天空",
+      "meaning": {
+        "upright": "裁断、权威、依法作判断",
+        "reversed": "滥用权力，苛刻失信"
+      },
+      "culinaryPrompt": {
+        "upright": "根据两项明确条件选做法，给出取舍理由。",
+        "reversed": "让用户保留调味选择，避免强行指定。"
+      },
+      "artBrief": "猫王正面端坐，右爪执剑略向一侧，蝶纹雕在椅背上。",
+      "meaningReference": "III §2, Swords — King",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_14.jpeg"
+    },
+    {
+      "id": "pentacles-01",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "ace",
+      "nameZh": "星币首牌",
+      "nameEn": "Ace of Pentacles",
+      "symbols": "云手托星币、花园拱门与山径",
+      "meaning": {
+        "upright": "富足、安适，享有物质条件",
+        "reversed": "财富的代价，富有也可能带来麻烦"
+      },
+      "culinaryPrompt": {
+        "upright": "围绕眼下能拿得到的一种好食材设计。",
+        "reversed": "昂贵食材只在确有作用时加入。"
+      },
+      "artBrief": "云爪托起单枚五芒星币，币下是香草园拱门，一条路延向群山。",
+      "meaningReference": "III §2, Pentacles — Ace",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_01.jpeg"
+    },
+    {
+      "id": "pentacles-02",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "two",
+      "nameZh": "星币二",
+      "nameEn": "Two of Pentacles",
+      "symbols": "起舞者、双币、横八形带与远船",
+      "meaning": {
+        "upright": "轻松游戏，也可指事务交杂",
+        "reversed": "勉强作乐、表面应付"
+      },
+      "culinaryPrompt": {
+        "upright": "把备料做得轻松，两项任务错峰进行。",
+        "reversed": "删去增加负担却只为好看的工序。"
+      },
+      "artBrief": "猫在码头两手掂动星币，软带绕成横八，远处小船随浪摇摆。",
+      "meaningReference": "III §2, Pentacles — Two",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_02.jpeg"
+    },
+    {
+      "id": "pentacles-03",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "three",
+      "nameZh": "星币三",
+      "nameEn": "Three of Pentacles",
+      "symbols": "雕刻者、工作图样、拱顶三星币",
+      "meaning": {
+        "upright": "手艺、专业劳动、凭本领受认可",
+        "reversed": "功夫不足，成品流于平庸"
+      },
+      "culinaryPrompt": {
+        "upright": "选一道能体现一个具体手法的菜，把动作说细。",
+        "reversed": "降低难度，让第一次做也有可判断的标准。"
+      },
+      "artBrief": "猫石匠站在脚凳上与两位委托者对图，灶房石拱嵌着三枚星币。",
+      "meaningReference": "III §2, Pentacles — Three",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_03.jpeg"
+    },
+    {
+      "id": "pentacles-04",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "four",
+      "nameZh": "星币四",
+      "nameEn": "Four of Pentacles",
+      "symbols": "头顶一币、怀抱一币、脚下两币",
+      "meaning": {
+        "upright": "抓紧已有的资源，守住所有",
+        "reversed": "悬而未决、推迟或受阻"
+      },
+      "culinaryPrompt": {
+        "upright": "从已有存货开始计划，用掉开封的食材。",
+        "reversed": "材料暂时拿不到时，给出库存替代。"
+      },
+      "artBrief": "银猫抱紧一枚星币，帽顶一枚，两脚各踩一枚，城镇远在身后。",
+      "meaningReference": "III §2, Pentacles — Four",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_04.jpeg"
+    },
+    {
+      "id": "pentacles-05",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "five",
+      "nameZh": "星币五",
+      "nameEn": "Five of Pentacles",
+      "symbols": "雪中两名行人、透光的五星币窗",
+      "meaning": {
+        "upright": "物质紧张，缺少可用资源",
+        "reversed": "失序、消耗、分歧"
+      },
+      "culinaryPrompt": {
+        "upright": "用户有预算限制时，先定能买得起的主料。",
+        "reversed": "手边材料杂乱时，按可组成一餐的顺序整理。"
+      },
+      "artBrief": "两只裹着旧斗篷的猫沿雪墙走过，彩窗里透出五枚星币的暖光。",
+      "meaningReference": "III §2, Pentacles — Five",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_05.jpeg"
+    },
+    {
+      "id": "pentacles-06",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "six",
+      "nameZh": "星币六",
+      "nameEn": "Six of Pentacles",
+      "symbols": "持秤施予者、两名受助者与六币",
+      "meaning": {
+        "upright": "赠予、分享，眼下有可用的余裕",
+        "reversed": "贪求、羡慕、误判所得"
+      },
+      "culinaryPrompt": {
+        "upright": "按人数算好份量，给分享留余地。",
+        "reversed": "先核对实际所需份量，再决定要加多少。"
+      },
+      "artBrief": "一只猫用天平称量，在两个篮子间分赠物资，六枚星币悬在拱门下。",
+      "meaningReference": "III §2, Pentacles — Six",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_06.jpeg"
+    },
+    {
+      "id": "pentacles-07",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "seven",
+      "nameZh": "星币七",
+      "nameEn": "Seven of Pentacles",
+      "symbols": "倚杖察看的种植者、藤上和脚边的星币",
+      "meaning": {
+        "upright": "钱物、经营、交换，成果值得盘点",
+        "reversed": "对借出资源或投入有所忧虑"
+      },
+      "culinaryPrompt": {
+        "upright": "比较多花的时间或食材能为这道菜带来什么。",
+        "reversed": "避免为一道试验菜买只能用一次的配料。"
+      },
+      "artBrief": "园丁猫倚柄看藤上六币和脚边一币，爪旁的账册摊开。",
+      "meaningReference": "III §2, Pentacles — Seven",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_07.jpeg"
+    },
+    {
+      "id": "pentacles-08",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "eight",
+      "nameZh": "星币八",
+      "nameEn": "Eight of Pentacles",
+      "symbols": "工匠逐枚制作星币、工作凳",
+      "meaning": {
+        "upright": "磨练技能，踏实完成手艺活",
+        "reversed": "求虚名，或将技巧用偏"
+      },
+      "culinaryPrompt": {
+        "upright": "只选一个值得练习的手法，让这餐有可复用的经验。",
+        "reversed": "省去纯粹炫技的动作，保留真正改变口感的那步。"
+      },
+      "artBrief": "小猫专心錾刻手中一枚，木架排六枚，地上另有一枚。",
+      "meaningReference": "III §2, Pentacles — Eight",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_08.jpeg"
+    },
+    {
+      "id": "pentacles-09",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "nine",
+      "nameZh": "星币九",
+      "nameEn": "Nine of Pentacles",
+      "symbols": "丰收园圃、独立的人、停在腕上的鸟",
+      "meaning": {
+        "upright": "谨慎经营后的成就、安全与自在",
+        "reversed": "计划落空，有欺瞒之虞"
+      },
+      "culinaryPrompt": {
+        "upright": "用少而合适的食材，做一份值得慢慢享用的餐。",
+        "reversed": "给看似完美的方案准备可买到的替代料。"
+      },
+      "artBrief": "披围裙的猫托着小猎鹰巡看葡萄园，藤叶间可数出九枚星币。",
+      "meaningReference": "III §2, Pentacles — Nine",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_09.jpeg"
+    },
+    {
+      "id": "pentacles-10",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "ten",
+      "nameZh": "星币十",
+      "nameEn": "Ten of Pentacles",
+      "symbols": "拱门、长幼几代、两只狗、十币",
+      "meaning": {
+        "upright": "家庭积累、家业与传承",
+        "reversed": "风险、损失，也有偶获赠予的读法"
+      },
+      "culinaryPrompt": {
+        "upright": "保留一道可与家人分享、容易传授的做法。",
+        "reversed": "减少一次备得太多造成的损失。"
+      },
+      "artBrief": "花砖门下老猫与晚辈同坐，两只狗围着长凳，十枚星币分布在门框内侧。",
+      "meaningReference": "III §2, Pentacles — Ten",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_10.jpeg"
+    },
+    {
+      "id": "pentacles-11",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "page",
+      "nameZh": "星币侍从",
+      "nameEn": "Page of Pentacles",
+      "symbols": "年轻侍者专注托举一枚星币",
+      "meaning": {
+        "upright": "学习、专心、思考如何着手",
+        "reversed": "挥霍、精力分散或消息不利"
+      },
+      "culinaryPrompt": {
+        "upright": "用一道菜学会识别一种食材的最佳状态。",
+        "reversed": "新手先备最少所需的材料。"
+      },
+      "artBrief": "学徒猫在新翻的地边举币细看，远处新苗排成细线。",
+      "meaningReference": "III §2, Pentacles — Page",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_11.jpeg"
+    },
+    {
+      "id": "pentacles-12",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "knight",
+      "nameZh": "星币骑士",
+      "nameEn": "Knight of Pentacles",
+      "symbols": "静立的马、骑士托币、已耕的田",
+      "meaning": {
+        "upright": "踏实、尽责、做有用的事",
+        "reversed": "惰性、停滞、疏于照料"
+      },
+      "culinaryPrompt": {
+        "upright": "采用步骤稳定、能可靠完成的做法。",
+        "reversed": "给长时间静置或慢煮的阶段安排清晰提醒。"
+      },
+      "artBrief": "猫骑士坐在稳稳站定的马背上，双爪托币，面前是待耕的田垄。",
+      "meaningReference": "III §2, Pentacles — Knight",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_12.jpeg"
+    },
+    {
+      "id": "pentacles-13",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "queen",
+      "nameZh": "星币王后",
+      "nameEn": "Queen of Pentacles",
+      "symbols": "花木围绕的王座、怀中的币、野兔",
+      "meaning": {
+        "upright": "宽裕、慷慨、安全",
+        "reversed": "担心、猜疑、缺少信任"
+      },
+      "culinaryPrompt": {
+        "upright": "照顾共享这顿饭的不同人，把基础份量做足。",
+        "reversed": "把成本、用时和可替换配料写清，让人心里有底。"
+      },
+      "artBrief": "猫王后把星币安放膝上，藤蔓围着石椅，一只兔子从前景探头。",
+      "meaningReference": "III §2, Pentacles — Queen",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_13.jpeg"
+    },
+    {
+      "id": "pentacles-14",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "king",
+      "nameZh": "星币国王",
+      "nameEn": "King of Pentacles",
+      "symbols": "公牛纹王座、葡萄藤、星币与权杖",
+      "meaning": {
+        "upright": "务实的才干，善于经营并取得成果",
+        "reversed": "判断受损，资源或处境走向危险"
+      },
+      "culinaryPrompt": {
+        "upright": "选好主料再做预算，把用量安排妥当。",
+        "reversed": "面对价格高或来源不明的材料，改用容易核对的选项。"
+      },
+      "artBrief": "猫王坐在有牛首雕饰的椅上，一爪执杖一爪托币，葡萄藤攀过座脚。",
+      "meaningReference": "III §2, Pentacles — King",
+      "originalPlate": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_14.jpeg"
+    }
+  ]
+}
