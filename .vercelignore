@@ -9,7 +9,6 @@ dist
 outputs
 work
 assets
-docs
 .agents
 .codex
 .wrangler
